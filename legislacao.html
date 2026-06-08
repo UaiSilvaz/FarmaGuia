@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Legislação — FarmaGuia</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+  :root{--blue:#2563EB;--blue-light:#3B82F6;--blue-dark:#1E40AF;--blue-soft:#DBEAFE;--orange:#F58220;--orange-light:#FF9F45;--orange-dark:#E06A0F;--orange-soft:#FFE8D6;--green:#10B981;--green-soft:#D1FAE5;--red:#EF4444;--red-soft:#FEE2E2;--text:#1F2A4A;--text2:#5A6B85;--text3:#94A3B8;--border:#E2EAF7;--bg:#F4F8FF;--card:#ffffff;--radius:20px;--radius-sm:12px;--radius-pill:999px;--shadow:0 6px 24px rgba(37,99,235,0.08);--sidebar-w:264px;}
+  *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}a{text-decoration:none;color:inherit}button{font-family:inherit;cursor:pointer;border:none;background:none}
+  .sidebar{position:fixed;top:0;left:0;bottom:0;width:var(--sidebar-w);background:#fff;border-right:1px solid var(--border);display:flex;flex-direction:column;z-index:50;overflow-y:auto}
+  .sb-head{padding:24px 22px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
+  .sb-head img{height:40px;width:auto}
+  .sb-head .name{font-weight:800;font-size:16px}
+  .sb-head .sub{font-size:11px;color:var(--text3);font-weight:600;letter-spacing:0.5px;text-transform:uppercase}
+  .sb-section{padding:18px 14px 6px;font-size:10.5px;font-weight:800;color:var(--text3);letter-spacing:1.2px;text-transform:uppercase;padding-left:22px}
+  .sb-nav{flex:1;padding:4px 12px 16px}
+  .sb-item{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;color:var(--text2);font-weight:600;font-size:14px;margin-bottom:2px;transition:all 0.15s}
+  .sb-item:hover{background:var(--bg);color:var(--text)}
+  .sb-item.active{background:linear-gradient(135deg,var(--blue) 0%,var(--blue-light) 100%);color:#fff;box-shadow:0 8px 20px rgba(37,99,235,0.3)}
+  .sb-item.active i{color:#fff}
+  .sb-item i{width:18px;text-align:center;font-size:14px;color:var(--text3)}
+  .sb-item .pill{margin-left:auto;background:var(--orange-soft);color:var(--orange-dark);font-size:10px;font-weight:800;padding:3px 8px;border-radius:var(--radius-pill)}
+  .sb-item.active .pill{background:rgba(255,255,255,0.25);color:#fff}
+  .sb-foot{padding:16px;border-top:1px solid var(--border);display:flex;align-items:center;gap:10px}
+  .sb-foot img{height:36px;width:36px;border-radius:50%;object-fit:cover}
+  .sb-foot .who{flex:1;line-height:1.2}
+  .sb-foot .who b{font-size:13px;display:block}
+  .sb-foot .who span{font-size:11px;color:var(--text3)}
+  .main{margin-left:var(--sidebar-w);min-height:100vh;display:flex;flex-direction:column}
+  .topbar{position:sticky;top:0;z-index:40;background:rgba(244,248,255,0.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:14px 32px;display:flex;align-items:center;gap:16px}
+  .crumbs{font-size:13px;color:var(--text2);font-weight:500;display:flex;align-items:center;gap:8px}
+  .crumbs a{color:var(--text2)}.crumbs a:hover{color:var(--blue)}
+  .crumbs i{font-size:10px;color:var(--text3)}.crumbs .here{color:var(--text);font-weight:700}
+  .search{margin-left:auto;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--border);border-radius:var(--radius-pill);padding:9px 16px;width:360px;transition:all 0.15s}
+  .search:focus-within{border-color:var(--blue);box-shadow:0 0 0 4px var(--blue-soft)}
+  .search i{color:var(--text3);font-size:13px}
+  .search input{flex:1;border:none;outline:none;background:transparent;font-family:inherit;font-size:13.5px}
+  .search kbd{font-family:inherit;font-size:10px;font-weight:800;background:var(--bg);color:var(--text2);padding:3px 7px;border-radius:6px;border:1px solid var(--border)}
+  .icon-btn{width:38px;height:38px;border-radius:12px;background:#fff;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text2);cursor:pointer;position:relative}
+  .icon-btn:hover{background:var(--blue-soft);color:var(--blue);border-color:var(--blue-soft)}
+  .icon-btn .dot{position:absolute;top:8px;right:8px;width:8px;height:8px;background:var(--orange);border:2px solid #fff;border-radius:50%}
+  .content{padding:32px;max-width:1400px;width:100%;margin:0 auto}
+  .hero{position:relative;background:linear-gradient(135deg,#1E40AF 0%,#2563EB 50%,#3B82F6 100%);border-radius:var(--radius);padding:40px 44px;margin-bottom:28px;overflow:hidden;color:#fff}
+  .hero::before{content:"";position:absolute;top:-60px;right:-60px;width:280px;height:280px;background:radial-gradient(circle,rgba(245,130,32,0.5) 0%,transparent 70%);border-radius:50%}
+  .hero .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(245,130,32,0.25);border:1px solid rgba(245,130,32,0.4);color:#FFD9B8;padding:7px 14px;border-radius:var(--radius-pill);font-size:12px;font-weight:700;margin-bottom:18px}
+  .hero h1{font-size:34px;font-weight:800;line-height:1.15;letter-spacing:-0.8px;margin-bottom:14px;max-width:680px;position:relative;z-index:2}
+  .hero p{font-size:15px;color:#D6E4FF;max-width:620px;line-height:1.6;position:relative;z-index:2}
+  .hero-stats{display:flex;gap:14px;margin-top:24px;position:relative;z-index:2;flex-wrap:wrap}
+  .hero-stat{background:rgba(255,255,255,0.12);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.18);border-radius:14px;padding:14px 18px;min-width:140px}
+  .hero-stat b{display:block;font-size:22px;font-weight:800}
+  .hero-stat span{font-size:12px;color:#BCD3FF;font-weight:600}
+  .card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);margin-bottom:24px}
+  .card h2{font-size:20px;font-weight:800;letter-spacing:-0.3px;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+  .card h2 i{color:var(--blue);font-size:18px}
+  .card .sub{font-size:13px;color:var(--text2);margin-bottom:18px;line-height:1.5}
+  .leg-bar{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:8px}
+  .leg-chip{padding:7px 14px;border-radius:var(--radius-pill);font-size:12px;font-weight:700;color:var(--text2);background:var(--bg);cursor:pointer;transition:all 0.15s;border:1px solid transparent}
+  .leg-chip:hover{background:var(--blue-soft);color:var(--blue)}.leg-chip.active{background:var(--blue);color:#fff}
+  .leg-row{background:#fff;border:1px solid var(--border);border-radius:14px;padding:14px 18px;margin-bottom:8px;display:flex;align-items:center;gap:16px;transition:all 0.15s}
+  .leg-row:hover{border-color:var(--blue-soft);box-shadow:var(--shadow)}
+  .leg-icon{width:42px;height:42px;border-radius:11px;background:var(--blue-soft);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+  .leg-body{flex:1;min-width:0}
+  .leg-title{font-size:14px;font-weight:700;color:var(--text);margin-bottom:3px}
+  .leg-meta{font-size:12px;color:var(--text2);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .leg-meta .dot{width:3px;height:3px;background:var(--text3);border-radius:50%}
+  .leg-tag{padding:4px 9px;border-radius:8px;font-size:10.5px;font-weight:800;letter-spacing:0.3px;background:var(--bg);color:var(--text2)}
+  .leg-status{padding:5px 11px;border-radius:var(--radius-pill);font-size:10.5px;font-weight:800;letter-spacing:0.4px}
+  .leg-status.vigente{background:var(--green-soft);color:#047857}
+  .leg-status.revogada{background:var(--red-soft);color:#B91C1C}
+  @media (max-width:760px){.sidebar{transform:translateX(-100%)}.main{margin-left:0}.content{padding:20px}.hero{padding:28px 24px}.hero h1{font-size:24px}}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="sb-head"><img src="LOGO.png" alt="FarmaGuia"/><div><div class="name">FarmaGuia</div><div class="sub">Guia de consulta</div></div></div>
+  <div class="sb-section">Início</div>
+  <nav class="sb-nav">
+    <a class="sb-item" href="dashboard.html"><i class="fa-solid fa-house"></i> Painel</a>
+    <a class="sb-item" href="comece-aqui.html"><i class="fa-solid fa-flag"></i> Comece aqui</a>
+  </nav>
+  <div class="sb-section">Consulta</div>
+  <nav class="sb-nav">
+    <a class="sb-item" href="controlados.html"><i class="fa-solid fa-pills"></i> Controlados</a>
+    <a class="sb-item" href="receituarios.html"><i class="fa-solid fa-prescription"></i> Receituários <span class="pill">9</span></a>
+    <a class="sb-item" href="antimicrobianos.html"><i class="fa-solid fa-bacteria"></i> Antimicrobianos</a>
+    <a class="sb-item" href="cannabis.html"><i class="fa-solid fa-cannabis"></i> Cannabis</a>
+    <a class="sb-item" href="antiparkinson.html"><i class="fa-solid fa-brain"></i> Antiparkinson <span class="pill">180d</span></a>
+    <a class="sb-item" href="qpc.html"><i class="fa-solid fa-book-medical"></i> Guia QPC</a>
+    <a class="sb-item" href="intercambialidade.html"><i class="fa-solid fa-arrows-rotate"></i> Intercambialidade</a>
+  </nav>
+  <div class="sb-section">Legislação</div>
+  <nav class="sb-nav">
+    <a class="sb-item active" href="legislacao.html"><i class="fa-solid fa-scale-balanced"></i> Portarias e RDCs</a>
+    <a class="sb-item" href="escrituracao.html"><i class="fa-solid fa-file-pen"></i> Escrituração</a>
+  </nav>
+  <div class="sb-section">Recursos</div>
+  <nav class="sb-nav">
+    <a class="sb-item" href="arquivos.html"><i class="fa-solid fa-file-pdf"></i> Arquivos</a>
+    <a class="sb-item" href="aulas.html"><i class="fa-solid fa-circle-play"></i> Vídeos do balcão</a>
+    <a class="sb-item" href="faq.html"><i class="fa-solid fa-circle-question"></i> FAQ</a>
+    <a class="sb-item" href="login.html"><i class="fa-solid fa-right-from-bracket"></i> Sair</a>
+  </nav>
+  <div class="sb-foot"><img src="https://i.pravatar.cc/72?img=12" alt="user"/><div class="who"><b>Francis Luis</b><span>Farmacêutico RT</span></div><i class="fa-solid fa-gear"></i></div>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div class="crumbs">
+      <a href="dashboard.html">Painel</a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <a href="#">Legislação</a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <span class="here">Portarias e RDCs</span>
+    </div>
+    <div class="search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input id="q" placeholder="Buscar Portaria, RDC, Lei…"/>
+      <kbd>Ctrl K</kbd>
+    </div>
+    <button class="icon-btn"><i class="fa-regular fa-bell"></i><span class="dot"></span></button>
+    <button class="icon-btn"><i class="fa-solid fa-bolt"></i></button>
+  </header>
+
+  <div class="content">
+    <section class="hero">
+      <div class="badge"><i class="fa-solid fa-scale-balanced"></i> Base legal completa</div>
+      <h1>Legislação de Medicamentos Controlados</h1>
+      <p>37 normas vigentes e revogadas que regem o controle de medicamentos no Brasil. Filtre por categoria, pesquise pelo número ou título da norma.</p>
+      <div class="hero-stats">
+        <div class="hero-stat"><b>37</b><span>Normas catalogadas</span></div>
+        <div class="hero-stat"><b>34</b><span>Vigentes</span></div>
+        <div class="hero-stat"><b>3</b><span>Revogadas</span></div>
+        <div class="hero-stat"><b>7</b><span>Categorias</span></div>
+      </div>
+    </section>
+
+    <div class="card">
+      <h2><i class="fa-solid fa-folder-tree"></i> Filtrar por categoria</h2>
+      <p class="sub">Clique em uma tag para filtrar a lista</p>
+
+      <div class="leg-bar">
+        <span class="leg-chip active" data-f="todas">Todas (37)</span>
+        <span class="leg-chip" data-f="Controle Especial">Controle Especial</span>
+        <span class="leg-chip" data-f="Antimicrobianos">Antimicrobianos</span>
+        <span class="leg-chip" data-f="Cannabis">Cannabis</span>
+        <span class="leg-chip" data-f="Anorexígenos">Anorexígenos</span>
+        <span class="leg-chip" data-f="SNGPC">SNGPC</span>
+        <span class="leg-chip" data-f="Anabolizantes">Anabolizantes</span>
+      </div>
+
+      <div id="legList"></div>
+    </div>
+  </div>
+</main>
+
+<script>
+  const legs = [
+    {n:"Portaria SVS/MS nº 344/1998",d:"Regulamento Técnico sobre substâncias e medicamentos sujeitos a controle especial",c:"Controle Especial",s:"vigente"},
+    {n:"Portaria SVS/MS nº 06/1999",d:"Aprova instruções para impressão de notificações de receita",c:"Controle Especial",s:"vigente"},
+    {n:"Resolução RDC ANVISA nº 67/2007",d:"Atualização das listas de substâncias entorpecentes, psicotrópicas, precursoras e outras",c:"Controle Especial",s:"vigente"},
+    {n:"Portaria SVS/MS nº 1.083/2020",d:"Atualização das listas de substâncias sujeitas a controle especial",c:"Controle Especial",s:"vigente"},
+    {n:"Resolução RE ANVISA nº 2.555/2019",d:"Atualização do Anexo I da Portaria 344/98 (listas A, B, C, D, E, F)",c:"Controle Especial",s:"vigente"},
+    {n:"Lei nº 13.840/2019",d:"Dispõe sobre o Sistema Nacional de Políticas Públicas sobre Drogas",c:"Controle Especial",s:"vigente"},
+    {n:"RDC ANVISA nº 753/2022",d:"Atualização de listas",c:"Controle Especial",s:"vigente"},
+    {n:"RDC ANVISA nº 855/2024",d:"Atualização de listas",c:"Controle Especial",s:"vigente"},
+    {n:"RDC ANVISA nº 893/2024",d:"Atualização de listas",c:"Controle Especial",s:"vigente"},
+    {n:"RDC ANVISA nº 922/2024",d:"Atualização de listas",c:"Controle Especial",s:"vigente"},
+    {n:"RDC ANVISA nº 965/2025",d:"Atualização de listas",c:"Controle Especial",s:"vigente"},
+    {n:"RDC ANVISA nº 982/2025",d:"Atualização de listas",c:"Controle Especial",s:"vigente"},
+    {n:"RDC ANVISA nº 1.012/2025",d:"Atualização de listas",c:"Controle Especial",s:"vigente"},
+    {n:"RDC ANVISA nº 471/2021",d:"Dispõe sobre a prescrição, dispensação e controle de antimicrobianos",c:"Antimicrobianos",s:"vigente"},
+    {n:"RDC ANVISA nº 20/2011",d:"Revogada pela RDC 471/2021",c:"Antimicrobianos",s:"revogada"},
+    {n:"RDC ANVISA nº 44/2010",d:"Institui a retenção de receita",c:"Antimicrobianos",s:"revogada"},
+    {n:"IN ANVISA nº 108/2021",d:"Lista de antimicrobianos de uso sob prescrição",c:"Antimicrobianos",s:"vigente"},
+    {n:"RDC ANVISA nº 593/2022",d:"Atualização de listas",c:"Antimicrobianos",s:"vigente"},
+    {n:"RDC ANVISA nº 770/2022",d:"Atualização de listas",c:"Antimicrobianos",s:"vigente"},
+    {n:"RDC ANVISA nº 906/2024",d:"Atualização de listas",c:"Antimicrobianos",s:"vigente"},
+    {n:"RDC ANVISA nº 939/2024",d:"Atualização de listas",c:"Antimicrobianos",s:"vigente"},
+    {n:"RDC ANVISA nº 951/2024",d:"Atualização de listas",c:"Antimicrobianos",s:"vigente"},
+    {n:"RDC ANVISA nº 956/2024",d:"Atualização de listas",c:"Antimicrobianos",s:"vigente"},
+    {n:"RDC ANVISA nº 975/2025",d:"Atualização de listas",c:"Antimicrobianos",s:"vigente"},
+    {n:"RDC ANVISA nº 988/2025",d:"Atualização de listas",c:"Antimicrobianos",s:"vigente"},
+    {n:"RDC ANVISA nº 994/2025",d:"Atualização de listas",c:"Antimicrobianos",s:"vigente"},
+    {n:"RDC ANVISA nº 1.003/2025",d:"Atualização de listas",c:"Antimicrobianos",s:"vigente"},
+    {n:"RDC ANVISA nº 327/2019",d:"Dispõe sobre a fabricação, importação e comercialização de produtos à base de Cannabis",c:"Cannabis",s:"vigente"},
+    {n:"RDC ANVISA nº 335/2020",d:"Alteração da RDC 327/2019 — autoriza venda em farmácias",c:"Cannabis",s:"vigente"},
+    {n:"RDC ANVISA nº 659/2022",d:"Procedimento simplificado de registro de produtos à base de Cannabis",c:"Cannabis",s:"vigente"},
+    {n:"RDC ANVISA nº 50/2014",d:"Dispõe sobre medidas para controle de anorexígenos",c:"Anorexígenos",s:"vigente"},
+    {n:"Resolução RE ANVISA nº 1.951/2014",d:"Determina a publicação do Guia de Notificação de Receituário de Anorexígenos",c:"Anorexígenos",s:"vigente"},
+    {n:"RDC ANVISA nº 38/2013",d:"Dispõe sobre a atualização das listas de substâncias anabolizantes",c:"Anabolizantes",s:"vigente"},
+    {n:"RDC ANVISA nº 11/2011",d:"Controle de retinoicos e talidomida",c:"Anabolizantes",s:"vigente"},
+    {n:"RDC ANVISA nº 22/2014",d:"Dispõe sobre o Sistema Nacional de Gerenciamento de Produtos Controlados (SNGPC)",c:"SNGPC",s:"vigente"},
+    {n:"Instrução Normativa IN nº 33/2019",d:"Dispõe sobre os procedimentos de escrituração no SNGPC",c:"SNGPC",s:"vigente"},
+    {n:"RDC ANVISA nº 27/2007",d:"Revogada — primeira versão do SNGPC",c:"SNGPC",s:"revogada"}
+  ];
+
+  const list = document.getElementById('legList');
+  function render(){
+    const q = document.getElementById('q').value.toLowerCase();
+    const active = document.querySelector('.leg-chip.active').dataset.f;
+    const filt = legs.filter(x=>{
+      const mq = (x.n+x.d+x.c).toLowerCase().includes(q);
+      const mf = active==='todas' || x.c===active;
+      return mq && mf;
+    });
+    list.innerHTML = filt.map(x=>`
+      <div class="leg-row">
+        <div class="leg-icon"><i class="fa-solid fa-file-shield"></i></div>
+        <div class="leg-body">
+          <div class="leg-title">${x.n}</div>
+          <div class="leg-meta">
+            <span class="leg-tag">${x.c}</span>
+            <span class="dot"></span>
+            <span>${x.d}</span>
+          </div>
+        </div>
+        <span class="leg-status ${x.s}">${x.s.charAt(0).toUpperCase()+x.s.slice(1)}</span>
+      </div>
+    `).join('') || '<div style="text-align:center;padding:40px;color:var(--text3)"><i class="fa-solid fa-folder-open" style="font-size:32px;margin-bottom:10px"></i><br/>Nenhuma norma encontrada</div>';
+  }
+  document.querySelectorAll('.leg-chip').forEach(c=>c.addEventListener('click',()=>{document.querySelectorAll('.leg-chip').forEach(x=>x.classList.remove('active'));c.classList.add('active');render();}));
+  document.getElementById('q').addEventListener('input',render);
+  render();
+</script>
+</body>
+</html>

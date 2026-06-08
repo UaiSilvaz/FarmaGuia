@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Produtos de Cannabis — FarmaGuia</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+  :root{--blue:#2563EB;--blue-light:#3B82F6;--blue-dark:#1E40AF;--blue-soft:#DBEAFE;--orange:#F58220;--orange-light:#FF9F45;--orange-dark:#E06A0F;--orange-soft:#FFE8D6;--green:#10B981;--green-soft:#D1FAE5;--red:#EF4444;--red-soft:#FEE2E2;--text:#1F2A4A;--text2:#5A6B85;--text3:#94A3B8;--border:#E2EAF7;--bg:#F4F8FF;--card:#ffffff;--radius:20px;--radius-sm:12px;--radius-pill:999px;--shadow:0 6px 24px rgba(37,99,235,0.08);--sidebar-w:264px;}
+  *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}a{text-decoration:none;color:inherit}button{font-family:inherit;cursor:pointer;border:none;background:none}
+  .sidebar{position:fixed;top:0;left:0;bottom:0;width:var(--sidebar-w);background:#fff;border-right:1px solid var(--border);display:flex;flex-direction:column;z-index:50;overflow-y:auto}
+  .sb-head{padding:24px 22px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
+  .sb-head img{height:40px;width:auto}
+  .sb-head .name{font-weight:800;font-size:16px}
+  .sb-head .sub{font-size:11px;color:var(--text3);font-weight:600;letter-spacing:0.5px;text-transform:uppercase}
+  .sb-section{padding:18px 14px 6px;font-size:10.5px;font-weight:800;color:var(--text3);letter-spacing:1.2px;text-transform:uppercase;padding-left:22px}
+  .sb-nav{flex:1;padding:4px 12px 16px}
+  .sb-item{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;color:var(--text2);font-weight:600;font-size:14px;margin-bottom:2px;transition:all 0.15s}
+  .sb-item:hover{background:var(--bg);color:var(--text)}
+  .sb-item.active{background:linear-gradient(135deg,var(--green) 0%,#34D399 100%);color:#fff;box-shadow:0 8px 20px rgba(16,185,129,0.3)}
+  .sb-item.active i{color:#fff}
+  .sb-item i{width:18px;text-align:center;font-size:14px;color:var(--text3)}
+  .sb-foot{padding:16px;border-top:1px solid var(--border);display:flex;align-items:center;gap:10px}
+  .sb-foot img{height:36px;width:36px;border-radius:50%;object-fit:cover}
+  .sb-foot .who{flex:1;line-height:1.2}.sb-foot .who b{font-size:13px;display:block}.sb-foot .who span{font-size:11px;color:var(--text3)}
+  .main{margin-left:var(--sidebar-w);min-height:100vh;display:flex;flex-direction:column}
+  .topbar{position:sticky;top:0;z-index:40;background:rgba(244,248,255,0.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:14px 32px;display:flex;align-items:center;gap:16px}
+  .crumbs{font-size:13px;color:var(--text2);font-weight:500;display:flex;align-items:center;gap:8px}
+  .crumbs a{color:var(--text2)}.crumbs a:hover{color:var(--blue)}
+  .crumbs i{font-size:10px;color:var(--text3)}.crumbs .here{color:var(--text);font-weight:700}
+  .search{margin-left:auto;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--border);border-radius:var(--radius-pill);padding:9px 16px;width:360px;transition:all 0.15s}
+  .search:focus-within{border-color:var(--blue);box-shadow:0 0 0 4px var(--blue-soft)}
+  .search i{color:var(--text3);font-size:13px}
+  .search input{flex:1;border:none;outline:none;background:transparent;font-family:inherit;font-size:13.5px}
+  .search kbd{font-family:inherit;font-size:10px;font-weight:800;background:var(--bg);color:var(--text2);padding:3px 7px;border-radius:6px;border:1px solid var(--border)}
+  .icon-btn{width:38px;height:38px;border-radius:12px;background:#fff;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text2);cursor:pointer;position:relative}
+  .icon-btn:hover{background:var(--blue-soft);color:var(--blue);border-color:var(--blue-soft)}
+  .icon-btn .dot{position:absolute;top:8px;right:8px;width:8px;height:8px;background:var(--orange);border:2px solid #fff;border-radius:50%}
+  .content{padding:32px;max-width:1400px;width:100%;margin:0 auto}
+  .hero{position:relative;background:linear-gradient(135deg,#065F46 0%,#10B981 50%,#34D399 100%);border-radius:var(--radius);padding:40px 44px;margin-bottom:28px;overflow:hidden;color:#fff}
+  .hero::before{content:"";position:absolute;top:-60px;right:-60px;width:280px;height:280px;background:radial-gradient(circle,rgba(245,130,32,0.5) 0%,transparent 70%);border-radius:50%}
+  .hero .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.3);color:#A7F3D0;padding:7px 14px;border-radius:var(--radius-pill);font-size:12px;font-weight:700;margin-bottom:18px}
+  .hero h1{font-size:34px;font-weight:800;line-height:1.15;letter-spacing:-0.8px;margin-bottom:14px;max-width:680px;position:relative;z-index:2}
+  .hero p{font-size:15px;color:#A7F3D0;max-width:620px;line-height:1.6;position:relative;z-index:2}
+  .grid-2{display:grid;grid-template-columns:1.4fr 1fr;gap:24px}
+  .card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);margin-bottom:24px}
+  .card h2{font-size:20px;font-weight:800;letter-spacing:-0.3px;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+  .card h2 i{color:var(--green);font-size:18px}
+  .card .sub{font-size:13px;color:var(--text2);margin-bottom:18px;line-height:1.5}
+  .flow{display:flex;flex-direction:column;gap:14px}
+  .flow-step{display:flex;gap:14px;padding:16px;background:var(--bg);border-radius:14px;border:1px solid var(--border);transition:all 0.15s}
+  .flow-step:hover{border-color:var(--green-soft);box-shadow:var(--shadow)}
+  .flow-num{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--green) 0%,#34D399 100%);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;flex-shrink:0}
+  .flow-body h4{font-size:14px;font-weight:800;margin-bottom:4px}
+  .flow-body p{font-size:12.5px;color:var(--text2);line-height:1.6}
+  .alert{background:linear-gradient(135deg,#FEF3C7 0%,#FFFBEB 100%);border:1px solid var(--yellow);border-radius:14px;padding:16px 20px;display:flex;align-items:flex-start;gap:12px;margin:16px 0}
+  .alert i{color:var(--yellow);font-size:18px;margin-top:2px}
+  .alert p{font-size:13px;color:#78350F;line-height:1.55}
+  .alert p b{color:#422006}
+  .cta{background:linear-gradient(135deg,var(--orange) 0%,var(--orange-light) 100%);color:#fff;border-radius:var(--radius);padding:24px 28px;display:flex;align-items:center;gap:18px;box-shadow:0 12px 30px rgba(245,130,32,0.3);margin-top:24px}
+  .cta i{font-size:28px}
+  .cta b{font-size:16px;font-weight:800;display:block}
+  .cta p{font-size:13px;color:#FFF1E2;margin-top:3px}
+  .cta .btn{margin-left:auto;background:#fff;color:var(--orange-dark);padding:11px 22px;border-radius:var(--radius-pill);font-weight:800;font-size:13px;display:flex;align-items:center;gap:6px}
+  .produto{background:#fff;border:1px solid var(--border);border-radius:14px;padding:16px 18px;display:flex;align-items:center;gap:14px;margin-bottom:10px;transition:all 0.15s}
+  .produto:hover{border-color:var(--green-soft);box-shadow:var(--shadow)}
+  .produto-icon{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,#065F46 0%,#10B981 100%);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+  .produto h4{font-size:13.5px;font-weight:800;margin-bottom:2px}
+  .produto p{font-size:11.5px;color:var(--text2);line-height:1.4}
+  .produto .tag{margin-left:auto;padding:4px 10px;border-radius:var(--radius-pill);font-size:10px;font-weight:800;background:var(--green-soft);color:#047857}
+  @media (max-width:1100px){.grid-2{grid-template-columns:1fr}}
+  @media (max-width:760px){.sidebar{transform:translateX(-100%)}.main{margin-left:0}.content{padding:20px}.hero{padding:28px 24px}.hero h1{font-size:24px}}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="sb-head"><img src="LOGO.png" alt="FarmaGuia"/><div><div class="name">FarmaGuia</div><div class="sub">Guia de consulta</div></div></div>
+  <div class="sb-section">Início</div>
+  <nav class="sb-nav">
+    <a class="sb-item" href="dashboard.html"><i class="fa-solid fa-house"></i> Painel</a>
+    <a class="sb-item" href="comece-aqui.html"><i class="fa-solid fa-flag"></i> Comece aqui</a>
+  </nav>
+  <div class="sb-section">Consulta</div>
+  <nav class="sb-nav">
+    <a class="sb-item" href="controlados.html"><i class="fa-solid fa-pills"></i> Controlados</a>
+    <a class="sb-item" href="receituarios.html"><i class="fa-solid fa-prescription"></i> Receituários</a>
+    <a class="sb-item" href="antimicrobianos.html"><i class="fa-solid fa-bacteria"></i> Antimicrobianos</a>
+    <a class="sb-item active" href="cannabis.html"><i class="fa-solid fa-cannabis"></i> Cannabis</a>
+    <a class="sb-item" href="antiparkinson.html"><i class="fa-solid fa-brain"></i> Antiparkinson</a>
+    <a class="sb-item" href="qpc.html"><i class="fa-solid fa-book-medical"></i> Guia QPC</a>
+    <a class="sb-item" href="intercambialidade.html"><i class="fa-solid fa-arrows-rotate"></i> Intercambialidade</a>
+  </nav>
+  <div class="sb-section">Legislação</div>
+  <nav class="sb-nav">
+    <a class="sb-item" href="legislacao.html"><i class="fa-solid fa-scale-balanced"></i> Portarias e RDCs</a>
+    <a class="sb-item" href="escrituracao.html"><i class="fa-solid fa-file-pen"></i> Escrituração</a>
+  </nav>
+  <div class="sb-section">Recursos</div>
+  <nav class="sb-nav">
+    <a class="sb-item" href="arquivos.html"><i class="fa-solid fa-file-pdf"></i> Arquivos</a>
+    <a class="sb-item" href="aulas.html"><i class="fa-solid fa-circle-play"></i> Vídeos do balcão</a>
+    <a class="sb-item" href="faq.html"><i class="fa-solid fa-circle-question"></i> FAQ</a>
+    <a class="sb-item" href="login.html"><i class="fa-solid fa-right-from-bracket"></i> Sair</a>
+  </nav>
+  <div class="sb-foot"><img src="https://i.pravatar.cc/72?img=12" alt="user"/><div class="who"><b>Francis Luis</b><span>Farmacêutico RT</span></div><i class="fa-solid fa-gear"></i></div>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div class="crumbs">
+      <a href="dashboard.html">Painel</a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <a href="#">Consulta</a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <span class="here">Cannabis</span>
+    </div>
+    <div class="search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input placeholder="Buscar produto, canabinoide…"/>
+      <kbd>Ctrl K</kbd>
+    </div>
+    <button class="icon-btn"><i class="fa-regular fa-bell"></i><span class="dot"></span></button>
+    <button class="icon-btn"><i class="fa-solid fa-bolt"></i></button>
+  </header>
+
+  <div class="content">
+    <section class="hero">
+      <div class="badge"><i class="fa-solid fa-cannabis"></i> RDC 327/2019 · RDC 335/2020 · THC ≤ 0,2%</div>
+      <h1>Produtos de Cannabis</h1>
+      <p>Regidos pela <b>RDC ANVISA nº 327/2019</b> e atualizações, os produtos à base de Cannabis podem ser <b>dispensados em farmácias</b> mediante Receita de Controle Especial, com retenção e escrituração no SNGPC.</p>
+    </section>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2><i class="fa-solid fa-clipboard-list"></i> Fluxo de dispensação</h2>
+        <p class="sub">Passo a passo para dispensar produtos de Cannabis</p>
+
+        <div class="flow">
+          <div class="flow-step">
+            <div class="flow-num">1</div>
+            <div class="flow-body">
+              <h4>Receber Receita de Controle Especial</h4>
+              <p>Em 2 vias, emitida por médico legalmente habilitado (CRM/UF). Verificar dados do paciente, prescritor, princípio ativo, dose e posologia.</p>
+            </div>
+          </div>
+
+          <div class="flow-step">
+            <div class="flow-num">2</div>
+            <div class="flow-body">
+              <h4>Verificar concentração de THC</h4>
+              <p>THC deve ser ≤ 0,2%. Acima disso, o produto segue as regras da Portaria 344/98 (Notificação A).</p>
+            </div>
+          </div>
+
+          <div class="flow-step">
+            <div class="flow-num">3</div>
+            <div class="flow-body">
+              <h4>Confirmar produto registrado</h4>
+              <p>Verificar se o produto possui registro válido na ANVISA e se está disponível na farmácia.</p>
+            </div>
+          </div>
+
+          <div class="flow-step">
+            <div class="flow-num">4</div>
+            <div class="flow-body">
+              <h4>Termo de consentimento</h4>
+              <p>Paciente ou responsável deve assinar <b>termo de consentimento livre e esclarecido</b>, conforme modelo da ANVISA.</p>
+            </div>
+          </div>
+
+          <div class="flow-step">
+            <div class="flow-num">5</div>
+            <div class="flow-body">
+              <h4>Reter 1ª via da receita</h4>
+              <p>Carimbar a 2ª via e devolver ao paciente. Arquivar a 1ª via por 2 anos.</p>
+            </div>
+          </div>
+
+          <div class="flow-step">
+            <div class="flow-num">6</div>
+            <div class="flow-body">
+              <h4>Escrever no SNGPC</h4>
+              <p>Registrar a dispensação em até <b>7 dias</b> no sistema.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <h2><i class="fa-solid fa-box"></i> Produtos registrados</h2>
+          <p class="sub">Principais produtos com registro vigente</p>
+
+          <div class="produto">
+            <div class="produto-icon"><i class="fa-solid fa-droplet"></i></div>
+            <div><h4>Canabidiol Prati-Donaduzzi</h4><p>200 mg/ml · CBD isolado</p></div>
+            <span class="tag">CBD</span>
+          </div>
+
+          <div class="produto">
+            <div class="produto-icon"><i class="fa-solid fa-droplet"></i></div>
+            <div><h4>Belivray (Zelnova)</h4><p>79,84 mg/ml · CBD isolado</p></div>
+            <span class="tag">CBD</span>
+          </div>
+
+          <div class="produto">
+            <div class="produto-icon"><i class="fa-solid fa-droplet"></i></div>
+            <div><h4>Canabiol (Greencare)</h4><p>17,18 mg/ml · CBD isolado</p></div>
+            <span class="tag">CBD</span>
+          </div>
+
+          <div class="produto">
+            <div class="produto-icon"><i class="fa-solid fa-droplet"></i></div>
+            <div><h4>Ver-1 (CBD Pharma)</h4><p>200 mg/ml · CBD isolado</p></div>
+            <span class="tag">CBD</span>
+          </div>
+
+          <div class="produto">
+            <div class="produto-icon"><i class="fa-solid fa-droplet"></i></div>
+            <div><h4>Mevatyl (Sativex®)</h4><p>27 mg/ml CBD + 25 mg/ml THC</p></div>
+            <span class="tag" style="background:#FEF3C7;color:#92400E">THC + CBD</span>
+          </div>
+        </div>
+
+        <div class="alert">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          <p><b>Atenção:</b> Produtos com THC acima de 0,2% (como o Sativex®) seguem as regras da <b>Portaria 344/98</b> e exigem <b>Notificação de Receita A</b>, não Receita de Controle Especial.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta">
+      <i class="fa-solid fa-scale-balanced"></i>
+      <div>
+        <b>Veja a legislação completa de Cannabis</b>
+        <p>3 normas vigentes (RDC 327/2019, 335/2020, 659/2022)</p>
+      </div>
+      <a class="btn" href="legislacao.html">Ver legislação <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </div>
+</main>
+</body>
+</html>

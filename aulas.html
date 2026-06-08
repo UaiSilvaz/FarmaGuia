@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Vídeos do Balcão — FarmaGuia</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+  :root{--blue:#2563EB;--blue-light:#3B82F6;--blue-dark:#1E40AF;--blue-soft:#DBEAFE;--orange:#F58220;--orange-light:#FF9F45;--orange-dark:#E06A0F;--orange-soft:#FFE8D6;--green:#10B981;--green-soft:#D1FAE5;--red:#EF4444;--red-soft:#FEE2E2;--text:#1F2A4A;--text2:#5A6B85;--text3:#94A3B8;--border:#E2EAF7;--bg:#F4F8FF;--card:#ffffff;--radius:20px;--radius-sm:12px;--radius-pill:999px;--shadow:0 6px 24px rgba(37,99,235,0.08);--sidebar-w:264px;}
+  *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}a{text-decoration:none;color:inherit}button{font-family:inherit;cursor:pointer;border:none;background:none}
+  .sidebar{position:fixed;top:0;left:0;bottom:0;width:var(--sidebar-w);background:#fff;border-right:1px solid var(--border);display:flex;flex-direction:column;z-index:50;overflow-y:auto}
+  .sb-head{padding:24px 22px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
+  .sb-head img{height:40px;width:auto}
+  .sb-head .name{font-weight:800;font-size:16px}
+  .sb-head .sub{font-size:11px;color:var(--text3);font-weight:600;letter-spacing:0.5px;text-transform:uppercase}
+  .sb-section{padding:18px 14px 6px;font-size:10.5px;font-weight:800;color:var(--text3);letter-spacing:1.2px;text-transform:uppercase;padding-left:22px}
+  .sb-nav{flex:1;padding:4px 12px 16px}
+  .sb-item{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;color:var(--text2);font-weight:600;font-size:14px;margin-bottom:2px;transition:all 0.15s}
+  .sb-item:hover{background:var(--bg);color:var(--text)}
+  .sb-item.active{background:linear-gradient(135deg,var(--blue) 0%,var(--blue-light) 100%);color:#fff;box-shadow:0 8px 20px rgba(37,99,235,0.3)}
+  .sb-item.active i{color:#fff}
+  .sb-item i{width:18px;text-align:center;font-size:14px;color:var(--text3)}
+  .sb-foot{padding:16px;border-top:1px solid var(--border);display:flex;align-items:center;gap:10px}
+  .sb-foot img{height:36px;width:36px;border-radius:50%;object-fit:cover}
+  .sb-foot .who{flex:1;line-height:1.2}.sb-foot .who b{font-size:13px;display:block}.sb-foot .who span{font-size:11px;color:var(--text3)}
+  .main{margin-left:var(--sidebar-w);min-height:100vh;display:flex;flex-direction:column}
+  .topbar{position:sticky;top:0;z-index:40;background:rgba(244,248,255,0.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:14px 32px;display:flex;align-items:center;gap:16px}
+  .crumbs{font-size:13px;color:var(--text2);font-weight:500;display:flex;align-items:center;gap:8px}
+  .crumbs a{color:var(--text2)}.crumbs a:hover{color:var(--blue)}
+  .crumbs i{font-size:10px;color:var(--text3)}.crumbs .here{color:var(--text);font-weight:700}
+  .search{margin-left:auto;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--border);border-radius:var(--radius-pill);padding:9px 16px;width:360px;transition:all 0.15s}
+  .search:focus-within{border-color:var(--blue);box-shadow:0 0 0 4px var(--blue-soft)}
+  .search i{color:var(--text3);font-size:13px}
+  .search input{flex:1;border:none;outline:none;background:transparent;font-family:inherit;font-size:13.5px}
+  .search kbd{font-family:inherit;font-size:10px;font-weight:800;background:var(--bg);color:var(--text2);padding:3px 7px;border-radius:6px;border:1px solid var(--border)}
+  .icon-btn{width:38px;height:38px;border-radius:12px;background:#fff;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text2);cursor:pointer;position:relative}
+  .icon-btn:hover{background:var(--blue-soft);color:var(--blue);border-color:var(--blue-soft)}
+  .icon-btn .dot{position:absolute;top:8px;right:8px;width:8px;height:8px;background:var(--orange);border:2px solid #fff;border-radius:50%}
+  .content{padding:32px;max-width:1400px;width:100%;margin:0 auto}
+  .hero{position:relative;background:linear-gradient(135deg,#7C2D12 0%,#EA580C 50%,#FB923C 100%);border-radius:var(--radius);padding:40px 44px;margin-bottom:28px;overflow:hidden;color:#fff}
+  .hero::before{content:"";position:absolute;top:-60px;right:-60px;width:280px;height:280px;background:radial-gradient(circle,rgba(255,255,255,0.18) 0%,transparent 70%);border-radius:50%}
+  .hero .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.3);color:#FED7AA;padding:7px 14px;border-radius:var(--radius-pill);font-size:12px;font-weight:700;margin-bottom:18px}
+  .hero h1{font-size:34px;font-weight:800;line-height:1.15;letter-spacing:-0.8px;margin-bottom:14px;max-width:680px;position:relative;z-index:2}
+  .hero p{font-size:15px;color:#FED7AA;max-width:620px;line-height:1.6;position:relative;z-index:2}
+  .grid-2{display:grid;grid-template-columns:1.4fr 1fr;gap:24px}
+  .card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);margin-bottom:24px}
+  .card h2{font-size:20px;font-weight:800;letter-spacing:-0.3px;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+  .card h2 i{color:var(--blue);font-size:18px}
+  .card .sub{font-size:13px;color:var(--text2);margin-bottom:18px;line-height:1.5}
+  .video-frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#0F172A;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 18px 50px rgba(0,0,0,0.3)}
+  .video-frame::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(37,99,235,0.2) 0%,rgba(245,130,32,0.2) 100%)}
+  .play-btn{width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,0.95);display:flex;align-items:center;justify-content:center;color:var(--blue);font-size:32px;box-shadow:0 12px 40px rgba(0,0,0,0.3);z-index:2;transition:all 0.2s}
+  .video-frame:hover .play-btn{transform:scale(1.1)}
+  .video-label{position:absolute;bottom:18px;left:18px;background:rgba(0,0,0,0.6);backdrop-filter:blur(10px);color:#fff;padding:6px 14px;border-radius:var(--radius-pill);font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px}
+  .video-label i{color:var(--orange)}
+  .info-list{background:var(--bg);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+  .info-item{display:flex;align-items:center;gap:12px;font-size:13.5px}
+  .info-item i{width:32px;height:32px;border-radius:10px;background:var(--blue-soft);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+  .info-item b{color:var(--text);font-weight:800;margin-right:4px}
+  .info-item span{color:var(--text2)}
+  .topicos{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+  .topico{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--bg);border-radius:12px;font-size:13.5px;font-weight:600;color:var(--text)}
+  .topico i{color:var(--orange);font-size:14px}
+  .topico b{color:var(--blue);font-weight:800;margin-right:4px}
+  @media (max-width:1100px){.grid-2{grid-template-columns:1fr}}
+  @media (max-width:760px){.sidebar{transform:translateX(-100%)}.main{margin-left:0}.content{padding:20px}.hero{padding:28px 24px}.hero h1{font-size:24px}}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="sb-head"><img src="LOGO.png" alt="FarmaGuia"/><div><div class="name">FarmaGuia</div><div class="sub">Guia de consulta</div></div></div>
+  <div class="sb-section">Início</div>
+  <nav class="sb-nav">
+    <a class="sb-item" href="dashboard.html"><i class="fa-solid fa-house"></i> Painel</a>
+    <a class="sb-item" href="comece-aqui.html"><i class="fa-solid fa-flag"></i> Comece aqui</a>
+  </nav>
+  <div class="sb-section">Consulta</div>
+  <nav class="sb-nav">
+    <a class="sb-item" href="controlados.html"><i class="fa-solid fa-pills"></i> Controlados</a>
+    <a class="sb-item" href="receituarios.html"><i class="fa-solid fa-prescription"></i> Receituários</a>
+    <a class="sb-item" href="antimicrobianos.html"><i class="fa-solid fa-bacteria"></i> Antimicrobianos</a>
+    <a class="sb-item" href="cannabis.html"><i class="fa-solid fa-cannabis"></i> Cannabis</a>
+    <a class="sb-item" href="antiparkinson.html"><i class="fa-solid fa-brain"></i> Antiparkinson</a>
+    <a class="sb-item" href="qpc.html"><i class="fa-solid fa-book-medical"></i> Guia QPC</a>
+    <a class="sb-item" href="intercambialidade.html"><i class="fa-solid fa-arrows-rotate"></i> Intercambialidade</a>
+  </nav>
+  <div class="sb-section">Legislação</div>
+  <nav class="sb-nav">
+    <a class="sb-item" href="legislacao.html"><i class="fa-solid fa-scale-balanced"></i> Portarias e RDCs</a>
+    <a class="sb-item" href="escrituracao.html"><i class="fa-solid fa-file-pen"></i> Escrituração</a>
+  </nav>
+  <div class="sb-section">Recursos</div>
+  <nav class="sb-nav">
+    <a class="sb-item" href="arquivos.html"><i class="fa-solid fa-file-pdf"></i> Arquivos</a>
+    <a class="sb-item active" href="aulas.html"><i class="fa-solid fa-circle-play"></i> Vídeos do balcão</a>
+    <a class="sb-item" href="faq.html"><i class="fa-solid fa-circle-question"></i> FAQ</a>
+    <a class="sb-item" href="login.html"><i class="fa-solid fa-right-from-bracket"></i> Sair</a>
+  </nav>
+  <div class="sb-foot"><img src="https://i.pravatar.cc/72?img=12" alt="user"/><div class="who"><b>Francis Luis</b><span>Farmacêutico RT</span></div><i class="fa-solid fa-gear"></i></div>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div class="crumbs">
+      <a href="dashboard.html">Painel</a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <a href="#">Recursos</a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <span class="here">Vídeos do balcão</span>
+    </div>
+    <div class="search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input placeholder="Buscar vídeo, tema, ministrante…"/>
+      <kbd>Ctrl K</kbd>
+    </div>
+    <button class="icon-btn"><i class="fa-regular fa-bell"></i><span class="dot"></span></button>
+    <button class="icon-btn"><i class="fa-solid fa-bolt"></i></button>
+  </header>
+
+  <div class="content">
+    <section class="hero">
+      <div class="badge"><i class="fa-solid fa-circle-play"></i> Vídeo-aulas rápidas para o balcão</div>
+      <h1>Regras para Dispensação de Controlados</h1>
+      <p>Aprenda na prática, em <b>vídeos curtos e diretos</b>, como fazer a dispensação correta de medicamentos controlados, antimicrobianos, cannabis e muito mais.</p>
+    </section>
+
+    <div class="grid-2">
+      <div class="card">
+        <h2><i class="fa-solid fa-play"></i> Aula 01 — Regras para Dispensação</h2>
+        <p class="sub">Aprenda a dispensar controlados, antimicrobianos, cannabis e mais</p>
+
+        <div class="video-frame">
+          <div class="play-btn"><i class="fa-solid fa-play" style="margin-left:4px"></i></div>
+          <div class="video-label"><i class="fa-solid fa-circle" style="font-size:8px"></i> 18:24 · Aula prática</div>
+        </div>
+
+        <div class="info-list" style="margin-top:20px">
+          <div class="info-item"><i class="fa-solid fa-user-tie"></i><div><b>Ministrante:</b> <span>Dra. Ana Carolina — CRF-SP 35.421</span></div></div>
+          <div class="info-item"><i class="fa-solid fa-calendar"></i><div><b>Atualizado em:</b> <span>04 de junho de 2026</span></div></div>
+          <div class="info-item"><i class="fa-solid fa-clock"></i><div><b>Duração:</b> <span>18 minutos e 24 segundos</span></div></div>
+          <div class="info-item"><i class="fa-solid fa-language"></i><div><b>Idioma:</b> <span>Português (Brasil)</span></div></div>
+          <div class="info-item"><i class="fa-solid fa-eye"></i><div><b>Visualizações:</b> <span>2.348 farmacêuticos</span></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2><i class="fa-solid fa-list-check"></i> Tópicos da aula</h2>
+        <p class="sub">O que você vai aprender</p>
+
+        <div class="topicos">
+          <div class="topico"><i class="fa-solid fa-circle-play"></i><div><b>00:00</b> Apresentação e objetivo da aula</div></div>
+          <div class="topico"><i class="fa-solid fa-circle-play"></i><div><b>02:30</b> Como identificar a tarja correta</div></div>
+          <div class="topico"><i class="fa-solid fa-circle-play"></i><div><b>05:10</b> Notificação de Receita A (amarela)</div></div>
+          <div class="topico"><i class="fa-solid fa-circle-play"></i><div><b>08:00</b> Notificação de Receita B (azul)</div></div>
+          <div class="topico"><i class="fa-solid fa-circle-play"></i><div><b>10:45</b> Receita de Controle Especial (C1-C5)</div></div>
+          <div class="topico"><i class="fa-solid fa-circle-play"></i><div><b>13:20</b> Antimicrobianos: retenção e validade</div></div>
+          <div class="topico"><i class="fa-solid fa-circle-play"></i><div><b>15:50</b> Cannabis medicinal: RDC 327/2019</div></div>
+          <div class="topico"><i class="fa-solid fa-circle-play"></i><div><b>17:00</b> Casos especiais e como recusar</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><i class="fa-solid fa-folder-open"></i> Materiais de apoio</h2>
+      <p class="sub">Acesse os documentos citados na aula</p>
+
+      <ul style="font-size:13.5px;color:var(--text2);line-height:1.9;padding-left:18px;margin-top:14px">
+        <li><a href="legislacao.html" style="color:var(--blue);font-weight:700">Portaria SVS/MS nº 344/1998</a> — texto completo</li>
+        <li><a href="controlados.html" style="color:var(--blue);font-weight:700">Tabela Resumida</a> — regras por lista (A, B, C, D)</li>
+        <li><a href="qpc.html" style="color:var(--blue);font-weight:700">Guia QPC</a> — 218 medicamentos controlados</li>
+        <li><a href="receituarios.html" style="color:var(--blue);font-weight:700">9 Receituários</a> — modelos oficiais</li>
+        <li><a href="escrituracao.html" style="color:var(--blue);font-weight:700">SNGPC</a> — passo a passo da escrituração</li>
+      </ul>
+    </div>
+  </div>
+</main>
+</body>
+</html>

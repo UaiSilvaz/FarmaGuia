@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Antiparkinson e Anticonvulsivantes — FarmaGuia</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+  :root{
+    --blue:#2563EB;--blue-light:#3B82F6;--blue-dark:#1E40AF;--blue-soft:#DBEAFE;
+    --orange:#F58220;--orange-light:#FF9F45;--orange-dark:#E06A0F;--orange-soft:#FFE8D6;
+    --green:#10B981;--green-soft:#D1FAE5;
+    --red:#EF4444;--red-soft:#FEE2E2;
+    --yellow:#F59E0B;--yellow-soft:#FEF3C7;
+    --purple:#8B5CF6;--purple-soft:#EDE9FE;
+    --text:#1F2A4A;--text2:#5A6B85;--text3:#94A3B8;
+    --border:#E2EAF7;--bg:#F4F8FF;--bg2:#E8F0FE;--card:#ffffff;
+    --radius:20px;--radius-sm:12px;--radius-pill:999px;
+    --shadow:0 6px 24px rgba(37,99,235,0.08);
+    --shadow-hover:0 18px 50px rgba(37,99,235,0.16);
+    --sidebar-w:264px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  html,body{height:100%}
+  body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+  a{text-decoration:none;color:inherit}
+  button{font-family:inherit;cursor:pointer;border:none;background:none}
+
+  .sidebar{position:fixed;top:0;left:0;bottom:0;width:var(--sidebar-w);background:#fff;border-right:1px solid var(--border);display:flex;flex-direction:column;z-index:50;overflow-y:auto}
+  .sb-head{padding:24px 22px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
+  .sb-head img{height:40px;width:auto}
+  .sb-head .name{font-weight:800;font-size:16px}
+  .sb-head .sub{font-size:11px;color:var(--text3);font-weight:600;letter-spacing:0.5px;text-transform:uppercase}
+  .sb-section{padding:18px 14px 6px;font-size:10.5px;font-weight:800;color:var(--text3);letter-spacing:1.2px;text-transform:uppercase;padding-left:22px}
+  .sb-nav{flex:1;padding:4px 12px 16px}
+  .sb-item{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;color:var(--text2);font-weight:600;font-size:14px;margin-bottom:2px;transition:all 0.15s}
+  .sb-item:hover{background:var(--bg);color:var(--text)}
+  .sb-item.active{background:linear-gradient(135deg,var(--blue) 0%,var(--blue-light) 100%);color:#fff;box-shadow:0 8px 20px rgba(37,99,235,0.3)}
+  .sb-item.active i{color:#fff}
+  .sb-item i{width:18px;text-align:center;font-size:14px;color:var(--text3)}
+  .sb-item .pill{margin-left:auto;background:var(--orange-soft);color:var(--orange-dark);font-size:10px;font-weight:800;padding:3px 8px;border-radius:var(--radius-pill)}
+  .sb-item.active .pill{background:rgba(255,255,255,0.25);color:#fff}
+  .sb-foot{padding:16px;border-top:1px solid var(--border);display:flex;align-items:center;gap:10px}
+  .sb-foot img{height:36px;width:36px;border-radius:50%;object-fit:cover}
+  .sb-foot .who{flex:1;line-height:1.2}
+  .sb-foot .who b{font-size:13px;display:block}
+  .sb-foot .who span{font-size:11px;color:var(--text3)}
+  .sb-foot i{color:var(--text3);cursor:pointer}
+
+  .main{margin-left:var(--sidebar-w);min-height:100vh;display:flex;flex-direction:column}
+  .topbar{position:sticky;top:0;z-index:40;background:rgba(244,248,255,0.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:14px 32px;display:flex;align-items:center;gap:16px}
+  .crumbs{font-size:13px;color:var(--text2);font-weight:500;display:flex;align-items:center;gap:8px}
+  .crumbs a{color:var(--text2);transition:color 0.15s}
+  .crumbs a:hover{color:var(--blue)}
+  .crumbs i{font-size:10px;color:var(--text3)}
+  .crumbs .here{color:var(--text);font-weight:700}
+  .search{margin-left:auto;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--border);border-radius:var(--radius-pill);padding:9px 16px;width:360px;transition:all 0.15s}
+  .search:focus-within{border-color:var(--blue);box-shadow:0 0 0 4px var(--blue-soft)}
+  .search i{color:var(--text3);font-size:13px}
+  .search input{flex:1;border:none;outline:none;background:transparent;font-family:inherit;font-size:13.5px;color:var(--text)}
+  .search kbd{font-family:inherit;font-size:10px;font-weight:800;background:var(--bg);color:var(--text2);padding:3px 7px;border-radius:6px;border:1px solid var(--border)}
+  .icon-btn{width:38px;height:38px;border-radius:12px;background:#fff;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text2);cursor:pointer;position:relative}
+  .icon-btn:hover{background:var(--blue-soft);color:var(--blue);border-color:var(--blue-soft)}
+  .icon-btn .dot{position:absolute;top:8px;right:8px;width:8px;height:8px;background:var(--orange);border:2px solid #fff;border-radius:50%}
+
+  .content{padding:32px;max-width:1400px;width:100%;margin:0 auto}
+  .hero{position:relative;background:linear-gradient(135deg,#7C3AED 0%,#A855F7 50%,#C084FC 100%);border-radius:var(--radius);padding:40px 44px;margin-bottom:28px;overflow:hidden;color:#fff}
+  .hero::before{content:"";position:absolute;top:-60px;right:-60px;width:280px;height:280px;background:radial-gradient(circle,rgba(245,130,32,0.5) 0%,transparent 70%);border-radius:50%}
+  .hero::after{content:"";position:absolute;bottom:-40px;left:30%;width:220px;height:220px;background:radial-gradient(circle,rgba(255,255,255,0.08) 0%,transparent 70%);border-radius:50%}
+  .hero .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(245,130,32,0.25);border:1px solid rgba(245,130,32,0.4);color:#FFD9B8;padding:7px 14px;border-radius:var(--radius-pill);font-size:12px;font-weight:700;margin-bottom:18px}
+  .hero .badge i{color:var(--orange-light)}
+  .hero h1{font-size:34px;font-weight:800;line-height:1.15;letter-spacing:-0.8px;margin-bottom:14px;max-width:680px;position:relative;z-index:2}
+  .hero p{font-size:15px;color:#E9D5FF;max-width:620px;line-height:1.6;position:relative;z-index:2}
+  .hero-stats{display:flex;gap:14px;margin-top:24px;position:relative;z-index:2;flex-wrap:wrap}
+  .hero-stat{background:rgba(255,255,255,0.15);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.2);border-radius:14px;padding:14px 18px;min-width:140px}
+  .hero-stat b{display:block;font-size:22px;font-weight:800}
+  .hero-stat span{font-size:12px;color:#E9D5FF;font-weight:600}
+
+  .card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);margin-bottom:24px}
+  .card h2{font-size:20px;font-weight:800;letter-spacing:-0.3px;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+  .card h2 i{color:var(--blue);font-size:18px}
+  .card .sub{font-size:13px;color:var(--text2);margin-bottom:18px;line-height:1.5}
+
+  .summary{background:linear-gradient(135deg,var(--orange-soft) 0%,#FFF7EE 100%);border:1px solid var(--orange);border-radius:var(--radius);padding:20px 24px;margin-bottom:20px;display:flex;align-items:flex-start;gap:14px}
+  .summary i{color:var(--orange);font-size:22px;margin-top:3px}
+  .summary b{color:var(--orange-dark);font-size:14px;display:block;margin-bottom:4px}
+  .summary p{font-size:13px;color:var(--text);line-height:1.55}
+
+  .med-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+  .med-card{background:#fff;border:1px solid var(--border);border-radius:16px;padding:18px 20px;transition:all 0.15s;position:relative;overflow:hidden}
+  .med-card:hover{border-color:var(--purple);box-shadow:0 12px 30px rgba(139,92,246,0.12);transform:translateY(-2px)}
+  .med-card::before{content:"";position:absolute;top:0;left:0;width:4px;bottom:0;background:linear-gradient(180deg,var(--purple) 0%,#A855F7 100%)}
+  .med-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+  .med-icon{width:36px;height:36px;border-radius:10px;background:var(--purple-soft);color:var(--purple);display:flex;align-items:center;justify-content:center;font-size:15px}
+  .med-name{font-size:14.5px;font-weight:800;color:var(--text);letter-spacing:-0.2px}
+  .med-flag{display:inline-flex;align-items:center;gap:4px;background:var(--purple-soft);color:var(--purple);font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:var(--radius-pill);margin-bottom:10px}
+  .med-info{font-size:12.5px;color:var(--text2);line-height:1.6}
+  .med-info b{color:var(--text);font-weight:700}
+  .med-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .med-tag{padding:3px 8px;border-radius:6px;font-size:10.5px;font-weight:700;background:var(--bg);color:var(--text2)}
+
+  .cta{background:linear-gradient(135deg,var(--orange) 0%,var(--orange-light) 100%);color:#fff;border-radius:var(--radius);padding:24px 28px;display:flex;align-items:center;gap:18px;box-shadow:0 12px 30px rgba(245,130,32,0.3);margin-top:24px}
+  .cta i{font-size:28px}
+  .cta b{font-size:16px;font-weight:800;display:block}
+  .cta p{font-size:13px;color:#FFF1E2;margin-top:3px}
+  .cta .btn{margin-left:auto;background:#fff;color:var(--orange-dark);padding:11px 22px;border-radius:var(--radius-pill);font-weight:800;font-size:13px;display:flex;align-items:center;gap:6px}
+
+  @media (max-width:1100px){.med-grid{grid-template-columns:1fr}}
+  @media (max-width:760px){.sidebar{transform:translateX(-100%)}.main{margin-left:0}.content{padding:20px}.hero{padding:28px 24px}.hero h1{font-size:24px}}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sb-head">
+    <img src="LOGO.png" alt="FarmaGuia"/>
+    <div>
+      <div class="name">FarmaGuia</div>
+      <div class="sub">Guia de consulta</div>
+    </div>
+  </div>
+  <div class="sb-section">Início</div>
+  <nav class="sb-nav">
+    <a class="sb-item" href="dashboard.html"><i class="fa-solid fa-house"></i> Painel</a>
+    <a class="sb-item" href="comece-aqui.html"><i class="fa-solid fa-flag"></i> Comece aqui</a>
+  </nav>
+  <div class="sb-section">Consulta</div>
+  <nav class="sb-nav">
+    <a class="sb-item" href="controlados.html"><i class="fa-solid fa-pills"></i> Controlados</a>
+    <a class="sb-item" href="receituarios.html"><i class="fa-solid fa-prescription"></i> Receituários <span class="pill">9</span></a>
+    <a class="sb-item" href="antimicrobianos.html"><i class="fa-solid fa-bacteria"></i> Antimicrobianos</a>
+    <a class="sb-item" href="cannabis.html"><i class="fa-solid fa-cannabis"></i> Cannabis</a>
+    <a class="sb-item active" href="antiparkinson.html"><i class="fa-solid fa-brain"></i> Antiparkinson <span class="pill">180d</span></a>
+    <a class="sb-item" href="qpc.html"><i class="fa-solid fa-book-medical"></i> Guia QPC</a>
+    <a class="sb-item" href="intercambialidade.html"><i class="fa-solid fa-arrows-rotate"></i> Intercambialidade</a>
+  </nav>
+  <div class="sb-section">Legislação</div>
+  <nav class="sb-nav">
+    <a class="sb-item" href="legislacao.html"><i class="fa-solid fa-scale-balanced"></i> Portarias e RDCs</a>
+    <a class="sb-item" href="escrituracao.html"><i class="fa-solid fa-file-pen"></i> Escrituração</a>
+  </nav>
+  <div class="sb-section">Recursos</div>
+  <nav class="sb-nav">
+    <a class="sb-item" href="arquivos.html"><i class="fa-solid fa-file-pdf"></i> Arquivos</a>
+    <a class="sb-item" href="aulas.html"><i class="fa-solid fa-circle-play"></i> Vídeos do balcão</a>
+    <a class="sb-item" href="faq.html"><i class="fa-solid fa-circle-question"></i> FAQ</a>
+    <a class="sb-item" href="login.html"><i class="fa-solid fa-right-from-bracket"></i> Sair</a>
+  </nav>
+  <div class="sb-foot">
+    <img src="https://i.pravatar.cc/72?img=12" alt="user"/>
+    <div class="who"><b>Francis Luis</b><span>Farmacêutico RT</span></div>
+    <i class="fa-solid fa-gear"></i>
+  </div>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div class="crumbs">
+      <a href="dashboard.html">Painel</a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <a href="#">Consulta</a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <span class="here">Antiparkinson 180d</span>
+    </div>
+    <div class="search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input id="search" placeholder="Buscar princípio ativo, nome comercial…"/>
+      <kbd>Ctrl K</kbd>
+    </div>
+    <button class="icon-btn"><i class="fa-regular fa-bell"></i><span class="dot"></span></button>
+    <button class="icon-btn"><i class="fa-solid fa-bolt"></i></button>
+  </header>
+
+  <div class="content">
+    <section class="hero">
+      <div class="badge"><i class="fa-solid fa-brain"></i> Lista C5 · Validade 180 dias</div>
+      <h1>Antiparkinsonianos e Anticonvulsivantes C5</h1>
+      <p>16 medicamentos que podem ser dispensados em <b>receita única com validade de 180 dias</b> e quantidade suficiente para todo o tratamento. Lista atualizada conforme Portaria SVS/MS 344/1998 e atualizações.</p>
+      <div class="hero-stats">
+        <div class="hero-stat"><b>16</b><span>Medicamentos C5</span></div>
+        <div class="hero-stat"><b>180d</b><span>Validade da receita</span></div>
+        <div class="hero-stat"><b>C5</b><span>Lista (tarja vermelha)</span></div>
+        <div class="hero-stat"><b>2 vias</b><span>Receita de Controle Especial</span></div>
+      </div>
+    </section>
+
+    <div class="summary">
+      <i class="fa-solid fa-circle-info"></i>
+      <div>
+        <b>Como funciona a dispensação?</b>
+        <p>Para medicamentos da Lista C5, a <b>Receita de Controle Especial</b> em 2 vias pode conter a <b>quantidade para 180 dias de tratamento</b>. O farmacêutico retém a <b>1ª via</b> e devolve a 2ª via ao paciente carimbada. A escrituração no <b>SNGPC</b> é obrigatória em até 7 dias.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><i class="fa-solid fa-pills"></i> Os 16 medicamentos da Lista C5</h2>
+      <p class="sub">Antiparkinsonianos (levodopa, pramipexol, etc) e anticonvulsivantes (gabapentina, pregabalina, topiramato) que podem ter tratamento prolongado de 180 dias em receita única.</p>
+
+      <div class="med-grid" id="medGrid"></div>
+    </div>
+
+    <div class="cta">
+      <i class="fa-solid fa-book-medical"></i>
+      <div>
+        <b>Quer ver o Guia QPC completo?</b>
+        <p>218 medicamentos com listas, classes, prescrições e apoio técnico</p>
+      </div>
+      <a class="btn" href="qpc.html">Abrir Guia QPC <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </div>
+</main>
+
+<script>
+  const meds = [
+    {n:"Levodopa + Benserazida",c:"Cloridrato de Levodopa + Benserazida",t:"Antiparkinsoniano",l:"C5",f:"Prolopa®",flag:"180 dias"},
+    {n:"Levodopa + Carbidopa",c:"Carbidopa + Levodopa",t:"Antiparkinsoniano",l:"C5",f:"Sinemet®",flag:"180 dias"},
+    {n:"Pramipexol",c:"Dicloridrato de Pramipexol",t:"Antiparkinsoniano (agonista dopaminérgico)",l:"C5",f:"Sifrol®",flag:"180 dias"},
+    {n:"Ropinirol",c:"Cloridrato de Ropinirol",t:"Antiparkinsoniano",l:"C5",f:"Requip®",flag:"180 dias"},
+    {n:"Rotigotina",c:"Rotigotina",t:"Antiparkinsoniano (adesivo)",l:"C5",f:"Neupro®",flag:"180 dias"},
+    {n:"Selegilina",c:"Cloridrato de Selegilina",t:"Antiparkinsoniano (IMAO-B)",l:"C5",f:"Niar®",flag:"180 dias"},
+    {n:"Rasagilina",c:"Mesilato de Rasagilina",t:"Antiparkinsoniano (IMAO-B)",l:"C5",f:"Azilect®",flag:"180 dias"},
+    {n:"Entacapona",c:"Entacapona",t:"Antiparkinsoniano (ICOMT)",l:"C5",f:"Comtan®",flag:"180 dias"},
+    {n:"Tolcapona",c:"Tolcapona",t:"Antiparkinsoniano (ICOMT)",l:"C5",f:"Tasmar®",flag:"180 dias"},
+    {n:"Amantadina",c:"Cloridrato de Amantadina",t:"Antiparkinsoniano (anticolinérgico)",l:"C5",f:"Mantidan®",flag:"180 dias"},
+    {n:"Biperideno",c:"Lactato de Biperideno",t:"Antiparkinsoniano (anticolinérgico)",l:"C5",f:"Akineton®",flag:"180 dias"},
+    {n:"Triexifenidil",c:"Cloridrato de Triexifenidil",t:"Antiparkinsoniano (anticolinérgico)",l:"C5",f:"Artane®",flag:"180 dias"},
+    {n:"Gabapentina",c:"Gabapentina",t:"Anticonvulsivante",l:"C5",f:"Neurontin®",flag:"180 dias"},
+    {n:"Pregabalina",c:"Pregabalina",t:"Anticonvulsivante / ansiolítico",l:"C5",f:"Lyrica®",flag:"180 dias"},
+    {n:"Topiramato",c:"Topiramato",t:"Anticonvulsivante",l:"C2/C5",f:"Topamax®",flag:"180 dias (C5)"},
+    {n:"Levetiracetam",c:"Levetiracetam",t:"Anticonvulsivante",l:"C5",f:"Keppra®",flag:"180 dias"}
+  ];
+
+  const grid = document.getElementById('medGrid');
+  function render(list){
+    grid.innerHTML = list.map(m=>`
+      <div class="med-card">
+        <div class="med-head">
+          <div class="med-icon"><i class="fa-solid fa-capsules"></i></div>
+          <div class="med-name">${m.n}</div>
+        </div>
+        <div class="med-flag"><i class="fa-solid fa-calendar-check"></i> ${m.flag}</div>
+        <div class="med-info">
+          <b>Nome comercial:</b> ${m.f}<br/>
+          <b>DCB:</b> ${m.c}<br/>
+          <b>Classe:</b> ${m.t}<br/>
+          <b>Lista:</b> ${m.l}
+        </div>
+        <div class="med-tags">
+          <span class="med-tag">Receita de Controle Especial (2 vias)</span>
+          <span class="med-tag">SNGPC obrigatório</span>
+          <span class="med-tag">Retenção: 1ª via</span>
+        </div>
+      </div>
+    `).join('');
+  }
+  render(meds);
+
+  document.getElementById('search').addEventListener('input',e=>{
+    const q = e.target.value.toLowerCase();
+    render(meds.filter(m=>(m.n+m.c+m.f+m.t+m.l).toLowerCase().includes(q)));
+  });
+</script>
+
+</body>
+</html>

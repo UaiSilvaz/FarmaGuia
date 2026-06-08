@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Comece aqui — FarmaGuia</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+  :root{--blue:#2563EB;--blue-light:#3B82F6;--blue-dark:#1E40AF;--blue-soft:#DBEAFE;--orange:#F58220;--orange-light:#FF9F45;--orange-dark:#E06A0F;--orange-soft:#FFE8D6;--green:#10B981;--green-soft:#D1FAE5;--text:#1F2A4A;--text2:#5A6B85;--text3:#94A3B8;--border:#E2EAF7;--bg:#F4F8FF;--card:#ffffff;--radius:20px;--radius-sm:12px;--radius-pill:999px;--shadow:0 6px 24px rgba(37,99,235,0.08);--sidebar-w:264px;}
+  *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}a{text-decoration:none;color:inherit}button{font-family:inherit;cursor:pointer;border:none;background:none}
+  .sidebar{position:fixed;top:0;left:0;bottom:0;width:var(--sidebar-w);background:#fff;border-right:1px solid var(--border);display:flex;flex-direction:column;z-index:50;overflow-y:auto}
+  .sb-head{padding:24px 22px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
+  .sb-head img{height:40px;width:auto}
+  .sb-head .name{font-weight:800;font-size:16px}
+  .sb-head .sub{font-size:11px;color:var(--text3);font-weight:600;letter-spacing:0.5px;text-transform:uppercase}
+  .sb-section{padding:18px 14px 6px;font-size:10.5px;font-weight:800;color:var(--text3);letter-spacing:1.2px;text-transform:uppercase;padding-left:22px}
+  .sb-nav{flex:1;padding:4px 12px 16px}
+  .sb-item{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;color:var(--text2);font-weight:600;font-size:14px;margin-bottom:2px;transition:all 0.15s}
+  .sb-item:hover{background:var(--bg);color:var(--text)}
+  .sb-item.active{background:linear-gradient(135deg,var(--blue) 0%,var(--blue-light) 100%);color:#fff;box-shadow:0 8px 20px rgba(37,99,235,0.3)}
+  .sb-item.active i{color:#fff}
+  .sb-item i{width:18px;text-align:center;font-size:14px;color:var(--text3)}
+  .sb-foot{padding:16px;border-top:1px solid var(--border);display:flex;align-items:center;gap:10px}
+  .sb-foot img{height:36px;width:36px;border-radius:50%;object-fit:cover}
+  .sb-foot .who{flex:1;line-height:1.2}.sb-foot .who b{font-size:13px;display:block}.sb-foot .who span{font-size:11px;color:var(--text3)}
+  .main{margin-left:var(--sidebar-w);min-height:100vh;display:flex;flex-direction:column}
+  .topbar{position:sticky;top:0;z-index:40;background:rgba(244,248,255,0.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:14px 32px;display:flex;align-items:center;gap:16px}
+  .crumbs{font-size:13px;color:var(--text2);font-weight:500;display:flex;align-items:center;gap:8px}
+  .crumbs a{color:var(--text2)}.crumbs a:hover{color:var(--blue)}
+  .crumbs i{font-size:10px;color:var(--text3)}.crumbs .here{color:var(--text);font-weight:700}
+  .search{margin-left:auto;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--border);border-radius:var(--radius-pill);padding:9px 16px;width:360px;transition:all 0.15s}
+  .search:focus-within{border-color:var(--blue);box-shadow:0 0 0 4px var(--blue-soft)}
+  .search i{color:var(--text3);font-size:13px}
+  .search input{flex:1;border:none;outline:none;background:transparent;font-family:inherit;font-size:13.5px}
+  .search kbd{font-family:inherit;font-size:10px;font-weight:800;background:var(--bg);color:var(--text2);padding:3px 7px;border-radius:6px;border:1px solid var(--border)}
+  .icon-btn{width:38px;height:38px;border-radius:12px;background:#fff;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text2);cursor:pointer;position:relative}
+  .icon-btn:hover{background:var(--blue-soft);color:var(--blue);border-color:var(--blue-soft)}
+  .icon-btn .dot{position:absolute;top:8px;right:8px;width:8px;height:8px;background:var(--orange);border:2px solid #fff;border-radius:50%}
+  .content{padding:32px;max-width:1200px;width:100%;margin:0 auto}
+  .hero{position:relative;background:linear-gradient(135deg,#1E40AF 0%,#2563EB 50%,#F58220 100%);border-radius:var(--radius);padding:50px 50px;margin-bottom:28px;overflow:hidden;color:#fff;text-align:center}
+  .hero::before{content:"";position:absolute;top:-100px;right:-100px;width:380px;height:380px;background:radial-gradient(circle,rgba(255,255,255,0.15) 0%,transparent 70%);border-radius:50%}
+  .hero::after{content:"";position:absolute;bottom:-80px;left:30%;width:280px;height:280px;background:radial-gradient(circle,rgba(255,255,255,0.1) 0%,transparent 70%);border-radius:50%}
+  .hero .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.3);color:#FFF;padding:7px 16px;border-radius:var(--radius-pill);font-size:12px;font-weight:700;margin-bottom:20px}
+  .hero h1{font-size:42px;font-weight:900;line-height:1.1;letter-spacing:-1px;margin-bottom:16px;position:relative;z-index:2}
+  .hero p{font-size:16px;color:#D6E4FF;max-width:640px;margin:0 auto;line-height:1.6;position:relative;z-index:2}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:-50px;position:relative;z-index:5}
+  .step-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:26px 22px;box-shadow:0 18px 50px rgba(37,99,235,0.12);text-align:center;transition:all 0.2s}
+  .step-card:hover{transform:translateY(-4px);box-shadow:0 24px 60px rgba(37,99,235,0.18)}
+  .step-num-big{width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,var(--blue) 0%,var(--blue-light) 100%);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:26px;margin:0 auto 14px;box-shadow:0 12px 30px rgba(37,99,235,0.3)}
+  .step-card:nth-child(2) .step-num-big{background:linear-gradient(135deg,var(--orange) 0%,var(--orange-light) 100%);box-shadow:0 12px 30px rgba(245,130,32,0.3)}
+  .step-card:nth-child(3) .step-num-big{background:linear-gradient(135deg,#10B981 0%,#34D399 100%);box-shadow:0 12px 30px rgba(16,185,129,0.3)}
+  .step-card:nth-child(4) .step-num-big{background:linear-gradient(135deg,#8B5CF6 0%,#A855F7 100%);box-shadow:0 12px 30px rgba(139,92,246,0.3)}
+  .step-card h3{font-size:15px;font-weight:800;margin-bottom:6px}
+  .step-card p{font-size:12.5px;color:var(--text2);line-height:1.5}
+  .modules{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+  .mod{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:24px;transition:all 0.2s;cursor:pointer;display:block}
+  .mod:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover);border-color:var(--blue-soft)}
+  .mod-icon{width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;margin-bottom:14px}
+  .mod-icon.b{background:linear-gradient(135deg,var(--blue) 0%,var(--blue-light) 100%)}
+  .mod-icon.o{background:linear-gradient(135deg,var(--orange) 0%,var(--orange-light) 100%)}
+  .mod-icon.g{background:linear-gradient(135deg,#10B981 0%,#34D399 100%)}
+  .mod-icon.p{background:linear-gradient(135deg,#8B5CF6 0%,#A855F7 100%)}
+  .mod-icon.r{background:linear-gradient(135deg,#DC2626 0%,#EF4444 100%)}
+  .mod-icon.c{background:linear-gradient(135deg,#0891B2 0%,#06B6D4 100%)}
+  .mod h3{font-size:15px;font-weight:800;margin-bottom:6px}
+  .mod p{font-size:12.5px;color:var(--text2);line-height:1.5;margin-bottom:10px}
+  .mod .go{font-size:12px;color:var(--blue);font-weight:800;display:flex;align-items:center;gap:4px}
+  @media (max-width:1100px){.steps,.modules{grid-template-columns:1fr 1fr}}
+  @media (max-width:760px){.sidebar{transform:translateX(-100%)}.main{margin-left:0}.content{padding:20px}.hero{padding:32px 24px}.hero h1{font-size:30px}.steps,.modules{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="sb-head"><img src="LOGO.png" alt="FarmaGuia"/><div><div class="name">FarmaGuia</div><div class="sub">Guia de consulta</div></div></div>
+  <div class="sb-section">Início</div>
+  <nav class="sb-nav">
+    <a class="sb-item" href="dashboard.html"><i class="fa-solid fa-house"></i> Painel</a>
+    <a class="sb-item active" href="comece-aqui.html"><i class="fa-solid fa-flag"></i> Comece aqui</a>
+  </nav>
+  <div class="sb-section">Consulta</div>
+  <nav class="sb-nav">
+    <a class="sb-item" href="controlados.html"><i class="fa-solid fa-pills"></i> Controlados</a>
+    <a class="sb-item" href="receituarios.html"><i class="fa-solid fa-prescription"></i> Receituários</a>
+    <a class="sb-item" href="antimicrobianos.html"><i class="fa-solid fa-bacteria"></i> Antimicrobianos</a>
+    <a class="sb-item" href="cannabis.html"><i class="fa-solid fa-cannabis"></i> Cannabis</a>
+    <a class="sb-item" href="antiparkinson.html"><i class="fa-solid fa-brain"></i> Antiparkinson</a>
+    <a class="sb-item" href="qpc.html"><i class="fa-solid fa-book-medical"></i> Guia QPC</a>
+    <a class="sb-item" href="intercambialidade.html"><i class="fa-solid fa-arrows-rotate"></i> Intercambialidade</a>
+  </nav>
+  <div class="sb-section">Legislação</div>
+  <nav class="sb-nav">
+    <a class="sb-item" href="legislacao.html"><i class="fa-solid fa-scale-balanced"></i> Portarias e RDCs</a>
+    <a class="sb-item" href="escrituracao.html"><i class="fa-solid fa-file-pen"></i> Escrituração</a>
+  </nav>
+  <div class="sb-section">Recursos</div>
+  <nav class="sb-nav">
+    <a class="sb-item" href="arquivos.html"><i class="fa-solid fa-file-pdf"></i> Arquivos</a>
+    <a class="sb-item" href="aulas.html"><i class="fa-solid fa-circle-play"></i> Vídeos do balcão</a>
+    <a class="sb-item" href="faq.html"><i class="fa-solid fa-circle-question"></i> FAQ</a>
+    <a class="sb-item" href="login.html"><i class="fa-solid fa-right-from-bracket"></i> Sair</a>
+  </nav>
+  <div class="sb-foot"><img src="https://i.pravatar.cc/72?img=12" alt="user"/><div class="who"><b>Francis Luis</b><span>Farmacêutico RT</span></div><i class="fa-solid fa-gear"></i></div>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div class="crumbs">
+      <a href="dashboard.html">Painel</a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <span class="here">Comece aqui</span>
+    </div>
+    <div class="search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input placeholder="Buscar no guia…"/>
+      <kbd>Ctrl K</kbd>
+    </div>
+    <button class="icon-btn"><i class="fa-regular fa-bell"></i><span class="dot"></span></button>
+    <button class="icon-btn"><i class="fa-solid fa-bolt"></i></button>
+  </header>
+
+  <div class="content">
+    <section class="hero">
+      <div class="badge"><i class="fa-solid fa-rocket"></i> Bem-vindo ao FarmaGuia</div>
+      <h1>Sua consulta rápida começa aqui</h1>
+      <p>Em <b>4 passos</b> você domina as principais consultas do balcão da farmácia. Comece pela que faz mais sentido para o seu momento.</p>
+    </section>
+
+    <div class="steps">
+      <div class="step-card">
+        <div class="step-num-big">1</div>
+        <h3>Aprenda o básico</h3>
+        <p>Entenda o que são controlados, listas, tarjas e legislação</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num-big">2</div>
+        <h3>Conheça os receituários</h3>
+        <p>9 modelos oficiais com validade, quantidade e cor</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num-big">3</div>
+        <h3>Consulte o Guia QPC</h3>
+        <p>218 medicamentos com listas e classes terapêuticas</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num-big">4</div>
+        <h3>Pratique no balcão</h3>
+        <p>Aplicação real com pacientes e escrituração SNGPC</p>
+      </div>
+    </div>
+
+    <h2 style="font-size:22px;font-weight:800;margin:40px 0 16px;letter-spacing:-0.4px">Módulos do guia</h2>
+
+    <div class="modules">
+      <a class="mod" href="controlados.html">
+        <div class="mod-icon b"><i class="fa-solid fa-pills"></i></div>
+        <h3>Medicamentos Controlados</h3>
+        <p>O que são, listas, tarjas, legislação e como dispensar</p>
+        <div class="go">Abrir módulo <i class="fa-solid fa-arrow-right"></i></div>
+      </a>
+
+      <a class="mod" href="antimicrobianos.html">
+        <div class="mod-icon r"><i class="fa-solid fa-bacteria"></i></div>
+        <h3>Antimicrobianos</h3>
+        <p>RDC 471/2021, retenção de receita, validade de 10 dias</p>
+        <div class="go">Abrir módulo <i class="fa-solid fa-arrow-right"></i></div>
+      </a>
+
+      <a class="mod" href="cannabis.html">
+        <div class="mod-icon g"><i class="fa-solid fa-cannabis"></i></div>
+        <h3>Cannabis Medicinal</h3>
+        <p>RDC 327/2019, THC ≤ 0,2%, termo de consentimento</p>
+        <div class="go">Abrir módulo <i class="fa-solid fa-arrow-right"></i></div>
+      </a>
+
+      <a class="mod" href="antiparkinson.html">
+        <div class="mod-icon p"><i class="fa-solid fa-brain"></i></div>
+        <h3>Antiparkinson 180 dias</h3>
+        <p>16 medicamentos da Lista C5 com validade de 180 dias</p>
+        <div class="go">Abrir módulo <i class="fa-solid fa-arrow-right"></i></div>
+      </a>
+
+      <a class="mod" href="qpc.html">
+        <div class="mod-icon o"><i class="fa-solid fa-book-medical"></i></div>
+        <h3>Guia QPC</h3>
+        <p>218 princípios ativos com lista, classe e prescrição</p>
+        <div class="go">Abrir módulo <i class="fa-solid fa-arrow-right"></i></div>
+      </a>
+
+      <a class="mod" href="legislacao.html">
+        <div class="mod-icon c"><i class="fa-solid fa-scale-balanced"></i></div>
+        <h3>Legislação</h3>
+        <p>37 normas vigentes e revogadas com filtro por categoria</p>
+        <div class="go">Abrir módulo <i class="fa-solid fa-arrow-right"></i></div>
+      </a>
+
+      <a class="mod" href="escrituracao.html">
+        <div class="mod-icon b"><i class="fa-solid fa-file-pen"></i></div>
+        <h3>Escrituração SNGPC</h3>
+        <p>Passo a passo da escrituração, balanços e prazos</p>
+        <div class="go">Abrir módulo <i class="fa-solid fa-arrow-right"></i></div>
+      </a>
+
+      <a class="mod" href="intercambialidade.html">
+        <div class="mod-icon g"><i class="fa-solid fa-arrows-rotate"></i></div>
+        <h3>Intercambialidade</h3>
+        <p>Referência × Genérico × Similar e quando trocar</p>
+        <div class="go">Abrir módulo <i class="fa-solid fa-arrow-right"></i></div>
+      </a>
+
+      <a class="mod" href="faq.html">
+        <div class="mod-icon o"><i class="fa-solid fa-circle-question"></i></div>
+        <h3>FAQ</h3>
+        <p>Perguntas frequentes do balcão com busca e categorias</p>
+        <div class="go">Abrir módulo <i class="fa-solid fa-arrow-right"></i></div>
+      </a>
+    </div>
+  </div>
+</main>
+</body>
+</html>

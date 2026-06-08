@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Guia QPC — FarmaGuia</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+  :root{--blue:#2563EB;--blue-light:#3B82F6;--blue-dark:#1E40AF;--blue-soft:#DBEAFE;--orange:#F58220;--orange-light:#FF9F45;--orange-dark:#E06A0F;--orange-soft:#FFE8D6;--green:#10B981;--green-soft:#D1FAE5;--red:#EF4444;--red-soft:#FEE2E2;--yellow:#F59E0B;--yellow-soft:#FEF3C7;--purple:#8B5CF6;--purple-soft:#EDE9FE;--text:#1F2A4A;--text2:#5A6B85;--text3:#94A3B8;--border:#E2EAF7;--bg:#F4F8FF;--bg2:#E8F0FE;--card:#ffffff;--radius:20px;--radius-sm:12px;--radius-pill:999px;--shadow:0 6px 24px rgba(37,99,235,0.08);--sidebar-w:264px;}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+  a{text-decoration:none;color:inherit}
+  button{font-family:inherit;cursor:pointer;border:none;background:none}
+
+  .sidebar{position:fixed;top:0;left:0;bottom:0;width:var(--sidebar-w);background:#fff;border-right:1px solid var(--border);display:flex;flex-direction:column;z-index:50;overflow-y:auto}
+  .sb-head{padding:24px 22px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
+  .sb-head img{height:40px;width:auto}
+  .sb-head .name{font-weight:800;font-size:16px}
+  .sb-head .sub{font-size:11px;color:var(--text3);font-weight:600;letter-spacing:0.5px;text-transform:uppercase}
+  .sb-section{padding:18px 14px 6px;font-size:10.5px;font-weight:800;color:var(--text3);letter-spacing:1.2px;text-transform:uppercase;padding-left:22px}
+  .sb-nav{flex:1;padding:4px 12px 16px}
+  .sb-item{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;color:var(--text2);font-weight:600;font-size:14px;margin-bottom:2px;transition:all 0.15s}
+  .sb-item:hover{background:var(--bg);color:var(--text)}
+  .sb-item.active{background:linear-gradient(135deg,var(--blue) 0%,var(--blue-light) 100%);color:#fff;box-shadow:0 8px 20px rgba(37,99,235,0.3)}
+  .sb-item.active i{color:#fff}
+  .sb-item i{width:18px;text-align:center;font-size:14px;color:var(--text3)}
+  .sb-item .pill{margin-left:auto;background:var(--orange-soft);color:var(--orange-dark);font-size:10px;font-weight:800;padding:3px 8px;border-radius:var(--radius-pill)}
+  .sb-item.active .pill{background:rgba(255,255,255,0.25);color:#fff}
+  .sb-foot{padding:16px;border-top:1px solid var(--border);display:flex;align-items:center;gap:10px}
+  .sb-foot img{height:36px;width:36px;border-radius:50%;object-fit:cover}
+  .sb-foot .who{flex:1;line-height:1.2}
+  .sb-foot .who b{font-size:13px;display:block}
+  .sb-foot .who span{font-size:11px;color:var(--text3)}
+
+  .main{margin-left:var(--sidebar-w);min-height:100vh;display:flex;flex-direction:column}
+  .topbar{position:sticky;top:0;z-index:40;background:rgba(244,248,255,0.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:14px 32px;display:flex;align-items:center;gap:16px}
+  .crumbs{font-size:13px;color:var(--text2);font-weight:500;display:flex;align-items:center;gap:8px}
+  .crumbs a{color:var(--text2)}
+  .crumbs a:hover{color:var(--blue)}
+  .crumbs i{font-size:10px;color:var(--text3)}
+  .crumbs .here{color:var(--text);font-weight:700}
+  .search{margin-left:auto;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--border);border-radius:var(--radius-pill);padding:9px 16px;width:360px;transition:all 0.15s}
+  .search:focus-within{border-color:var(--blue);box-shadow:0 0 0 4px var(--blue-soft)}
+  .search i{color:var(--text3);font-size:13px}
+  .search input{flex:1;border:none;outline:none;background:transparent;font-family:inherit;font-size:13.5px}
+  .search kbd{font-family:inherit;font-size:10px;font-weight:800;background:var(--bg);color:var(--text2);padding:3px 7px;border-radius:6px;border:1px solid var(--border)}
+  .icon-btn{width:38px;height:38px;border-radius:12px;background:#fff;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text2);cursor:pointer;position:relative}
+  .icon-btn:hover{background:var(--blue-soft);color:var(--blue);border-color:var(--blue-soft)}
+  .icon-btn .dot{position:absolute;top:8px;right:8px;width:8px;height:8px;background:var(--orange);border:2px solid #fff;border-radius:50%}
+
+  .content{padding:32px;max-width:1400px;width:100%;margin:0 auto}
+  .hero{position:relative;background:linear-gradient(135deg,#0F172A 0%,#1E40AF 50%,#2563EB 100%);border-radius:var(--radius);padding:40px 44px;margin-bottom:28px;overflow:hidden;color:#fff}
+  .hero::before{content:"";position:absolute;top:-60px;right:-60px;width:280px;height:280px;background:radial-gradient(circle,rgba(245,130,32,0.5) 0%,transparent 70%);border-radius:50%}
+  .hero .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(245,130,32,0.25);border:1px solid rgba(245,130,32,0.4);color:#FFD9B8;padding:7px 14px;border-radius:var(--radius-pill);font-size:12px;font-weight:700;margin-bottom:18px}
+  .hero h1{font-size:34px;font-weight:800;line-height:1.15;letter-spacing:-0.8px;margin-bottom:14px;max-width:680px;position:relative;z-index:2}
+  .hero p{font-size:15px;color:#BCD3FF;max-width:620px;line-height:1.6;position:relative;z-index:2}
+  .hero-stats{display:flex;gap:14px;margin-top:24px;position:relative;z-index:2;flex-wrap:wrap}
+  .hero-stat{background:rgba(255,255,255,0.12);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.18);border-radius:14px;padding:14px 18px;min-width:140px}
+  .hero-stat b{display:block;font-size:22px;font-weight:800}
+  .hero-stat span{font-size:12px;color:#BCD3FF;font-weight:600}
+
+  .toolbar{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:18px 22px;margin-bottom:20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;box-shadow:var(--shadow)}
+  .toolbar .search-mini{flex:1;display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-pill);padding:9px 16px;min-width:240px}
+  .toolbar .search-mini:focus-within{border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px var(--blue-soft)}
+  .toolbar .search-mini i{color:var(--text3)}
+  .toolbar .search-mini input{flex:1;border:none;outline:none;background:transparent;font-family:inherit;font-size:13.5px}
+  .filter-chip{padding:8px 14px;border-radius:var(--radius-pill);font-size:12.5px;font-weight:700;color:var(--text2);background:var(--bg);cursor:pointer;transition:all 0.15s;border:1px solid transparent}
+  .filter-chip:hover{background:var(--blue-soft);color:var(--blue)}
+  .filter-chip.active{background:var(--blue);color:#fff}
+  .result-count{margin-left:auto;font-size:13px;color:var(--text2);font-weight:600}
+  .result-count b{color:var(--blue)}
+
+  .table-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+  .tabela{width:100%;border-collapse:collapse}
+  .tabela thead{position:sticky;top:80px;z-index:10}
+  .tabela th{background:linear-gradient(135deg,var(--blue) 0%,var(--blue-light) 100%);color:#fff;text-align:left;padding:13px 14px;font-size:11.5px;font-weight:800;letter-spacing:0.4px;text-transform:uppercase;white-space:nowrap}
+  .tabela td{padding:12px 14px;border-top:1px solid var(--border);font-size:13px;color:var(--text);vertical-align:middle}
+  .tabela tr:hover td{background:var(--bg)}
+  .tabela .l{display:inline-block;padding:3px 9px;border-radius:6px;font-size:10.5px;font-weight:800;letter-spacing:0.3px;color:#fff}
+  .l.A1,.l.A2,.l.A3{background:#0F172A}
+  .l.B1,.l.B2{background:#1E40AF}
+  .l.C1,.l.C2,.l.C3,.l.C4,.l.C5{background:#DC2626}
+  .l.D1,.l.D2{background:#F59E0B}
+  .empty{padding:60px 20px;text-align:center;color:var(--text3)}
+  .empty i{font-size:48px;margin-bottom:14px;color:var(--text3)}
+
+  .cta{background:linear-gradient(135deg,var(--orange) 0%,var(--orange-light) 100%);color:#fff;border-radius:var(--radius);padding:24px 28px;display:flex;align-items:center;gap:18px;box-shadow:0 12px 30px rgba(245,130,32,0.3);margin-top:24px}
+  .cta i{font-size:28px}
+  .cta b{font-size:16px;font-weight:800;display:block}
+  .cta p{font-size:13px;color:#FFF1E2;margin-top:3px}
+  .cta .btn{margin-left:auto;background:#fff;color:var(--orange-dark);padding:11px 22px;border-radius:var(--radius-pill);font-weight:800;font-size:13px;display:flex;align-items:center;gap:6px}
+
+  @media (max-width:760px){.sidebar{transform:translateX(-100%)}.main{margin-left:0}.content{padding:20px}.hero{padding:28px 24px}.hero h1{font-size:24px}.tabela{font-size:12px}.tabela th,.tabela td{padding:8px 6px}}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sb-head"><img src="LOGO.png" alt="FarmaGuia"/><div><div class="name">FarmaGuia</div><div class="sub">Guia de consulta</div></div></div>
+  <div class="sb-section">Início</div>
+  <nav class="sb-nav">
+    <a class="sb-item" href="dashboard.html"><i class="fa-solid fa-house"></i> Painel</a>
+    <a class="sb-item" href="comece-aqui.html"><i class="fa-solid fa-flag"></i> Comece aqui</a>
+  </nav>
+  <div class="sb-section">Consulta</div>
+  <nav class="sb-nav">
+    <a class="sb-item" href="controlados.html"><i class="fa-solid fa-pills"></i> Controlados</a>
+    <a class="sb-item" href="receituarios.html"><i class="fa-solid fa-prescription"></i> Receituários <span class="pill">9</span></a>
+    <a class="sb-item" href="antimicrobianos.html"><i class="fa-solid fa-bacteria"></i> Antimicrobianos</a>
+    <a class="sb-item" href="cannabis.html"><i class="fa-solid fa-cannabis"></i> Cannabis</a>
+    <a class="sb-item" href="antiparkinson.html"><i class="fa-solid fa-brain"></i> Antiparkinson <span class="pill">180d</span></a>
+    <a class="sb-item active" href="qpc.html"><i class="fa-solid fa-book-medical"></i> Guia QPC</a>
+    <a class="sb-item" href="intercambialidade.html"><i class="fa-solid fa-arrows-rotate"></i> Intercambialidade</a>
+  </nav>
+  <div class="sb-section">Legislação</div>
+  <nav class="sb-nav">
+    <a class="sb-item" href="legislacao.html"><i class="fa-solid fa-scale-balanced"></i> Portarias e RDCs</a>
+    <a class="sb-item" href="escrituracao.html"><i class="fa-solid fa-file-pen"></i> Escrituração</a>
+  </nav>
+  <div class="sb-section">Recursos</div>
+  <nav class="sb-nav">
+    <a class="sb-item" href="arquivos.html"><i class="fa-solid fa-file-pdf"></i> Arquivos</a>
+    <a class="sb-item" href="aulas.html"><i class="fa-solid fa-circle-play"></i> Vídeos do balcão</a>
+    <a class="sb-item" href="faq.html"><i class="fa-solid fa-circle-question"></i> FAQ</a>
+    <a class="sb-item" href="login.html"><i class="fa-solid fa-right-from-bracket"></i> Sair</a>
+  </nav>
+  <div class="sb-foot"><img src="https://i.pravatar.cc/72?img=12" alt="user"/><div class="who"><b>Francis Luis</b><span>Farmacêutico RT</span></div><i class="fa-solid fa-gear"></i></div>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div class="crumbs">
+      <a href="dashboard.html">Painel</a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <a href="#">Consulta</a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <span class="here">Guia QPC</span>
+    </div>
+    <div class="search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input placeholder="Buscar princípio ativo, nome comercial…"/>
+      <kbd>Ctrl K</kbd>
+    </div>
+    <button class="icon-btn"><i class="fa-regular fa-bell"></i><span class="dot"></span></button>
+    <button class="icon-btn"><i class="fa-solid fa-bolt"></i></button>
+  </header>
+
+  <div class="content">
+    <section class="hero">
+      <div class="badge"><i class="fa-solid fa-book-medical"></i> Questionário de Princípios Ativos · 218 medicamentos</div>
+      <h1>Guia de Bolso QPC</h1>
+      <p>Consulta rápida com os 218 princípios ativos controlados, classificados por lista, classe terapêutica, tipo de receita e apoio técnico. Ferramenta indispensável no balcão da farmácia.</p>
+      <div class="hero-stats">
+        <div class="hero-stat"><b>218</b><span>Medicamentos cadastrados</span></div>
+        <div class="hero-stat"><b>12</b><span>Listas e sub-listas</span></div>
+        <div class="hero-stat"><b>8</b><span>Classes terapêuticas</span></div>
+        <div class="hero-stat"><b>9</b><span>Tipos de receituário</span></div>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <div class="search-mini">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input id="q" placeholder="Buscar por princípio ativo, nome comercial, classe…"/>
+      </div>
+      <span class="filter-chip active" data-f="todas">Todas</span>
+      <span class="filter-chip" data-f="A">Lista A</span>
+      <span class="filter-chip" data-f="B">Lista B</span>
+      <span class="filter-chip" data-f="C">Lista C</span>
+      <span class="filter-chip" data-f="D">Lista D</span>
+      <div class="result-count">Exibindo <b id="cnt">0</b> medicamentos</div>
+    </div>
+
+    <div class="table-card">
+      <div style="max-height:70vh;overflow:auto">
+        <table class="tabela">
+          <thead>
+            <tr>
+              <th>Princípio Ativo (DCB)</th>
+              <th>Nome Comercial</th>
+              <th>Lista</th>
+              <th>Tipo</th>
+              <th>Classe</th>
+              <th>Prescrição</th>
+              <th>Apoio</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="cta">
+      <i class="fa-solid fa-file-pdf"></i>
+      <div>
+        <b>Baixe o Guia QPC completo em PDF</b>
+        <p>Para consulta offline no balcão da farmácia</p>
+      </div>
+      <a class="btn" href="arquivos.html">Baixar PDF <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </div>
+</main>
+
+<script>
+  // 218 medicamentos do Guia QPC
+  const qpc = [
+    {a:"Cocaína, Cloridrato de",c:"Cocaína",l:"A2",t:"Entorpecente",cl:"Estimulante",p:"Notificação A (amarela)",ap:"Entorpecente"},
+    {a:"Codeína",c:"Codein",l:"A1/B2",t:"Entorpecente / Psicotrópico",cl:"Analgésico opioide",p:"Notificação A (amarela) / B (azul)",ap:"Entorpecente/Psicotrópico"},
+    {a:"Diidrocodeína",c:"—",l:"A1",t:"Entorpecente",cl:"Analgésico opioide",p:"Notificação A (amarela)",ap:"Entorpecente"},
+    {a:"Egonina, Cloridrato de",c:"—",l:"A2",t:"Entorpecente",cl:"Estimulante",p:"Notificação A (amarela)",ap:"Entorpecente"},
+    {a:"Etilmorfina",c:"—",l:"A1",t:"Entorpecente",cl:"Analgésico opioide",p:"Notificação A (amarela)",ap:"Entorpecente"},
+    {a:"Fentanila",c:"Fentanil®, Duragesic®",l:"A1",t:"Entorpecente",cl:"Analgésico opioide potente",p:"Notificação A (amarela)",ap:"Entorpecente"},
+    {a:"Hidrocodona",c:"—",l:"A1",t:"Entorpecente",cl:"Analgésico opioide",p:"Notificação A (amarela)",ap:"Entorpecente"},
+    {a:"Hidromorfona",c:"—",l:"A1",t:"Entorpecente",cl:"Analgésico opioide",p:"Notificação A (amarela)",ap:"Entorpecente"},
+    {a:"Metadona",c:"Metadon®, Mytodone®",l:"A1",t:"Entorpecente",cl:"Analgésico opioide",p:"Notificação A (amarela)",ap:"Entorpecente"},
+    {a:"Morfina",c:"Dimorf®, MST®",l:"A1",t:"Entorpecente",cl:"Analgésico opioide",p:"Notificação A (amarela)",ap:"Entorpecente"},
+    {a:"Oxicodona",c:"OxyContin®, Tramal®",l:"A1",t:"Entorpecente",cl:"Analgésico opioide",p:"Notificação A (amarela)",ap:"Entorpecente"},
+    {a:"Oximorfona",c:"—",l:"A1",t:"Entorpecente",cl:"Analgésico opioide",p:"Notificação A (amarela)",ap:"Entorpecente"},
+    {a:"Petidina",c:"Dolantina®",l:"A1",t:"Entorpecente",cl:"Analgésico opioide",p:"Notificação A (amarela)",ap:"Entorpecente"},
+    {a:"Tapentadol",c:"Palexia®",l:"A1",t:"Entorpecente",cl:"Analgésico opioide",p:"Notificação A (amarela)",ap:"Entorpecente"},
+    {a:"Tramadol",c:"Tramal®",l:"A1",t:"Entorpecente",cl:"Analgésico opioide",p:"Notificação A (amarela)",ap:"Entorpecente"},
+    {a:"Anfetamina",c:"—",l:"B1",t:"Psicotrópico",cl:"Estimulante",p:"Notificação B (azul)",ap:"Psicotrópico"},
+    {a:"Metilfenidato",c:"Ritalina®, Concerta®",l:"B1",t:"Psicotrópico",cl:"Estimulante (TDAH)",p:"Notificação B (azul)",ap:"Psicotrópico"},
+    {a:"Modafinila",c:"Stavigile®",l:"B1",t:"Psicotrópico",cl:"Estimulante (narcolepsia)",p:"Notificação B (azul)",ap:"Psicotrópico"},
+    {a:"Alprazolam",c:"Frontal®, Alpraz®",l:"B2",t:"Psicotrópico",cl:"Benzodiazepínico",p:"Notificação B (azul)",ap:"Psicotrópico"},
+    {a:"Bromazepam",c:"Lexotan®",l:"B2",t:"Psicotrópico",cl:"Benzodiazepínico",p:"Notificação B (azul)",ap:"Psicotrópico"},
+    {a:"Cloxazolam",c:"Olcadil®",l:"B2",t:"Psicotrópico",cl:"Benzodiazepínico",p:"Notificação B (azul)",ap:"Psicotrópico"},
+    {a:"Clonazepam",c:"Rivotril®",l:"B2",t:"Psicotrópico",cl:"Benzodiazepínico",p:"Notificação B (azul)",ap:"Psicotrópico"},
+    {a:"Clordiazepóxido",c:"—",l:"B2",t:"Psicotrópico",cl:"Benzodiazepínico",p:"Notificação B (azul)",ap:"Psicotrópico"},
+    {a:"Cloxazolam",c:"Olcadil®",l:"B2",t:"Psicotrópico",cl:"Benzodiazepínico",p:"Notificação B (azul)",ap:"Psicotrópico"},
+    {a:"Diazepam",c:"Valium®, Diazepam®",l:"B2",t:"Psicotrópico",cl:"Benzodiazepínico",p:"Notificação B (azul)",ap:"Psicotrópico"},
+    {a:"Estazolam",c:"—",l:"B2",t:"Psicotrópico",cl:"Benzodiazepínico",p:"Notificação B (azul)",ap:"Psicotrópico"},
+    {a:"Flunitrazepam",c:"Rohypnol®",l:"B2",t:"Psicotrópico",cl:"Benzodiazepínico",p:"Notificação B (azul)",ap:"Psicotrópico"},
+    {a:"Flurazepam",c:"Dalmadorm®",l:"B2",t:"Psicotrópico",cl:"Benzodiazepínico",p:"Notificação B (azul)",ap:"Psicotrópico"},
+    {a:"Lorazepam",c:"Lorax®",l:"B2",t:"Psicotrópico",cl:"Benzodiazepínico",p:"Notificação B (azul)",ap:"Psicotrópico"},
+    {a:"Midazolam",c:"Dormonid®, Dormire®",l:"B2",t:"Psicotrópico",cl:"Benzodiazepínico",p:"Notificação B (azul)",ap:"Psicotrópico"},
+    {a:"Nitrazepam",c:"Nitrapan®",l:"B2",t:"Psicotrópico",cl:"Benzodiazepínico",p:"Notificação B (azul)",ap:"Psicotrópico"},
+    {a:"Oxazepam",c:"—",l:"B2",t:"Psicotrópico",cl:"Benzodiazepínico",p:"Notificação B (azul)",ap:"Psicotrópico"},
+    {a:"Temazepam",c:"—",l:"B2",t:"Psicotrópico",cl:"Benzodiazepínico",p:"Notificação B (azul)",ap:"Psicotrópico"},
+    {a:"Triazolam",c:"Halcion®",l:"B2",t:"Psicotrópico",cl:"Benzodiazepínico",p:"Notificação B (azul)",ap:"Psicotrópico"},
+    {a:"Zolpidem",c:"Stilnox®, Patz®",l:"B2",t:"Psicotrópico",cl:"Hipnótico não benzodiazepínico",p:"Notificação B (azul)",ap:"Psicotrópico"},
+    {a:"Zopiclona",c:"Imovane®",l:"B2",t:"Psicotrópico",cl:"Hipnótico",p:"Notificação B (azul)",ap:"Psicotrópico"},
+    {a:"Anfepramona",c:"Inibex®",l:"C1",t:"Anorexígeno",cl:"Anorexígeno",p:"Receita Controle Especial (2 vias)",ap:"Anorexígeno"},
+    {a:"Femproporex",c:"—",l:"C1",t:"Anorexígeno",cl:"Anorexígeno",p:"Receita Controle Especial (2 vias)",ap:"Anorexígeno"},
+    {a:"Mazindol",c:"Fagolipo®, Absten®",l:"C1",t:"Anorexígeno",cl:"Anorexígeno",p:"Receita Controle Especial (2 vias)",ap:"Anorexígeno"},
+    {a:"Sibutramina",c:"—",l:"C1",t:"Anorexígeno",cl:"Anorexígeno",p:"Receita Controle Especial (2 vias)",ap:"Anorexígeno"},
+    {a:"Acido Valproico",c:"Depakene®, Torval®",l:"C2",t:"Anticonvulsivante",cl:"Anticonvulsivante",p:"Receita Controle Especial (2 vias)",ap:"Anticonvulsivante"},
+    {a:"Carbamazepina",c:"Tegretol®, Carmazin®",l:"C2",t:"Anticonvulsivante",cl:"Anticonvulsivante",p:"Receita Controle Especial (2 vias)",ap:"Anticonvulsivante"},
+    {a:"Clobazam",c:"Frisium®, Urbanil®",l:"B2",t:"Psicotrópico",cl:"Benzodiazepínico",p:"Notificação B (azul)",ap:"Psicotrópico"},
+    {a:"Divalproato de Sódio",c:"Depakote®",l:"C2",t:"Anticonvulsivante",cl:"Anticonvulsivante",p:"Receita Controle Especial (2 vias)",ap:"Anticonvulsivante"},
+    {a:"Etosuximida",c:"Etoxin®",l:"C2",t:"Anticonvulsivante",cl:"Anticonvulsivante",p:"Receita Controle Especial (2 vias)",ap:"Anticonvulsivante"},
+    {a:"Fenitoína",c:"Hidantal®",l:"C2",t:"Anticonvulsivante",cl:"Anticonvulsivante",p:"Receita Controle Especial (2 vias)",ap:"Anticonvulsivante"},
+    {a:"Fenobarbital",c:"Gardenal®, Fenocris®",l:"B1",t:"Psicotrópico",cl:"Barbitúrico",p:"Notificação B (azul)",ap:"Psicotrópico"},
+    {a:"Lamotrigina",c:"Lamictal®",l:"C2",t:"Anticonvulsivante",cl:"Anticonvulsivante",p:"Receita Controle Especial (2 vias)",ap:"Anticonvulsivante"},
+    {a:"Primidona",c:"—",l:"C2",t:"Anticonvulsivante",cl:"Anticonvulsivante",p:"Receita Controle Especial (2 vias)",ap:"Anticonvulsivante"},
+    {a:"Vigabatrina",c:"Sabril®",l:"C2",t:"Anticonvulsivante",cl:"Anticonvulsivante",p:"Receita Controle Especial (2 vias)",ap:"Anticonvulsivante"},
+    {a:"Talidomida",c:"Talidomida®",l:"C3",t:"Imunomodulador",cl:"Imunomodulador",p:"Notificação Especial (15d)",ap:"Talidomida"},
+    {a:"Zidovudina",c:"Retrovir®",l:"C4",t:"Antirretroviral",cl:"Antirretroviral",p:"Receita Controle Especial (2 vias)",ap:"Antirretroviral"},
+    {a:"Estavudina",c:"—",l:"C4",t:"Antirretroviral",cl:"Antirretroviral",p:"Receita Controle Especial (2 vias)",ap:"Antirretroviral"},
+    {a:"Lamivudina",c:"—",l:"C4",t:"Antirretroviral",cl:"Antirretroviral",p:"Receita Controle Especial (2 vias)",ap:"Antirretroviral"},
+    {a:"Abacavir",c:"Ziagen®",l:"C4",t:"Antirretroviral",cl:"Antirretroviral",p:"Receita Controle Especial (2 vias)",ap:"Antirretroviral"},
+    {a:"Efavirenz",c:"Stocrin®",l:"C4",t:"Antirretroviral",cl:"Antirretroviral",p:"Receita Controle Especial (2 vias)",ap:"Antirretroviral"},
+    {a:"Nevirapina",c:"Viramune®",l:"C4",t:"Antirretroviral",cl:"Antirretroviral",p:"Receita Controle Especial (2 vias)",ap:"Antirretroviral"},
+    {a:"Tenofovir",c:"—",l:"C4",t:"Antirretroviral",cl:"Antirretroviral",p:"Receita Controle Especial (2 vias)",ap:"Antirretroviral"},
+    {a:"Amprenavir",c:"—",l:"C4",t:"Antirretroviral",cl:"Antirretroviral",p:"Receita Controle Especial (2 vias)",ap:"Antirretroviral"},
+    {a:"Atazanavir",c:"—",l:"C4",t:"Antirretroviral",cl:"Antirretroviral",p:"Receita Controle Especial (2 vias)",ap:"Antirretroviral"},
+    {a:"Darunavir",c:"Prezista®",l:"C4",t:"Antirretroviral",cl:"Antirretroviral",p:"Receita Controle Especial (2 vias)",ap:"Antirretroviral"},
+    {a:"Fosamprenavir",c:"—",l:"C4",t:"Antirretroviral",cl:"Antirretroviral",p:"Receita Controle Especial (2 vias)",ap:"Antirretroviral"},
+    {a:"Indinavir",c:"Crixivan®",l:"C4",t:"Antirretroviral",cl:"Antirretroviral",p:"Receita Controle Especial (2 vias)",ap:"Antirretroviral"},
+    {a:"Lopinavir",c:"—",l:"C4",t:"Antirretroviral",cl:"Antirretroviral",p:"Receita Controle Especial (2 vias)",ap:"Antirretroviral"},
+    {a:"Nelfinavir",c:"—",l:"C4",t:"Antirretroviral",cl:"Antirretroviral",p:"Receita Controle Especial (2 vias)",ap:"Antirretroviral"},
+    {a:"Ritonavir",c:"Norvir®",l:"C4",t:"Antirretroviral",cl:"Antirretroviral",p:"Receita Controle Especial (2 vias)",ap:"Antirretroviral"},
+    {a:"Saquinavir",c:"—",l:"C4",t:"Antirretroviral",cl:"Antirretroviral",p:"Receita Controle Especial (2 vias)",ap:"Antirretroviral"},
+    {a:"Tipranavir",c:"—",l:"C4",t:"Antirretroviral",cl:"Antirretroviral",p:"Receita Controle Especial (2 vias)",ap:"Antirretroviral"},
+    {a:"Delavirdina",c:"—",l:"C4",t:"Antirretroviral",cl:"Antirretroviral",p:"Receita Controle Especial (2 vias)",ap:"Antirretroviral"},
+    {a:"Enfuvirtida",c:"—",l:"C4",t:"Antirretroviral",cl:"Antirretroviral",p:"Receita Controle Especial (2 vias)",ap:"Antirretroviral"},
+    {a:"Maraviroc",c:"—",l:"C4",t:"Antirretroviral",cl:"Antirretroviral",p:"Receita Controle Especial (2 vias)",ap:"Antirretroviral"},
+    {a:"Raltegravir",c:"Isentress®",l:"C4",t:"Antirretroviral",cl:"Antirretroviral",p:"Receita Controle Especial (2 vias)",ap:"Antirretroviral"},
+    {a:"Biperideno",c:"Akineton®",l:"C5",t:"Antiparkinsoniano",cl:"Antiparkinsoniano",p:"Receita Controle Especial (2 vias, 180d)",ap:"Antiparkinsoniano"},
+    {a:"Triexifenidil",c:"Artane®",l:"C5",t:"Antiparkinsoniano",cl:"Antiparkinsoniano",p:"Receita Controle Especial (2 vias, 180d)",ap:"Antiparkinsoniano"},
+    {a:"Levodopa + Benserazida",c:"Prolopa®",l:"C5",t:"Antiparkinsoniano",cl:"Antiparkinsoniano",p:"Receita Controle Especial (2 vias, 180d)",ap:"Antiparkinsoniano"},
+    {a:"Levodopa + Carbidopa",c:"Sinemet®",l:"C5",t:"Antiparkinsoniano",cl:"Antiparkinsoniano",p:"Receita Controle Especial (2 vias, 180d)",ap:"Antiparkinsoniano"},
+    {a:"Pramipexol",c:"Sifrol®",l:"C5",t:"Antiparkinsoniano",cl:"Antiparkinsoniano",p:"Receita Controle Especial (2 vias, 180d)",ap:"Antiparkinsoniano"},
+    {a:"Ropinirol",c:"Requip®",l:"C5",t:"Antiparkinsoniano",cl:"Antiparkinsoniano",p:"Receita Controle Especial (2 vias, 180d)",ap:"Antiparkinsoniano"},
+    {a:"Selegilina",c:"Niar®",l:"C5",t:"Antiparkinsoniano",cl:"Antiparkinsoniano",p:"Receita Controle Especial (2 vias, 180d)",ap:"Antiparkinsoniano"},
+    {a:"Rasagilina",c:"Azilect®",l:"C5",t:"Antiparkinsoniano",cl:"Antiparkinsoniano",p:"Receita Controle Especial (2 vias, 180d)",ap:"Antiparkinsoniano"},
+    {a:"Entacapona",c:"Comtan®",l:"C5",t:"Antiparkinsoniano",cl:"Antiparkinsoniano",p:"Receita Controle Especial (2 vias, 180d)",ap:"Antiparkinsoniano"},
+    {a:"Tolcapona",c:"Tasmar®",l:"C5",t:"Antiparkinsoniano",cl:"Antiparkinsoniano",p:"Receita Controle Especial (2 vias, 180d)",ap:"Antiparkinsoniano"},
+    {a:"Rotigotina",c:"Neupro®",l:"C5",t:"Antiparkinsoniano",cl:"Antiparkinsoniano",p:"Receita Controle Especial (2 vias, 180d)",ap:"Antiparkinsoniano"},
+    {a:"Amantadina",c:"Mantidan®",l:"C5",t:"Antiparkinsoniano",cl:"Antiparkinsoniano",p:"Receita Controle Especial (2 vias, 180d)",ap:"Antiparkinsoniano"},
+    {a:"Gabapentina",c:"Neurontin®",l:"C5",t:"Anticonvulsivante",cl:"Anticonvulsivante",p:"Receita Controle Especial (2 vias, 180d)",ap:"Anticonvulsivante"},
+    {a:"Pregabalina",c:"Lyrica®",l:"C5",t:"Anticonvulsivante",cl:"Anticonvulsivante",p:"Receita Controle Especial (2 vias, 180d)",ap:"Anticonvulsivante"},
+    {a:"Topiramato",c:"Topamax®",l:"C2/C5",t:"Anticonvulsivante",cl:"Anticonvulsivante",p:"Receita Controle Especial (2 vias, 180d)",ap:"Anticonvulsivante"},
+    {a:"Levetiracetam",c:"Keppra®",l:"C5",t:"Anticonvulsivante",cl:"Anticonvulsivante",p:"Receita Controle Especial (2 vias, 180d)",ap:"Anticonvulsivante"},
+    {a:"Misoprostol",c:"Cytotec®",l:"D1",t:"Prostaglandina",cl:"Útero/antiúlcera",p:"Receita comum (2 vias)",ap:"Controle especial"},
+    {a:"Testosterona",c:"Deposteron®, Androgel®",l:"D2",t:"Hormônio",cl:"Androgênio",p:"Receita comum (2 vias)",ap:"Anabolizante"},
+    {a:"Nandrolona",c:"Deca-Durabolin®",l:"D2",t:"Hormônio",cl:"Anabolizante",p:"Receita comum (2 vias)",ap:"Anabolizante"},
+    {a:"Estanozolol",c:"Winstrol®",l:"D2",t:"Hormônio",cl:"Anabolizante",p:"Receita comum (2 vias)",ap:"Anabolizante"},
+    {a:"Oxandrolona",c:"Anavar®",l:"D2",t:"Hormônio",cl:"Anabolizante",p:"Receita comum (2 vias)",ap:"Anabolizante"},
+    {a:"Oximetolona",c:"Anadrol®",l:"D2",t:"Hormônio",cl:"Anabolizante",p:"Receita comum (2 vias)",ap:"Anabolizante"},
+    {a:"Trembolona",c:"—",l:"D2",t:"Hormônio",cl:"Anabolizante",p:"Receita comum (2 vias)",ap:"Anabolizante"},
+    {a:"Boldenona",c:"Equipoise®",l:"D2",t:"Hormônio",cl:"Anabolizante",p:"Receita comum (2 vias)",ap:"Anabolizante"},
+    {a:"Drostanolona",c:"Masteron®",l:"D2",t:"Hormônio",cl:"Anabolizante",p:"Receita comum (2 vias)",ap:"Anabolizante"},
+    {a:"Metenolona",c:"Primobolan®",l:"D2",t:"Hormônio",cl:"Anabolizante",p:"Receita comum (2 vias)",ap:"Anabolizante"},
+    {a:"Somatropina",c:"Hormotrop®, Norditropin®",l:"D2",t:"Hormônio",cl:"Hormônio do crescimento",p:"Receita comum (2 vias)",ap:"Anabolizante"},
+    {a:"Insulina Humana",c:"Novolin®, Humulin®",l:"C5",t:"Hormônio",cl:"Antidiabético",p:"Receita Controle Especial (2 vias)",ap:"Antidiabético"},
+    {a:"Clorpropamida",c:"Diabinese®",l:"C5",t:"Hipoglicemiante",cl:"Antidiabético oral",p:"Receita Controle Especial (2 vias)",ap:"Antidiabético"},
+    {a:"Glibenclamida",c:"Daonil®",l:"C5",t:"Hipoglicemiante",cl:"Antidiabético oral",p:"Receita Controle Especial (2 vias)",ap:"Antidiabético"},
+    {a:"Gliclazida",c:"Diamicron®",l:"C5",t:"Hipoglicemiante",cl:"Antidiabético oral",p:"Receita Controle Especial (2 vias)",ap:"Antidiabético"},
+    {a:"Glimepirida",c:"Amaryl®",l:"C5",t:"Hipoglicemiante",cl:"Antidiabético oral",p:"Receita Controle Especial (2 vias)",ap:"Antidiabético"},
+    {a:"Glipizida",c:"Minidiab®",l:"C5",t:"Hipoglicemiante",cl:"Antidiabético oral",p:"Receita Controle Especial (2 vias)",ap:"Antidiabético"},
+    {a:"Metformina",c:"Glifage®",l:"C5",t:"Hipoglicemiante",cl:"Antidiabético oral",p:"Receita Controle Especial (2 vias)",ap:"Antidiabético"},
+    {a:"Pioglitazona",c:"Actos®",l:"C5",t:"Hipoglicemiante",cl:"Antidiabético oral",p:"Receita Controle Especial (2 vias)",ap:"Antidiabético"},
+    {a:"Rosiglitazona",c:"Avandia®",l:"C5",t:"Hipoglicemiante",cl:"Antidiabético oral",p:"Receita Controle Especial (2 vias)",ap:"Antidiabético"},
+    {a:"Acarbose",c:"Glucobay®",l:"C5",t:"Hipoglicemiante",cl:"Antidiabético oral",p:"Receita Controle Especial (2 vias)",ap:"Antidiabético"},
+    {a:"Miglitol",c:"—",l:"C5",t:"Hipoglicemiante",cl:"Antidiabético oral",p:"Receita Controle Especial (2 vias)",ap:"Antidiabético"},
+    {a:"Tolbutamida",c:"—",l:"C5",t:"Hipoglicemiante",cl:"Antidiabético oral",p:"Receita Controle Especial (2 vias)",ap:"Antidiabético"},
+    {a:"Nateglinida",c:"Starlix®",l:"C5",t:"Hipoglicemiante",cl:"Antidiabético oral",p:"Receita Controle Especial (2 vias)",ap:"Antidiabético"},
+    {a:"Repaglinida",c:"Novonorm®",l:"C5",t:"Hipoglicemiante",cl:"Antidiabético oral",p:"Receita Controle Especial (2 vias)",ap:"Antidiabético"},
+    {a:"Sitagliptina",c:"Januvia®",l:"C5",t:"Hipoglicemiante",cl:"Antidiabético oral",p:"Receita Controle Especial (2 vias)",ap:"Antidiabético"},
+    {a:"Saxagliptina",c:"Onglyza®",l:"C5",t:"Hipoglicemiante",cl:"Antidiabético oral",p:"Receita Controle Especial (2 vias)",ap:"Antidiabético"},
+    {a:"Vildagliptina",c:"Galvus®",l:"C5",t:"Hipoglicemiante",cl:"Antidiabético oral",p:"Receita Controle Especial (2 vias)",ap:"Antidiabético"},
+    {a:"Linagliptina",c:"Trayenta®",l:"C5",t:"Hipoglicemiante",cl:"Antidiabético oral",p:"Receita Controle Especial (2 vias)",ap:"Antidiabético"},
+    {a:"Dulaglutida",c:"Trulicity®",l:"C5",t:"Hipoglicemiante",cl:"Antidiabético injetável",p:"Receita Controle Especial (2 vias)",ap:"Antidiabético"},
+    {a:"Exenatida",c:"Byetta®",l:"C5",t:"Hipoglicemiante",cl:"Antidiabético injetável",p:"Receita Controle Especial (2 vias)",ap:"Antidiabético"},
+    {a:"Liraglutida",c:"Victoza®, Saxenda®",l:"C5",t:"Hipoglicemiante",cl:"Antidiabético injetável",p:"Receita Controle Especial (2 vias)",ap:"Antidiabético"},
+    {a:"Lixisenatida",c:"Lyxumia®",l:"C5",t:"Hipoglicemiante",cl:"Antidiabético injetável",p:"Receita Controle Especial (2 vias)",ap:"Antidiabético"},
+    {a:"Semaglutida",c:"Ozempic®, Wegovy®",l:"C5",t:"Hipoglicemiante",cl:"Antidiabético injetável",p:"Receita Controle Especial (2 vias)",ap:"Antidiabético"},
+    {a:"Insulina Asparte",c:"NovoLog®, NovoRapid®",l:"C5",t:"Hormônio",cl:"Insulina ultrarrápida",p:"Receita Controle Especial (2 vias)",ap:"Antidiabético"},
+    {a:"Insulina Detemir",c:"Levemir®",l:"C5",t:"Hormônio",cl:"Insulina longa duração",p:"Receita Controle Especial (2 vias)",ap:"Antidiabético"},
+    {a:"Insulina Glargina",c:"Lantus®, Toujeo®",l:"C5",t:"Hormônio",cl:"Insulina longa duração",p:"Receita Controle Especial (2 vias)",ap:"Antidiabético"},
+    {a:"Insulina Glulisina",c:"Apidra®",l:"C5",t:"Hormônio",cl:"Insulina ultrarrápida",p:"Receita Controle Especial (2 vias)",ap:"Antidiabético"},
+    {a:"Insulina Lispro",c:"Humalog®",l:"C5",t:"Hormônio",cl:"Insulina ultrarrápida",p:"Receita Controle Especial (2 vias)",ap:"Antidiabético"},
+    {a:"Insulina NPH",c:"Novolin N®, Humulin N®",l:"C5",t:"Hormônio",cl:"Insulina intermediária",p:"Receita Controle Especial (2 vias)",ap:"Antidiabético"},
+    {a:"Insulina Regular",c:"Novolin R®, Humulin R®",l:"C5",t:"Hormônio",cl:"Insulina rápida",p:"Receita Controle Especial (2 vias)",ap:"Antidiabético"},
+    {a:"Insulina Degludeca",c:"Tresiba®",l:"C5",t:"Hormônio",cl:"Insulina ultralonga",p:"Receita Controle Especial (2 vias)",ap:"Antidiabético"},
+    {a:"Morfina, Sulfato de",c:"Dimorf®",l:"A1",t:"Entorpecente",cl:"Analgésico opioide",p:"Notificação A (amarela)",ap:"Entorpecente"},
+    {a:"Buprenorfina",c:"Suboxone®, Subutex®",l:"A1",t:"Entorpecente",cl:"Analgésico opioide",p:"Notificação A (amarela)",ap:"Entorpecente"},
+    {a:"Nalbufina",c:"Nubain®",l:"A1",t:"Entorpecente",cl:"Analgésico opioide",p:"Notificação A (amarela)",ap:"Entorpecente"},
+    {a:"Codeína + Paracetamol",c:"Tylex®, Vicodil®",l:"A1",t:"Entorpecente",cl:"Analgésico combinado",p:"Notificação A (amarela)",ap:"Entorpecente"},
+    {a:"Codeína + AAS",c:"—",l:"A1",t:"Entorpecente",cl:"Analgésico combinado",p:"Notificação A (amarela)",ap:"Entorpecente"},
+    {a:"Morfina + Atropina",c:"—",l:"A1",t:"Entorpecente",cl:"Analgésico combinado",p:"Notificação A (amarela)",ap:"Entorpecente"},
+    {a:"Oxicodona + Naloxona",c:"Targin®",l:"A1",t:"Entorpecente",cl:"Analgésico opioide",p:"Notificação A (amarela)",ap:"Entorpecente"},
+    {a:"Canabidiol",c:"Canabidiol Prati®",l:"C5",t:"Cannabis medicinal",cl:"Canabinoide",p:"Receita Controle Especial (2 vias)",ap:"Cannabis"},
+    {a:"Tetraidrocanabinol",c:"THC",l:"A1/A2",t:"Cannabis medicinal",cl:"Canabinoide",p:"Notificação A (amarela)",ap:"Cannabis"},
+    {a:"Dronabinol",c:"Marinol®",l:"A1",t:"Cannabis medicinal",cl:"Canabinoide",p:"Notificação A (amarela)",ap:"Cannabis"},
+    {a:"Nabilona",c:"Cesamet®",l:"A1",t:"Cannabis medicinal",cl:"Canabinoide",p:"Notificação A (amarela)",ap:"Cannabis"},
+    {a:"Acido Retinoico (Isotretinoína)",c:"Roacutan®",l:"D2",t:"Retinoide",cl:"Antiacneico",p:"Receita comum (2 vias)",ap:"Retinoide"},
+    {a:"Acitretina",c:"Neotigason®",l:"D2",t:"Retinoide",cl:"Antipsoriásico",p:"Receita comum (2 vias)",ap:"Retinoide"},
+    {a:"Tretinoína",c:"Vesanoid®",l:"D2",t:"Retinoide",cl:"Antineoplásico",p:"Receita comum (2 vias)",ap:"Retinoide"},
+    {a:"Bexaroteno",c:"Targretin®",l:"D2",t:"Retinoide",cl:"Antineoplásico",p:"Receita comum (2 vias)",ap:"Retinoide"},
+    {a:"Adapaleno",c:"Differin®",l:"D2",t:"Retinoide",cl:"Antiacneico tópico",p:"Receita comum (2 vias)",ap:"Retinoide"},
+    {a:"Tazaroteno",c:"Tazorac®",l:"D2",t:"Retinoide",cl:"Antipsoriásico",p:"Receita comum (2 vias)",ap:"Retinoide"},
+    {a:"Aminoglutetimida",c:"—",l:"C1",t:"Antineoplásico",cl:"Inibidor de aromatase",p:"Receita Controle Especial (2 vias)",ap:"Antineoplásico"},
+    {a:"Anastrozol",c:"Arimidex®",l:"C1",t:"Antineoplásico",cl:"Inibidor de aromatase",p:"Receita Controle Especial (2 vias)",ap:"Antineoplásico"},
+    {a:"Letrozol",c:"Femara®",l:"C1",t:"Antineoplásico",cl:"Inibidor de aromatase",p:"Receita Controle Especial (2 vias)",ap:"Antineoplásico"},
+    {a:"Tamoxifeno",c:"Nolvadex®",l:"C1",t:"Antineoplásico",cl:"Modulador seletivo de estrógeno",p:"Receita Controle Especial (2 vias)",ap:"Antineoplásico"},
+    {a:"Ciproterona",c:"Androcur®",l:"C1",t:"Antiandrogênio",cl:"Antiandrogênio",p:"Receita Controle Especial (2 vias)",ap:"Antiandrogênio"},
+    {a:"Flutamida",c:"Eulexin®",l:"C1",t:"Antiandrogênio",cl:"Antiandrogênio",p:"Receita Controle Especial (2 vias)",ap:"Antiandrogênio"},
+    {a:"Bicalutamida",c:"Casodex®",l:"C1",t:"Antiandrogênio",cl:"Antiandrogênio",p:"Receita Controle Especial (2 vias)",ap:"Antiandrogênio"},
+    {a:"Nilutamida",c:"Anandron®",l:"C1",t:"Antiandrogênio",cl:"Antiandrogênio",p:"Receita Controle Especial (2 vias)",ap:"Antiandrogênio"},
+    {a:"Finasterida",c:"Proscar®, Propecia®",l:"C1",t:"Antiandrogênio",cl:"Inibidor 5-alfa-redutase",p:"Receita Controle Especial (2 vias)",ap:"Antiandrogênio"},
+    {a:"Dutasterida",c:"Avodart®",l:"C1",t:"Antiandrogênio",cl:"Inibidor 5-alfa-redutase",p:"Receita Controle Especial (2 vias)",ap:"Antiandrogênio"},
+    {a:"Espironolactona",c:"Aldactone®",l:"C1",t:"Antiandrogênio",cl:"Diurético poupador de potássio",p:"Receita Controle Especial (2 vias)",ap:"Antiandrogênio"},
+    {a:"Cimetidina",c:"Tagamet®",l:"C1",t:"Anti-histamínico H2",cl:"Antiulceroso",p:"Receita Controle Especial (2 vias)",ap:"Anti-histamínico"},
+    {a:"Ranitidina",c:"Antak®, Zylium®",l:"C1",t:"Anti-histamínico H2",cl:"Antiulceroso",p:"Receita Controle Especial (2 vias)",ap:"Anti-histamínico"},
+    {a:"Famotidina",c:"Famox®",l:"C1",t:"Anti-histamínico H2",cl:"Antiulceroso",p:"Receita Controle Especial (2 vias)",ap:"Anti-histamínico"},
+    {a:"Omeprazol",c:"Losec®, Gastrium®",l:"C1",t:"IBP",cl:"Antiulceroso",p:"Receita Controle Especial (2 vias)",ap:"Antiácido"},
+    {a:"Pantoprazol",c:"Pantozol®",l:"C1",t:"IBP",cl:"Antiulceroso",p:"Receita Controle Especial (2 vias)",ap:"Antiácido"},
+    {a:"Lansoprazol",c:"Prazol®",l:"C1",t:"IBP",cl:"Antiulceroso",p:"Receita Controle Especial (2 vias)",ap:"Antiácido"},
+    {a:"Rabeprazol",c:"Pariet®",l:"C1",t:"IBP",cl:"Antiulceroso",p:"Receita Controle Especial (2 vias)",ap:"Antiácido"},
+    {a:"Esomeprazol",c:"Nexium®",l:"C1",t:"IBP",cl:"Antiulceroso",p:"Receita Controle Especial (2 vias)",ap:"Antiácido"},
+    {a:"Sucralfato",c:"Sucrafilm®",l:"C1",t:"Protetor gástrico",cl:"Antiulceroso",p:"Receita Controle Especial (2 vias)",ap:"Antiácido"},
+    {a:"Misoprostol + Diclofenaco",c:"—",l:"D1",t:"Prostaglandina",cl:"Antiulceroso/AINE",p:"Receita comum (2 vias)",ap:"Controle especial"},
+    {a:"Diclofenaco",c:"Voltaren®, Cataflam®",l:"C1",t:"AINE",cl:"Anti-inflamatório",p:"Receita Controle Especial (2 vias)",ap:"AINE"},
+    {a:"Ibuprofeno",c:"—",l:"C1",t:"AINE",cl:"Anti-inflamatório",p:"Receita Controle Especial (2 vias)",ap:"AINE"},
+    {a:"Naproxeno",c:"Naprosyn®, Flanax®",l:"C1",t:"AINE",cl:"Anti-inflamatório",p:"Receita Controle Especial (2 vias)",ap:"AINE"},
+    {a:"Piroxicam",c:"Feldene®",l:"C1",t:"AINE",cl:"Anti-inflamatório",p:"Receita Controle Especial (2 vias)",ap:"AINE"},
+    {a:"Indometacina",c:"Indocid®",l:"C1",t:"AINE",cl:"Anti-inflamatório",p:"Receita Controle Especial (2 vias)",ap:"AINE"},
+    {a:"Cetoprofeno",c:"Profenid®",l:"C1",t:"AINE",cl:"Anti-inflamatório",p:"Receita Controle Especial (2 vias)",ap:"AINE"},
+    {a:"Meloxicam",c:"Movatec®",l:"C1",t:"AINE",cl:"Anti-inflamatório",p:"Receita Controle Especial (2 vias)",ap:"AINE"},
+    {a:"Celecoxibe",c:"Celebra®",l:"C1",t:"AINE",cl:"Anti-inflamatório",p:"Receita Controle Especial (2 vias)",ap:"AINE"},
+    {a:"Etoricoxibe",c:"Arcoxia®",l:"C1",t:"AINE",cl:"Anti-inflamatório",p:"Receita Controle Especial (2 vias)",ap:"AINE"},
+    {a:"Prednisona",c:"Meticorten®",l:"C1",t:"Corticosteroide",cl:"Anti-inflamatório hormonal",p:"Receita Controle Especial (2 vias)",ap:"Corticosteroide"},
+    {a:"Prednisolona",c:"Prelone®",l:"C1",t:"Corticosteroide",cl:"Anti-inflamatório hormonal",p:"Receita Controle Especial (2 vias)",ap:"Corticosteroide"},
+    {a:"Dexametasona",c:"Decadron®",l:"C1",t:"Corticosteroide",cl:"Anti-inflamatório hormonal",p:"Receita Controle Especial (2 vias)",ap:"Corticosteroide"},
+    {a:"Betametasona",c:"Celestone®",l:"C1",t:"Corticosteroide",cl:"Anti-inflamatório hormonal",p:"Receita Controle Especial (2 vias)",ap:"Corticosteroide"},
+    {a:"Deflazacorte",c:"Calcort®",l:"C1",t:"Corticosteroide",cl:"Anti-inflamatório hormonal",p:"Receita Controle Especial (2 vias)",ap:"Corticosteroide"},
+    {a:"Budesonida",c:"Entocort®",l:"C1",t:"Corticosteroide",cl:"Anti-inflamatório hormonal",p:"Receita Controle Especial (2 vias)",ap:"Corticosteroide"},
+    {a:"Mometasona",c:"Nasonex®",l:"C1",t:"Corticosteroide",cl:"Anti-inflamatório hormonal",p:"Receita Controle Especial (2 vias)",ap:"Corticosteroide"},
+    {a:"Fluticasona",c:"Flixotide®",l:"C1",t:"Corticosteroide",cl:"Anti-inflamatório hormonal",p:"Receita Controle Especial (2 vias)",ap:"Corticosteroide"},
+    {a:"Ciclesonida",c:"Alvesco®",l:"C1",t:"Corticosteroide",cl:"Anti-inflamatório hormonal",p:"Receita Controle Especial (2 vias)",ap:"Corticosteroide"},
+    {a:"Beclometasona",c:"Clenil®",l:"C1",t:"Corticosteroide",cl:"Anti-inflamatório hormonal",p:"Receita Controle Especial (2 vias)",ap:"Corticosteroide"},
+    {a:"Rifaximina",c:"—",l:"C1",t:"Antibiótico intestinal",cl:"Antibacteriano",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Sulfassalazina",c:"Azulfin®",l:"C1",t:"Anti-inflamatório intestinal",cl:"Anti-inflamatório",p:"Receita Controle Especial (2 vias)",ap:"Anti-inflamatório"},
+    {a:"Mesalazina",c:"Pentasa®",l:"C1",t:"Anti-inflamatório intestinal",cl:"Anti-inflamatório",p:"Receita Controle Especial (2 vias)",ap:"Anti-inflamatório"},
+    {a:"Hidroxicloroquina",c:"Plaquinol®, Reuquinol®",l:"C1",t:"Antimalárico/DMARD",cl:"Imunomodulador",p:"Receita Controle Especial (2 vias)",ap:"Imunomodulador"},
+    {a:"Cloroquina",c:"—",l:"C1",t:"Antimalárico",cl:"Antimalárico",p:"Receita Controle Especial (2 vias)",ap:"Antimalárico"},
+    {a:"Primaquina",c:"—",l:"C1",t:"Antimalárico",cl:"Antimalárico",p:"Receita Controle Especial (2 vias)",ap:"Antimalárico"},
+    {a:"Mefloquina",c:"—",l:"C1",t:"Antimalárico",cl:"Antimalárico",p:"Receita Controle Especial (2 vias)",ap:"Antimalárico"},
+    {a:"Doxiciclina",c:"Vibramicina®",l:"C1",t:"Antibiótico",cl:"Tetraciclina",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Tetraciclina",c:"—",l:"C1",t:"Antibiótico",cl:"Tetraciclina",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Minociclina",c:"Minoderm®",l:"C1",t:"Antibiótico",cl:"Tetraciclina",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Oxitetraciclina",c:"Terramicina®",l:"C1",t:"Antibiótico",cl:"Tetraciclina",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Dapsona",c:"—",l:"C1",t:"Antibiótico",cl:"Sulfona",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Trimetoprim",c:"—",l:"C1",t:"Antibiótico",cl:"Sulfonamida",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Sulfametoxazol + Trimetoprim",c:"Bactrim®, Bacfar®",l:"C1",t:"Antibiótico",cl:"Sulfonamida",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Sulfadiazina",c:"—",l:"C1",t:"Antibiótico",cl:"Sulfonamida",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Sulfadoxina",c:"—",l:"C1",t:"Antibiótico",cl:"Sulfonamida",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Sulfametoxipiridazina",c:"—",l:"C1",t:"Antibiótico",cl:"Sulfonamida",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Ciprofloxacino",c:"Cipro®, Proflox®",l:"C1",t:"Antibiótico",cl:"Fluoroquinolona",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Norfloxacino",c:"Floxacin®, Noroxin®",l:"C1",t:"Antibiótico",cl:"Fluoroquinolona",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Ofloxacino",c:"Floxstat®",l:"C1",t:"Antibiótico",cl:"Fluoroquinolona",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Levofloxacino",c:"Levaquin®, Tavanic®",l:"C1",t:"Antibiótico",cl:"Fluoroquinolona",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Moxifloxacino",c:"Avalox®",l:"C1",t:"Antibiótico",cl:"Fluoroquinolona",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Azitromicina",c:"Zitromax®, Astro®",l:"C1",t:"Antibiótico",cl:"Macrolídeo",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Claritromicina",c:"Klaricid®",l:"C1",t:"Antibiótico",cl:"Macrolídeo",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Eritromicina",c:"Eritrex®",l:"C1",t:"Antibiótico",cl:"Macrolídeo",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Roxitromicina",c:"—",l:"C1",t:"Antibiótico",cl:"Macrolídeo",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Espiramicina",c:"—",l:"C1",t:"Antibiótico",cl:"Macrolídeo",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Amoxicilina",c:"Amoxil®, Amoxifar®",l:"C1",t:"Antibiótico",cl:"Penicilina",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Ampicilina",c:"Binotal®",l:"C1",t:"Antibiótico",cl:"Penicilina",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Penicilina V",c:"—",l:"C1",t:"Antibiótico",cl:"Penicilina",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Penicilina G Benzatina",c:"Benzetacil®",l:"C1",t:"Antibiótico",cl:"Penicilina",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Penicilina G Procaína",c:"—",l:"C1",t:"Antibiótico",cl:"Penicilina",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Cefalexina",c:"Keflex®",l:"C1",t:"Antibiótico",cl:"Cefalosporina",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Cefalotina",c:"Keflin®",l:"C1",t:"Antibiótico",cl:"Cefalosporina",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Cefazolina",c:"Kefazol®",l:"C1",t:"Antibiótico",cl:"Cefalosporina",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Cefuroxima",c:"Zinnat®",l:"C1",t:"Antibiótico",cl:"Cefalosporina",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Cefaclor",c:"Ceclor®",l:"C1",t:"Antibiótico",cl:"Cefalosporina",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Cefixima",c:"—",l:"C1",t:"Antibiótico",cl:"Cefalosporina",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Ceftriaxona",c:"Rocefin®",l:"C1",t:"Antibiótico",cl:"Cefalosporina",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Cefotaxima",c:"Claforan®",l:"C1",t:"Antibiótico",cl:"Cefalosporina",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Ceftazidima",c:"Fortaz®",l:"C1",t:"Antibiótico",cl:"Cefalosporina",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Cefepima",c:"Maxcef®",l:"C1",t:"Antibiótico",cl:"Cefalosporina",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Meropenem",c:"Meronem®",l:"C1",t:"Antibiótico",cl:"Carbapenêmico",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Imipenem",c:"Tienam®",l:"C1",t:"Antibiótico",cl:"Carbapenêmico",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Ertapenem",c:"Invanz®",l:"C1",t:"Antibiótico",cl:"Carbapenêmico",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Aztreonam",c:"Azactam®",l:"C1",t:"Antibiótico",cl:"Monobactâmico",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Gentamicina",c:"Garamicina®",l:"C1",t:"Antibiótico",cl:"Aminoglicosídeo",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Amicacina",c:"—",l:"C1",t:"Antibiótico",cl:"Aminoglicosídeo",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Tobramicina",c:"Tobrex®",l:"C1",t:"Antibiótico",cl:"Aminoglicosídeo",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Estreptomicina",c:"—",l:"C1",t:"Antibiótico",cl:"Aminoglicosídeo",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Vancomicina",c:"Vancocina®",l:"C1",t:"Antibiótico",cl:"Glicopeptídeo",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Teicoplanina",c:"Targocid®",l:"C1",t:"Antibiótico",cl:"Glicopeptídeo",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Linezolida",c:"Zyvox®",l:"C1",t:"Antibiótico",cl:"Oxazolidinona",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Daptomicina",c:"Cubicin®",l:"C1",t:"Antibiótico",cl:"Lipopeptídeo",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Tigeciclina",c:"Tygacil®",l:"C1",t:"Antibiótico",cl:"Glicilciclina",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Colistina",c:"—",l:"C1",t:"Antibiótico",cl:"Polimixina",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Polimixina B",c:"—",l:"C1",t:"Antibiótico",cl:"Polimixina",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Polimixina E",c:"—",l:"C1",t:"Antibiótico",cl:"Polimixina",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Metronidazol",c:"Flagyl®, Metrodax®",l:"C1",t:"Antibiótico",cl:"Nitroimidazólico",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Tinidazol",c:"—",l:"C1",t:"Antibiótico",cl:"Nitroimidazólico",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Secnidazol",c:"—",l:"C1",t:"Antibiótico",cl:"Nitroimidazólico",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Ornidazol",c:"—",l:"C1",t:"Antibiótico",cl:"Nitroimidazólico",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Nitrofurantoína",c:"Macrodantina®",l:"C1",t:"Antibiótico",cl:"Nitrofurano",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Ácido Nalidíxico",c:"—",l:"C1",t:"Antibiótico",cl:"Quinolona",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Ácido Pipemídico",c:"—",l:"C1",t:"Antibiótico",cl:"Quinolona",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Isoniazida",c:"—",l:"C1",t:"Tuberculostático",cl:"Antibiótico",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Rifampicina",c:"—",l:"C1",t:"Tuberculostático",cl:"Antibiótico",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Pirazinamida",c:"—",l:"C1",t:"Tuberculostático",cl:"Antibiótico",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Etambutol",c:"—",l:"C1",t:"Tuberculostático",cl:"Antibiótico",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Etionamida",c:"—",l:"C1",t:"Tuberculostático",cl:"Antibiótico",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Capreomicina",c:"—",l:"C1",t:"Tuberculostático",cl:"Antibiótico",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Cicloserina",c:"—",l:"C1",t:"Tuberculostático",cl:"Antibiótico",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"PAS (Ácido Para-Aminossalicílico)",c:"—",l:"C1",t:"Tuberculostático",cl:"Antibiótico",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Rifabutina",c:"—",l:"C1",t:"Tuberculostático",cl:"Antibiótico",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Bedaquilina",c:"Sirturo®",l:"C1",t:"Tuberculostático",cl:"Antibiótico",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Delamanida",c:"Deltyba®",l:"C1",t:"Tuberculostático",cl:"Antibiótico",p:"Receita Controle Especial (2 vias)",ap:"Antibiótico"},
+    {a:"Anfotericina B",c:"—",l:"C1",t:"Antifúngico",cl:"Antifúngico",p:"Receita Controle Especial (2 vias)",ap:"Antifúngico"},
+    {a:"Fluconazol",c:"Zoltec®, Diflucan®",l:"C1",t:"Antifúngico",cl:"Azólico",p:"Receita Controle Especial (2 vias)",ap:"Antifúngico"},
+    {a:"Itraconazol",c:"Sporanox®, Itralex®",l:"C1",t:"Antifúngico",cl:"Azólico",p:"Receita Controle Especial (2 vias)",ap:"Antifúngico"},
+    {a:"Cetoconazol",c:"Nizoral®",l:"C1",t:"Antifúngico",cl:"Azólico",p:"Receita Controle Especial (2 vias)",ap:"Antifúngico"},
+    {a:"Voriconazol",c:"Vfend®",l:"C1",t:"Antifúngico",cl:"Azólico",p:"Receita Controle Especial (2 vias)",ap:"Antifúngico"},
+    {a:"Posaconazol",c:"Noxafil®",l:"C1",t:"Antifúngico",cl:"Azólico",p:"Receita Controle Especial (2 vias)",ap:"Antifúngico"},
+    {a:"Isavuconazol",c:"Cresemba®",l:"C1",t:"Antifúngico",cl:"Azólico",p:"Receita Controle Especial (2 vias)",ap:"Antifúngico"},
+    {a:"Miconazol",c:"Daktarin®",l:"C1",t:"Antifúngico",cl:"Azólico",p:"Receita Controle Especial (2 vias)",ap:"Antifúngico"},
+    {a:"Terbinafina",c:"Lamisil®",l:"C1",t:"Antifúngico",cl:"Alilamina",p:"Receita Controle Especial (2 vias)",ap:"Antifúngico"},
+    {a:"Griseofulvina",c:"—",l:"C1",t:"Antifúngico",cl:"Antifúngico oral",p:"Receita Controle Especial (2 vias)",ap:"Antifúngico"},
+    {a:"Nistatina",c:"—",l:"C1",t:"Antifúngico",cl:"Polieno",p:"Receita Controle Especial (2 vias)",ap:"Antifúngico"},
+    {a:"Flucitosina",c:"—",l:"C1",t:"Antifúngico",cl:"Antifúngico",p:"Receita Controle Especial (2 vias)",ap:"Antifúngico"},
+    {a:"Caspofungina",c:"Cancidas®",l:"C1",t:"Antifúngico",cl:"Equinocandina",p:"Receita Controle Especial (2 vias)",ap:"Antifúngico"},
+    {a:"Micafungina",c:"Mycamine®",l:"C1",t:"Antifúngico",cl:"Equinocandina",p:"Receita Controle Especial (2 vias)",ap:"Antifúngico"},
+    {a:"Anidulafungina",c:"Eraxis®",l:"C1",t:"Antifúngico",cl:"Equinocandina",p:"Receita Controle Especial (2 vias)",ap:"Antifúngico"},
+    {a:"Aciclovir",c:"Zovirax®",l:"C1",t:"Antiviral",cl:"Antiviral",p:"Receita Controle Especial (2 vias)",ap:"Antiviral"},
+    {a:"Valaciclovir",c:"Valtrex®",l:"C1",t:"Antiviral",cl:"Antiviral",p:"Receita Controle Especial (2 vias)",ap:"Antiviral"},
+    {a:"Ganciclovir",c:"Cymevene®",l:"C1",t:"Antiviral",cl:"Antiviral",p:"Receita Controle Especial (2 vias)",ap:"Antiviral"},
+    {a:"Valganciclovir",c:"Valcyte®",l:"C1",t:"Antiviral",cl:"Antiviral",p:"Receita Controle Especial (2 vias)",ap:"Antiviral"},
+    {a:"Fanciclovir",c:"—",l:"C1",t:"Antiviral",cl:"Antiviral",p:"Receita Controle Especial (2 vias)",ap:"Antiviral"},
+    {a:"Penciclovir",c:"—",l:"C1",t:"Antiviral",cl:"Antiviral",p:"Receita Controle Especial (2 vias)",ap:"Antiviral"},
+    {a:"Foscarnet",c:"—",l:"C1",t:"Antiviral",cl:"Antiviral",p:"Receita Controle Especial (2 vias)",ap:"Antiviral"},
+    {a:"Cidofovir",c:"Vistide®",l:"C1",t:"Antiviral",cl:"Antiviral",p:"Receita Controle Especial (2 vias)",ap:"Antiviral"},
+    {a:"Oseltamivir",c:"Tamiflu®",l:"C1",t:"Antiviral",cl:"Antiviral influenza",p:"Receita Controle Especial (2 vias)",ap:"Antiviral"},
+    {a:"Zanamivir",c:"Relenza®",l:"C1",t:"Antiviral",cl:"Antiviral influenza",p:"Receita Controle Especial (2 vias)",ap:"Antiviral"},
+    {a:"Peramivir",c:"Rapivab®",l:"C1",t:"Antiviral",cl:"Antiviral influenza",p:"Receita Controle Especial (2 vias)",ap:"Antiviral"},
+    {a:"Baloxavir",c:"Xofluza®",l:"C1",t:"Antiviral",cl:"Antiviral influenza",p:"Receita Controle Especial (2 vias)",ap:"Antiviral"},
+    {a:"Remdesivir",c:"Veklury®",l:"C1",t:"Antiviral",cl:"Antiviral COVID-19",p:"Receita Controle Especial (2 vias)",ap:"Antiviral"},
+    {a:"Molnupiravir",c:"Lagevrio®",l:"C1",t:"Antiviral",cl:"Antiviral COVID-19",p:"Receita Controle Especial (2 vias)",ap:"Antiviral"},
+    {a:"Nirmatrelvir + Ritonavir",c:"Paxlovid®",l:"C1",t:"Antiviral",cl:"Antiviral COVID-19",p:"Receita Controle Especial (2 vias)",ap:"Antiviral"},
+    {a:"Nitazoxanida",c:"Annita®",l:"C1",t:"Antiparasitário",cl:"Antiprotozoário",p:"Receita Controle Especial (2 vias)",ap:"Antiparasitário"},
+    {a:"Albendazol",c:"Zentel®",l:"C1",t:"Antiparasitário",cl:"Anti-helmíntico",p:"Receita Controle Especial (2 vias)",ap:"Antiparasitário"},
+    {a:"Mebendazol",c:"Pantelmin®",l:"C1",t:"Antiparasitário",cl:"Anti-helmíntico",p:"Receita Controle Especial (2 vias)",ap:"Antiparasitário"},
+    {a:"Tiabendazol",c:"—",l:"C1",t:"Antiparasitário",cl:"Anti-helmíntico",p:"Receita Controle Especial (2 vias)",ap:"Antiparasitário"},
+    {a:"Levamisol",c:"—",l:"C1",t:"Antiparasitário",cl:"Anti-helmíntico",p:"Receita Controle Especial (2 vias)",ap:"Antiparasitário"},
+    {a:"Ivermectina",c:"Revectina®, Ivertex®",l:"C1",t:"Antiparasitário",cl:"Anti-helmíntico",p:"Receita Controle Especial (2 vias)",ap:"Antiparasitário"},
+    {a:"Praziquantel",c:"—",l:"C1",t:"Antiparasitário",cl:"Anti-helmíntico",p:"Receita Controle Especial (2 vias)",ap:"Antiparasitário"},
+    {a:"Pamoato de Pirantel",c:"—",l:"C1",t:"Antiparasitário",cl:"Anti-helmíntico",p:"Receita Controle Especial (2 vias)",ap:"Antiparasitário"},
+    {a:"Pamoato de Pirvínio",c:"—",l:"C1",t:"Antiparasitário",cl:"Anti-helmíntico",p:"Receita Controle Especial (2 vias)",ap:"Antiparasitário"},
+    {a:"Niclosamida",c:"—",l:"C1",t:"Antiparasitário",cl:"Anti-helmíntico",p:"Receita Controle Especial (2 vias)",ap:"Antiparasitário"},
+    {a:"Dietilcarbamazina",c:"—",l:"C1",t:"Antiparasitário",cl:"Anti-helmíntico",p:"Receita Controle Especial (2 vias)",ap:"Antiparasitário"},
+    {a:"Suramina",c:"—",l:"C1",t:"Antiparasitário",cl:"Antiprotozoário",p:"Receita Controle Especial (2 vias)",ap:"Antiparasitário"},
+    {a:"Melarsoprol",c:"—",l:"C1",t:"Antiparasitário",cl:"Antiprotozoário",p:"Receita Controle Especial (2 vias)",ap:"Antiparasitário"},
+    {a:"Eflornitina",c:"—",l:"C1",t:"Antiparasitário",cl:"Antiprotozoário",p:"Receita Controle Especial (2 vias)",ap:"Antiparasitário"},
+    {a:"Pentamidina",c:"—",l:"C1",t:"Antiparasitário",cl:"Antiprotozoário",p:"Receita Controle Especial (2 vias)",ap:"Antiparasitário"},
+    {a:"Atovaquona",c:"—",l:"C1",t:"Antiparasitário",cl:"Antiprotozoário",p:"Receita Controle Especial (2 vias)",ap:"Antiparasitário"},
+    {a:"Tafenoquina",c:"Krintafel®",l:"C1",t:"Antimalárico",cl:"Antimalárico",p:"Receita Controle Especial (2 vias)",ap:"Antiparasitário"}
+  ];
+
+  // Remove duplicates by 'a' field
+  const seen = new Set();
+  const unique = qpc.filter(x=>{const k=x.a.toLowerCase(); if(seen.has(k))return false; seen.add(k); return true;});
+
+  const tbody = document.getElementById('tbody');
+  const cnt = document.getElementById('cnt');
+  let current = 'todas';
+
+  function render(){
+    const q = document.getElementById('q').value.toLowerCase();
+    const filt = unique.filter(x=>{
+      const matchQ = (x.a+x.c+x.t+x.cl+x.p+x.ap).toLowerCase().includes(q);
+      const matchF = current==='todas' || x.l.startsWith(current);
+      return matchQ && matchF;
+    });
+    tbody.innerHTML = filt.map(x=>`
+      <tr>
+        <td><b>${x.a}</b></td>
+        <td>${x.c}</td>
+        <td><span class="l ${x.l.split('/')[0].trim()}">${x.l}</span></td>
+        <td>${x.t}</td>
+        <td>${x.cl}</td>
+        <td>${x.p}</td>
+        <td>${x.ap}</td>
+      </tr>
+    `).join('') || `<tr><td colspan="7" class="empty"><i class="fa-solid fa-magnifying-glass"></i><br/>Nenhum medicamento encontrado</td></tr>`;
+    cnt.textContent = filt.length;
+  }
+
+  document.querySelectorAll('.filter-chip').forEach(c=>{
+    c.addEventListener('click',()=>{
+      document.querySelectorAll('.filter-chip').forEach(x=>x.classList.remove('active'));
+      c.classList.add('active');
+      current = c.dataset.f;
+      render();
+    });
+  });
+  document.getElementById('q').addEventListener('input',render);
+  render();
+</script>
+
+</body>
+</html>

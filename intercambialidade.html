@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Intercambialidade — FarmaGuia</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+  :root{--blue:#2563EB;--blue-light:#3B82F6;--blue-dark:#1E40AF;--blue-soft:#DBEAFE;--orange:#F58220;--orange-light:#FF9F45;--orange-dark:#E06A0F;--orange-soft:#FFE8D6;--green:#10B981;--green-soft:#D1FAE5;--red:#EF4444;--red-soft:#FEE2E2;--yellow:#F59E0B;--yellow-soft:#FEF3C7;--purple:#8B5CF6;--purple-soft:#EDE9FE;--text:#1F2A4A;--text2:#5A6B85;--text3:#94A3B8;--border:#E2EAF7;--bg:#F4F8FF;--card:#ffffff;--radius:20px;--radius-sm:12px;--radius-pill:999px;--shadow:0 6px 24px rgba(37,99,235,0.08);--sidebar-w:264px;}
+  *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}a{text-decoration:none;color:inherit}button{font-family:inherit;cursor:pointer;border:none;background:none}
+  .sidebar{position:fixed;top:0;left:0;bottom:0;width:var(--sidebar-w);background:#fff;border-right:1px solid var(--border);display:flex;flex-direction:column;z-index:50;overflow-y:auto}
+  .sb-head{padding:24px 22px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
+  .sb-head img{height:40px;width:auto}
+  .sb-head .name{font-weight:800;font-size:16px}
+  .sb-head .sub{font-size:11px;color:var(--text3);font-weight:600;letter-spacing:0.5px;text-transform:uppercase}
+  .sb-section{padding:18px 14px 6px;font-size:10.5px;font-weight:800;color:var(--text3);letter-spacing:1.2px;text-transform:uppercase;padding-left:22px}
+  .sb-nav{flex:1;padding:4px 12px 16px}
+  .sb-item{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;color:var(--text2);font-weight:600;font-size:14px;margin-bottom:2px;transition:all 0.15s}
+  .sb-item:hover{background:var(--bg);color:var(--text)}
+  .sb-item.active{background:linear-gradient(135deg,var(--blue) 0%,var(--blue-light) 100%);color:#fff;box-shadow:0 8px 20px rgba(37,99,235,0.3)}
+  .sb-item.active i{color:#fff}
+  .sb-item i{width:18px;text-align:center;font-size:14px;color:var(--text3)}
+  .main{margin-left:var(--sidebar-w);min-height:100vh;display:flex;flex-direction:column}
+  .topbar{position:sticky;top:0;z-index:40;background:rgba(244,248,255,0.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:14px 32px;display:flex;align-items:center;gap:16px}
+  .crumbs{font-size:13px;color:var(--text2);font-weight:500;display:flex;align-items:center;gap:8px}
+  .crumbs a{color:var(--text2)}.crumbs a:hover{color:var(--blue)}
+  .crumbs i{font-size:10px;color:var(--text3)}.crumbs .here{color:var(--text);font-weight:700}
+  .search{margin-left:auto;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--border);border-radius:var(--radius-pill);padding:9px 16px;width:360px;transition:all 0.15s}
+  .search:focus-within{border-color:var(--blue);box-shadow:0 0 0 4px var(--blue-soft)}
+  .search i{color:var(--text3);font-size:13px}
+  .search input{flex:1;border:none;outline:none;background:transparent;font-family:inherit;font-size:13.5px}
+  .search kbd{font-family:inherit;font-size:10px;font-weight:800;background:var(--bg);color:var(--text2);padding:3px 7px;border-radius:6px;border:1px solid var(--border)}
+  .icon-btn{width:38px;height:38px;border-radius:12px;background:#fff;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text2);cursor:pointer;position:relative}
+  .icon-btn:hover{background:var(--blue-soft);color:var(--blue);border-color:var(--blue-soft)}
+  .icon-btn .dot{position:absolute;top:8px;right:8px;width:8px;height:8px;background:var(--orange);border:2px solid #fff;border-radius:50%}
+  .content{padding:32px;max-width:1400px;width:100%;margin:0 auto}
+  .hero{position:relative;background:linear-gradient(135deg,#0F766E 0%,#10B981 50%,#34D399 100%);border-radius:var(--radius);padding:40px 44px;margin-bottom:28px;overflow:hidden;color:#fff}
+  .hero::before{content:"";position:absolute;top:-60px;right:-60px;width:280px;height:280px;background:radial-gradient(circle,rgba(245,130,32,0.5) 0%,transparent 70%);border-radius:50%}
+  .hero .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.3);color:#D1FAE5;padding:7px 14px;border-radius:var(--radius-pill);font-size:12px;font-weight:700;margin-bottom:18px}
+  .hero h1{font-size:34px;font-weight:800;line-height:1.15;letter-spacing:-0.8px;margin-bottom:14px;max-width:680px;position:relative;z-index:2}
+  .hero p{font-size:15px;color:#D1FAE5;max-width:620px;line-height:1.6;position:relative;z-index:2}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .type-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:28px;position:relative;overflow:hidden;transition:all 0.2s}
+  .type-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .type-icon{width:60px;height:60px;border-radius:18px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:26px;margin-bottom:18px}
+  .type-icon.ref{background:linear-gradient(135deg,#1E40AF 0%,#2563EB 100%)}
+  .type-icon.gen{background:linear-gradient(135deg,#F58220 0%,#FF9F45 100%)}
+  .type-icon.sim{background:linear-gradient(135deg,#10B981 0%,#34D399 100%)}
+  .type-card h3{font-size:20px;font-weight:800;margin-bottom:4px;letter-spacing:-0.3px}
+  .type-card .subtitle{font-size:12px;color:var(--orange);font-weight:800;letter-spacing:0.5px;text-transform:uppercase;margin-bottom:14px}
+  .type-card p{font-size:13px;color:var(--text2);line-height:1.6;margin-bottom:14px}
+  .type-card ul{font-size:12.5px;color:var(--text2);line-height:1.8;padding-left:18px}
+  .type-card ul b{color:var(--text);font-weight:700}
+  .badge-ic{position:absolute;top:24px;right:24px;padding:5px 11px;border-radius:var(--radius-pill);font-size:10.5px;font-weight:800;letter-spacing:0.4px}
+  .badge-ic.ref{background:var(--blue-soft);color:var(--blue-dark)}
+  .badge-ic.gen{background:var(--orange-soft);color:var(--orange-dark)}
+  .badge-ic.sim{background:var(--green-soft);color:#047857}
+  .card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);margin-bottom:24px}
+  .card h2{font-size:20px;font-weight:800;letter-spacing:-0.3px;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+  .card h2 i{color:var(--blue);font-size:18px}
+  .card .sub{font-size:13px;color:var(--text2);margin-bottom:18px;line-height:1.5}
+  table.tabela{width:100%;border-collapse:collapse;margin-top:14px}
+  .tabela th{background:linear-gradient(135deg,var(--blue) 0%,var(--blue-light) 100%);color:#fff;text-align:left;padding:13px 16px;font-size:12.5px;font-weight:800;letter-spacing:0.3px;text-transform:uppercase}
+  .tabela td{padding:13px 16px;border-top:1px solid var(--border);font-size:13.5px;color:var(--text);vertical-align:middle}
+  .tabela tr:hover td{background:var(--bg)}
+  .check{color:var(--green);font-size:18px}
+  .x{color:var(--red);font-size:18px}
+  .alert{background:linear-gradient(135deg,#FEF3C7 0%,#FFFBEB 100%);border:1px solid var(--yellow);border-radius:14px;padding:16px 20px;display:flex;align-items:flex-start;gap:12px;margin:16px 0}
+  .alert i{color:var(--yellow);font-size:18px;margin-top:2px}
+  .alert p{font-size:13px;color:#78350F;line-height:1.55}
+  .alert p b{color:#422006}
+  @media (max-width:1100px){.grid-3{grid-template-columns:1fr}}
+  @media (max-width:760px){.sidebar{transform:translateX(-100%)}.main{margin-left:0}.content{padding:20px}.hero{padding:28px 24px}.hero h1{font-size:24px}}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="sb-head"><img src="LOGO.png" alt="FarmaGuia"/><div><div class="name">FarmaGuia</div><div class="sub">Guia de consulta</div></div></div>
+  <div class="sb-section">Início</div>
+  <nav class="sb-nav">
+    <a class="sb-item" href="dashboard.html"><i class="fa-solid fa-house"></i> Painel</a>
+    <a class="sb-item" href="comece-aqui.html"><i class="fa-solid fa-flag"></i> Comece aqui</a>
+  </nav>
+  <div class="sb-section">Consulta</div>
+  <nav class="sb-nav">
+    <a class="sb-item" href="controlados.html"><i class="fa-solid fa-pills"></i> Controlados</a>
+    <a class="sb-item" href="receituarios.html"><i class="fa-solid fa-prescription"></i> Receituários</a>
+    <a class="sb-item" href="antimicrobianos.html"><i class="fa-solid fa-bacteria"></i> Antimicrobianos</a>
+    <a class="sb-item" href="cannabis.html"><i class="fa-solid fa-cannabis"></i> Cannabis</a>
+    <a class="sb-item" href="antiparkinson.html"><i class="fa-solid fa-brain"></i> Antiparkinson</a>
+    <a class="sb-item" href="qpc.html"><i class="fa-solid fa-book-medical"></i> Guia QPC</a>
+    <a class="sb-item active" href="intercambialidade.html"><i class="fa-solid fa-arrows-rotate"></i> Intercambialidade</a>
+  </nav>
+  <div class="sb-section">Legislação</div>
+  <nav class="sb-nav">
+    <a class="sb-item" href="legislacao.html"><i class="fa-solid fa-scale-balanced"></i> Portarias e RDCs</a>
+    <a class="sb-item" href="escrituracao.html"><i class="fa-solid fa-file-pen"></i> Escrituração</a>
+  </nav>
+  <div class="sb-section">Recursos</div>
+  <nav class="sb-nav">
+    <a class="sb-item" href="arquivos.html"><i class="fa-solid fa-file-pdf"></i> Arquivos</a>
+    <a class="sb-item" href="aulas.html"><i class="fa-solid fa-circle-play"></i> Vídeos do balcão</a>
+    <a class="sb-item" href="faq.html"><i class="fa-solid fa-circle-question"></i> FAQ</a>
+    <a class="sb-item" href="login.html"><i class="fa-solid fa-right-from-bracket"></i> Sair</a>
+  </nav>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div class="crumbs">
+      <a href="dashboard.html">Painel</a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <a href="#">Consulta</a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <span class="here">Intercambialidade</span>
+    </div>
+    <div class="search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input placeholder="Buscar intercambialidade, genérico, similar…"/>
+      <kbd>Ctrl K</kbd>
+    </div>
+    <button class="icon-btn"><i class="fa-regular fa-bell"></i><span class="dot"></span></button>
+    <button class="icon-btn"><i class="fa-solid fa-bolt"></i></button>
+  </header>
+
+  <div class="content">
+    <section class="hero">
+      <div class="badge"><i class="fa-solid fa-arrows-rotate"></i> RDC 16/2010 · RDC 53/2015 · Lei 9.787/1999</div>
+      <h1>Intercambialidade de Medicamentos</h1>
+      <p>Entenda a diferença entre <b>medicamento de referência</b>, <b>genérico</b> e <b>similar</b>, e quando o farmacêutico pode fazer a intercambialidade no balcão.</p>
+    </section>
+
+    <div class="grid-3">
+      <div class="type-card">
+        <span class="badge-ic ref">REFERÊNCIA</span>
+        <div class="type-icon ref"><i class="fa-solid fa-registered"></i></div>
+        <h3>Medicamento de Referência</h3>
+        <div class="subtitle">Marca inovadora</div>
+        <p>É o medicamento registrado na ANVISA com <b>comprovação de eficácia, segurança e qualidade</b>. Foi o primeiro a ser registrado ou teve seu registro outorgado pela ANVISA. Marca comercial conhecida, com nome de fantasia.</p>
+        <ul>
+          <li><b>Nome:</b> Fantasia (ex: <i>Tylenol®</i>)</li>
+          <li><b>Tarja:</b> amarela (sem tarja preta/vermelha)</li>
+          <li><b>Testes:</b> Fase I, II, III e IV</li>
+          <li><b>Preço:</b> geralmente mais alto</li>
+        </ul>
+      </div>
+
+      <div class="type-card">
+        <span class="badge-ic gen">GENÉRICO</span>
+        <div class="type-icon gen"><i class="fa-solid fa-receipt"></i></div>
+        <h3>Medicamento Genérico</h3>
+        <div class="subtitle">Cópia do referência</div>
+        <p>É aquele que contém o <b>mesmo princípio ativo</b>, na mesma dose, forma farmacêutica e indicação terapêutica do medicamento de referência. <b>Preço até 65% menor</b>. Obrigatório o <b>teste de bioequivalência</b>.</p>
+        <ul>
+          <li><b>Nome:</b> Princípio ativo + laboratório</li>
+          <li><b>Embalagem:</b> faixa amarela com "G"</li>
+          <li><b>Tarja:</b> mesma do referência</li>
+          <li><b>Testes:</b> Bioequivalência e BD</li>
+        </ul>
+      </div>
+
+      <div class="type-card">
+        <span class="badge-ic sim">SIMILAR</span>
+        <div class="type-icon sim"><i class="fa-solid fa-clone"></i></div>
+        <h3>Medicamento Similar</h3>
+        <div class="subtitle">Mesma fórmula, marca própria</div>
+        <p>Contém o <b>mesmo princípio ativo</b> e indicação terapêutica do referência, mas pode ter <b>diferenças em excipientes, forma farmacêutica ou prazo de validade</b>. Tem nome comercial próprio. A partir de 2014, precisa comprovar <b>bioequivalência</b>.</p>
+        <ul>
+          <li><b>Nome:</b> Fantasia (próprio)</li>
+          <li><b>Embalagem:</b> comum</li>
+          <li><b>Tarja:</b> mesma do referência</li>
+          <li><b>Testes:</b> Bioequivalência (a partir 2014)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><i class="fa-solid fa-arrows-rotate"></i> O que o farmacêutico pode intercambiar?</h2>
+      <p class="sub">Regras da <b>RDC ANVISA nº 16/2010</b> e <b>Lei nº 9.787/1999</b></p>
+
+      <table class="tabela">
+        <thead>
+          <tr>
+            <th>Receita</th>
+            <th>Pode trocar por</th>
+            <th>Genérico</th>
+            <th>Similar</th>
+            <th>Origem</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>Referência (marca)</b></td>
+            <td>Qualquer genérico ou similar</td>
+            <td><i class="fa-solid fa-check check"></i></td>
+            <td><i class="fa-solid fa-check check"></i></td>
+            <td>Com autorização</td>
+          </tr>
+          <tr>
+            <td><b>Genérico (princípio ativo)</b></td>
+            <td>Outro genérico ou similar</td>
+            <td><i class="fa-solid fa-check check"></i></td>
+            <td><i class="fa-solid fa-check check"></i></td>
+            <td>Sem autorização</td>
+          </tr>
+          <tr>
+            <td><b>Similar (marca)</b></td>
+            <td>Outro similar ou genérico</td>
+            <td><i class="fa-solid fa-check check"></i></td>
+            <td><i class="fa-solid fa-check check"></i></td>
+            <td>Com autorização</td>
+          </tr>
+          <tr>
+            <td><b>Com "não substitua"</b></td>
+            <td>Não pode trocar</td>
+            <td><i class="fa-solid fa-xmark x"></i></td>
+            <td><i class="fa-solid fa-xmark x"></i></td>
+            <td>—</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="alert" style="margin-top:20px">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <p><b>Importante:</b> Se o médico escrever na receita <b>"não substitua"</b> ou fizer a opção clara pelo medicamento de marca, o farmacêutico <b>não pode</b> fazer a intercambialidade, mesmo que ofereça genérico mais barato.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><i class="fa-solid fa-ban"></i> Medicamentos que NÃO podem ser intercambiados</h2>
+      <p class="sub">Exceções previstas em legislação específica</p>
+
+      <ul style="font-size:13.5px;color:var(--text2);line-height:1.8;padding-left:18px;margin-top:10px">
+        <li><b>Medicamentos de faixa terapêutica estreita</b> (RDC 53/2015) — ex.: varfarina, ciclosporina, tacrolimo, levotiroxina</li>
+        <li><b>Medicamentos com <i>"não substitua"</i></b> expresso na receita pelo prescritor</li>
+        <li><b>Medicamentos biológicos</b> e biossimilares (regra própria)</li>
+        <li><b>Medicamentos fitoterápicos</b> e homeopáticos</li>
+        <li><b>Plantas medicinais</b></li>
+      </ul>
+    </div>
+  </div>
+</main>
+</body>
+</html>

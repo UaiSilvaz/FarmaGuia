@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Arquivos para Impressão — FarmaGuia</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+  :root{--blue:#2563EB;--blue-light:#3B82F6;--blue-dark:#1E40AF;--blue-soft:#DBEAFE;--orange:#F58220;--orange-light:#FF9F45;--orange-dark:#E06A0F;--orange-soft:#FFE8D6;--green:#10B981;--green-soft:#D1FAE5;--red:#EF4444;--red-soft:#FEE2E2;--text:#1F2A4A;--text2:#5A6B85;--text3:#94A3B8;--border:#E2EAF7;--bg:#F4F8FF;--card:#ffffff;--radius:20px;--radius-sm:12px;--radius-pill:999px;--shadow:0 6px 24px rgba(37,99,235,0.08);--sidebar-w:264px;}
+  *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}a{text-decoration:none;color:inherit}button{font-family:inherit;cursor:pointer;border:none;background:none}
+  .sidebar{position:fixed;top:0;left:0;bottom:0;width:var(--sidebar-w);background:#fff;border-right:1px solid var(--border);display:flex;flex-direction:column;z-index:50;overflow-y:auto}
+  .sb-head{padding:24px 22px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
+  .sb-head img{height:40px;width:auto}
+  .sb-head .name{font-weight:800;font-size:16px}
+  .sb-head .sub{font-size:11px;color:var(--text3);font-weight:600;letter-spacing:0.5px;text-transform:uppercase}
+  .sb-section{padding:18px 14px 6px;font-size:10.5px;font-weight:800;color:var(--text3);letter-spacing:1.2px;text-transform:uppercase;padding-left:22px}
+  .sb-nav{flex:1;padding:4px 12px 16px}
+  .sb-item{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;color:var(--text2);font-weight:600;font-size:14px;margin-bottom:2px;transition:all 0.15s}
+  .sb-item:hover{background:var(--bg);color:var(--text)}
+  .sb-item.active{background:linear-gradient(135deg,var(--blue) 0%,var(--blue-light) 100%);color:#fff;box-shadow:0 8px 20px rgba(37,99,235,0.3)}
+  .sb-item.active i{color:#fff}
+  .sb-item i{width:18px;text-align:center;font-size:14px;color:var(--text3)}
+  .sb-foot{padding:16px;border-top:1px solid var(--border);display:flex;align-items:center;gap:10px}
+  .sb-foot img{height:36px;width:36px;border-radius:50%;object-fit:cover}
+  .sb-foot .who{flex:1;line-height:1.2}.sb-foot .who b{font-size:13px;display:block}.sb-foot .who span{font-size:11px;color:var(--text3)}
+  .main{margin-left:var(--sidebar-w);min-height:100vh;display:flex;flex-direction:column}
+  .topbar{position:sticky;top:0;z-index:40;background:rgba(244,248,255,0.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:14px 32px;display:flex;align-items:center;gap:16px}
+  .crumbs{font-size:13px;color:var(--text2);font-weight:500;display:flex;align-items:center;gap:8px}
+  .crumbs a{color:var(--text2)}.crumbs a:hover{color:var(--blue)}
+  .crumbs i{font-size:10px;color:var(--text3)}.crumbs .here{color:var(--text);font-weight:700}
+  .search{margin-left:auto;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--border);border-radius:var(--radius-pill);padding:9px 16px;width:360px;transition:all 0.15s}
+  .search:focus-within{border-color:var(--blue);box-shadow:0 0 0 4px var(--blue-soft)}
+  .search i{color:var(--text3);font-size:13px}
+  .search input{flex:1;border:none;outline:none;background:transparent;font-family:inherit;font-size:13.5px}
+  .search kbd{font-family:inherit;font-size:10px;font-weight:800;background:var(--bg);color:var(--text2);padding:3px 7px;border-radius:6px;border:1px solid var(--border)}
+  .icon-btn{width:38px;height:38px;border-radius:12px;background:#fff;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text2);cursor:pointer;position:relative}
+  .icon-btn:hover{background:var(--blue-soft);color:var(--blue);border-color:var(--blue-soft)}
+  .icon-btn .dot{position:absolute;top:8px;right:8px;width:8px;height:8px;background:var(--orange);border:2px solid #fff;border-radius:50%}
+  .content{padding:32px;max-width:1400px;width:100%;margin:0 auto}
+  .hero{position:relative;background:linear-gradient(135deg,#7E22CE 0%,#A855F7 50%,#C084FC 100%);border-radius:var(--radius);padding:40px 44px;margin-bottom:28px;overflow:hidden;color:#fff}
+  .hero::before{content:"";position:absolute;top:-60px;right:-60px;width:280px;height:280px;background:radial-gradient(circle,rgba(245,130,32,0.5) 0%,transparent 70%);border-radius:50%}
+  .hero .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.18);border:1px solid rgba(255,255,255,0.3);color:#F3E8FF;padding:7px 14px;border-radius:var(--radius-pill);font-size:12px;font-weight:700;margin-bottom:18px}
+  .hero h1{font-size:34px;font-weight:800;line-height:1.15;letter-spacing:-0.8px;margin-bottom:14px;max-width:680px;position:relative;z-index:2}
+  .hero p{font-size:15px;color:#F3E8FF;max-width:620px;line-height:1.6;position:relative;z-index:2}
+  .file-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .file-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:24px;display:flex;align-items:center;gap:16px;transition:all 0.2s;cursor:pointer}
+  .file-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover);border-color:var(--blue-soft)}
+  .file-icon{width:64px;height:80px;border-radius:10px;background:linear-gradient(135deg,#FEE2E2 0%,#FECACA 100%);border:1px solid #FCA5A5;display:flex;align-items:center;flex-direction:column;justify-content:center;flex-shrink:0;position:relative}
+  .file-icon i{color:#DC2626;font-size:24px}
+  .file-icon span{position:absolute;bottom:6px;font-size:9px;font-weight:800;color:#DC2626;letter-spacing:0.5px}
+  .file-body{flex:1;min-width:0}
+  .file-title{font-size:15px;font-weight:800;color:var(--text);margin-bottom:4px;letter-spacing:-0.2px}
+  .file-meta{font-size:12px;color:var(--text2);display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .file-meta i{color:var(--text3);font-size:11px}
+  .file-desc{font-size:12.5px;color:var(--text2);line-height:1.5}
+  .file-btn{background:linear-gradient(135deg,var(--blue) 0%,var(--blue-light) 100%);color:#fff;padding:10px 16px;border-radius:var(--radius-pill);font-size:12.5px;font-weight:800;display:flex;align-items:center;gap:6px;box-shadow:0 6px 18px rgba(37,99,235,0.3);flex-shrink:0}
+  @media (max-width:760px){.sidebar{transform:translateX(-100%)}.main{margin-left:0}.content{padding:20px}.hero{padding:28px 24px}.hero h1{font-size:24px}.file-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="sb-head"><img src="LOGO.png" alt="FarmaGuia"/><div><div class="name">FarmaGuia</div><div class="sub">Guia de consulta</div></div></div>
+  <div class="sb-section">Início</div>
+  <nav class="sb-nav">
+    <a class="sb-item" href="dashboard.html"><i class="fa-solid fa-house"></i> Painel</a>
+    <a class="sb-item" href="comece-aqui.html"><i class="fa-solid fa-flag"></i> Comece aqui</a>
+  </nav>
+  <div class="sb-section">Consulta</div>
+  <nav class="sb-nav">
+    <a class="sb-item" href="controlados.html"><i class="fa-solid fa-pills"></i> Controlados</a>
+    <a class="sb-item" href="receituarios.html"><i class="fa-solid fa-prescription"></i> Receituários</a>
+    <a class="sb-item" href="antimicrobianos.html"><i class="fa-solid fa-bacteria"></i> Antimicrobianos</a>
+    <a class="sb-item" href="cannabis.html"><i class="fa-solid fa-cannabis"></i> Cannabis</a>
+    <a class="sb-item" href="antiparkinson.html"><i class="fa-solid fa-brain"></i> Antiparkinson</a>
+    <a class="sb-item" href="qpc.html"><i class="fa-solid fa-book-medical"></i> Guia QPC</a>
+    <a class="sb-item" href="intercambialidade.html"><i class="fa-solid fa-arrows-rotate"></i> Intercambialidade</a>
+  </nav>
+  <div class="sb-section">Legislação</div>
+  <nav class="sb-nav">
+    <a class="sb-item" href="legislacao.html"><i class="fa-solid fa-scale-balanced"></i> Portarias e RDCs</a>
+    <a class="sb-item" href="escrituracao.html"><i class="fa-solid fa-file-pen"></i> Escrituração</a>
+  </nav>
+  <div class="sb-section">Recursos</div>
+  <nav class="sb-nav">
+    <a class="sb-item active" href="arquivos.html"><i class="fa-solid fa-file-pdf"></i> Arquivos</a>
+    <a class="sb-item" href="aulas.html"><i class="fa-solid fa-circle-play"></i> Vídeos do balcão</a>
+    <a class="sb-item" href="faq.html"><i class="fa-solid fa-circle-question"></i> FAQ</a>
+    <a class="sb-item" href="login.html"><i class="fa-solid fa-right-from-bracket"></i> Sair</a>
+  </nav>
+  <div class="sb-foot"><img src="https://i.pravatar.cc/72?img=12" alt="user"/><div class="who"><b>Francis Luis</b><span>Farmacêutico RT</span></div><i class="fa-solid fa-gear"></i></div>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div class="crumbs">
+      <a href="dashboard.html">Painel</a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <a href="#">Recursos</a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <span class="here">Arquivos para Impressão</span>
+    </div>
+    <div class="search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input placeholder="Buscar arquivo, tabela, resumo…"/>
+      <kbd>Ctrl K</kbd>
+    </div>
+    <button class="icon-btn"><i class="fa-regular fa-bell"></i><span class="dot"></span></button>
+    <button class="icon-btn"><i class="fa-solid fa-bolt"></i></button>
+  </header>
+
+  <div class="content">
+    <section class="hero">
+      <div class="badge"><i class="fa-solid fa-file-pdf"></i> PDF · Pronto para impressão</div>
+      <h1>Arquivos para Impressão</h1>
+      <p>Baixe as tabelas, resumos e fluxos do FarmaGuia em PDF. Tudo pronto para imprimir e deixar no <b>balcão da farmácia</b>.</p>
+    </section>
+
+    <div class="file-grid">
+      <div class="file-card">
+        <div class="file-icon"><i class="fa-solid fa-file-pdf"></i><span>PDF</span></div>
+        <div class="file-body">
+          <div class="file-title">Tabela Resumida — Regras de Dispensação</div>
+          <div class="file-meta"><i class="fa-regular fa-calendar"></i> Atualizado 04/06/2026 <i class="fa-solid fa-circle" style="font-size:3px"></i> <i class="fa-solid fa-file"></i> 2 páginas <i class="fa-solid fa-circle" style="font-size:3px"></i> <i class="fa-solid fa-download"></i> 3.248 downloads</div>
+          <div class="file-desc">Resumo de todas as listas (A, B, C, D) com validade, quantidade, retenção e cor do receituário.</div>
+        </div>
+        <div class="file-btn"><i class="fa-solid fa-download"></i> Baixar</div>
+      </div>
+
+      <div class="file-card">
+        <div class="file-icon"><i class="fa-solid fa-file-pdf"></i><span>PDF</span></div>
+        <div class="file-body">
+          <div class="file-title">9 Receituários — Modelos Oficiais</div>
+          <div class="file-meta"><i class="fa-regular fa-calendar"></i> 04/06/2026 <i class="fa-solid fa-circle" style="font-size:3px"></i> <i class="fa-solid fa-file"></i> 4 páginas <i class="fa-solid fa-circle" style="font-size:3px"></i> <i class="fa-solid fa-download"></i> 2.187 downloads</div>
+          <div class="file-desc">Modelos oficiais de notificação de receita (A e B), controle especial, antimicrobiano, cannabis, anabolizante, retinoide e talidomida.</div>
+        </div>
+        <div class="file-btn"><i class="fa-solid fa-download"></i> Baixar</div>
+      </div>
+
+      <div class="file-card">
+        <div class="file-icon"><i class="fa-solid fa-file-pdf"></i><span>PDF</span></div>
+        <div class="file-body">
+          <div class="file-title">Guia QPC — 218 Medicamentos</div>
+          <div class="file-meta"><i class="fa-regular fa-calendar"></i> 04/06/2026 <i class="fa-solid fa-circle" style="font-size:3px"></i> <i class="fa-solid fa-file"></i> 12 páginas <i class="fa-solid fa-circle" style="font-size:3px"></i> <i class="fa-solid fa-download"></i> 1.982 downloads</div>
+          <div class="file-desc">Lista completa dos 218 princípios ativos controlados com princípio ativo, nome comercial, lista, classe e prescrição.</div>
+        </div>
+        <div class="file-btn"><i class="fa-solid fa-download"></i> Baixar</div>
+      </div>
+
+      <div class="file-card">
+        <div class="file-icon"><i class="fa-solid fa-file-pdf"></i><span>PDF</span></div>
+        <div class="file-body">
+          <div class="file-title">Antiparkinson 180 dias — 16 medicamentos</div>
+          <div class="file-meta"><i class="fa-regular fa-calendar"></i> 04/06/2026 <i class="fa-solid fa-circle" style="font-size:3px"></i> <i class="fa-solid fa-file"></i> 3 páginas <i class="fa-solid fa-circle" style="font-size:3px"></i> <i class="fa-solid fa-download"></i> 1.456 downloads</div>
+          <div class="file-desc">Lista dos 16 medicamentos da Lista C5 que podem ser dispensados em receita única com validade de 180 dias.</div>
+        </div>
+        <div class="file-btn"><i class="fa-solid fa-download"></i> Baixar</div>
+      </div>
+
+      <div class="file-card">
+        <div class="file-icon"><i class="fa-solid fa-file-pdf"></i><span>PDF</span></div>
+        <div class="file-body">
+          <div class="file-title">SNGPC — Passo a Passo da Escrituração</div>
+          <div class="file-meta"><i class="fa-regular fa-calendar"></i> 04/06/2026 <i class="fa-solid fa-circle" style="font-size:3px"></i> <i class="fa-solid fa-file"></i> 5 páginas <i class="fa-solid fa-circle" style="font-size:3px"></i> <i class="fa-solid fa-download"></i> 1.734 downloads</div>
+          <div class="file-desc">Fluxo completo de cadastramento, entrada, saída, perdas e balanços no Sistema Nacional de Gerenciamento.</div>
+        </div>
+        <div class="file-btn"><i class="fa-solid fa-download"></i> Baixar</div>
+      </div>
+
+      <div class="file-card">
+        <div class="file-icon"><i class="fa-solid fa-file-pdf"></i><span>PDF</span></div>
+        <div class="file-body">
+          <div class="file-title">Intercambialidade — Referência × Genérico × Similar</div>
+          <div class="file-meta"><i class="fa-regular fa-calendar"></i> 04/06/2026 <i class="fa-solid fa-circle" style="font-size:3px"></i> <i class="fa-solid fa-file"></i> 2 páginas <i class="fa-solid fa-circle" style="font-size:3px"></i> <i class="fa-solid fa-download"></i> 1.108 downloads</div>
+          <div class="file-desc">Tabela visual com o que o farmacêutico pode ou não intercambiar, conforme RDC 16/2010.</div>
+        </div>
+        <div class="file-btn"><i class="fa-solid fa-download"></i> Baixar</div>
+      </div>
+
+      <div class="file-card">
+        <div class="file-icon"><i class="fa-solid fa-file-pdf"></i><span>PDF</span></div>
+        <div class="file-body">
+          <div class="file-title">Cannabis Medicinal — Fluxo de Dispensação</div>
+          <div class="file-meta"><i class="fa-regular fa-calendar"></i> 04/06/2026 <i class="fa-solid fa-circle" style="font-size:3px"></i> <i class="fa-solid fa-file"></i> 2 páginas <i class="fa-solid fa-circle" style="font-size:3px"></i> <i class="fa-solid fa-download"></i> 824 downloads</div>
+          <div class="file-desc">Como dispensar produtos à base de Cannabis conforme RDC 327/2019 e RDC 335/2020.</div>
+        </div>
+        <div class="file-btn"><i class="fa-solid fa-download"></i> Baixar</div>
+      </div>
+
+      <div class="file-card">
+        <div class="file-icon"><i class="fa-solid fa-file-pdf"></i><span>PDF</span></div>
+        <div class="file-body">
+          <div class="file-title">Antimicrobianos — Tabela e Histórico</div>
+          <div class="file-meta"><i class="fa-regular fa-calendar"></i> 04/06/2026 <i class="fa-solid fa-circle" style="font-size:3px"></i> <i class="fa-solid fa-file"></i> 3 páginas <i class="fa-solid fa-circle" style="font-size:3px"></i> <i class="fa-solid fa-download"></i> 1.521 downloads</div>
+          <div class="file-desc">Resumo da RDC 471/2021 com regras, prazos, retenção e histórico das legislações revogadas.</div>
+        </div>
+        <div class="file-btn"><i class="fa-solid fa-download"></i> Baixar</div>
+      </div>
+    </div>
+  </div>
+</main>
+</body>
+</html>

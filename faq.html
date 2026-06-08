@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>FAQ — FarmaGuia</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+  :root{--blue:#2563EB;--blue-light:#3B82F6;--blue-dark:#1E40AF;--blue-soft:#DBEAFE;--orange:#F58220;--orange-light:#FF9F45;--orange-dark:#E06A0F;--orange-soft:#FFE8D6;--green:#10B981;--green-soft:#D1FAE5;--red:#EF4444;--red-soft:#FEE2E2;--text:#1F2A4A;--text2:#5A6B85;--text3:#94A3B8;--border:#E2EAF7;--bg:#F4F8FF;--card:#ffffff;--radius:20px;--radius-sm:12px;--radius-pill:999px;--shadow:0 6px 24px rgba(37,99,235,0.08);--sidebar-w:264px;}
+  *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}a{text-decoration:none;color:inherit}button{font-family:inherit;cursor:pointer;border:none;background:none}
+  .sidebar{position:fixed;top:0;left:0;bottom:0;width:var(--sidebar-w);background:#fff;border-right:1px solid var(--border);display:flex;flex-direction:column;z-index:50;overflow-y:auto}
+  .sb-head{padding:24px 22px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
+  .sb-head img{height:40px;width:auto}
+  .sb-head .name{font-weight:800;font-size:16px}
+  .sb-head .sub{font-size:11px;color:var(--text3);font-weight:600;letter-spacing:0.5px;text-transform:uppercase}
+  .sb-section{padding:18px 14px 6px;font-size:10.5px;font-weight:800;color:var(--text3);letter-spacing:1.2px;text-transform:uppercase;padding-left:22px}
+  .sb-nav{flex:1;padding:4px 12px 16px}
+  .sb-item{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;color:var(--text2);font-weight:600;font-size:14px;margin-bottom:2px;transition:all 0.15s}
+  .sb-item:hover{background:var(--bg);color:var(--text)}
+  .sb-item.active{background:linear-gradient(135deg,var(--blue) 0%,var(--blue-light) 100%);color:#fff;box-shadow:0 8px 20px rgba(37,99,235,0.3)}
+  .sb-item.active i{color:#fff}
+  .sb-item i{width:18px;text-align:center;font-size:14px;color:var(--text3)}
+  .sb-foot{padding:16px;border-top:1px solid var(--border);display:flex;align-items:center;gap:10px}
+  .sb-foot img{height:36px;width:36px;border-radius:50%;object-fit:cover}
+  .sb-foot .who{flex:1;line-height:1.2}.sb-foot .who b{font-size:13px;display:block}.sb-foot .who span{font-size:11px;color:var(--text3)}
+  .main{margin-left:var(--sidebar-w);min-height:100vh;display:flex;flex-direction:column}
+  .topbar{position:sticky;top:0;z-index:40;background:rgba(244,248,255,0.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:14px 32px;display:flex;align-items:center;gap:16px}
+  .crumbs{font-size:13px;color:var(--text2);font-weight:500;display:flex;align-items:center;gap:8px}
+  .crumbs a{color:var(--text2)}.crumbs a:hover{color:var(--blue)}
+  .crumbs i{font-size:10px;color:var(--text3)}.crumbs .here{color:var(--text);font-weight:700}
+  .search{margin-left:auto;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--border);border-radius:var(--radius-pill);padding:9px 16px;width:360px;transition:all 0.15s}
+  .search:focus-within{border-color:var(--blue);box-shadow:0 0 0 4px var(--blue-soft)}
+  .search i{color:var(--text3);font-size:13px}
+  .search input{flex:1;border:none;outline:none;background:transparent;font-family:inherit;font-size:13.5px}
+  .search kbd{font-family:inherit;font-size:10px;font-weight:800;background:var(--bg);color:var(--text2);padding:3px 7px;border-radius:6px;border:1px solid var(--border)}
+  .icon-btn{width:38px;height:38px;border-radius:12px;background:#fff;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text2);cursor:pointer;position:relative}
+  .icon-btn:hover{background:var(--blue-soft);color:var(--blue);border-color:var(--blue-soft)}
+  .icon-btn .dot{position:absolute;top:8px;right:8px;width:8px;height:8px;background:var(--orange);border:2px solid #fff;border-radius:50%}
+  .content{padding:32px;max-width:1400px;width:100%;margin:0 auto}
+  .hero{position:relative;background:linear-gradient(135deg,#0F172A 0%,#1E40AF 50%,#3B82F6 100%);border-radius:var(--radius);padding:40px 44px;margin-bottom:28px;overflow:hidden;color:#fff}
+  .hero::before{content:"";position:absolute;top:-60px;right:-60px;width:280px;height:280px;background:radial-gradient(circle,rgba(245,130,32,0.5) 0%,transparent 70%);border-radius:50%}
+  .hero .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(245,130,32,0.25);border:1px solid rgba(245,130,32,0.4);color:#FFD9B8;padding:7px 14px;border-radius:var(--radius-pill);font-size:12px;font-weight:700;margin-bottom:18px}
+  .hero h1{font-size:34px;font-weight:800;line-height:1.15;letter-spacing:-0.8px;margin-bottom:14px;max-width:680px;position:relative;z-index:2}
+  .hero p{font-size:15px;color:#BCD3FF;max-width:620px;line-height:1.6;position:relative;z-index:2}
+  .big-search{position:relative;z-index:3;max-width:680px;margin-top:24px;display:flex;align-items:center;gap:10px;background:#fff;border-radius:var(--radius-pill);padding:14px 22px;box-shadow:0 12px 30px rgba(0,0,0,0.2)}
+  .big-search i{color:var(--blue);font-size:18px}
+  .big-search input{flex:1;border:none;outline:none;background:transparent;font-family:inherit;font-size:15px;color:var(--text)}
+  .card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);margin-bottom:24px}
+  .card h2{font-size:20px;font-weight:800;letter-spacing:-0.3px;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+  .card h2 i{color:var(--blue);font-size:18px}
+  .card .sub{font-size:13px;color:var(--text2);margin-bottom:18px;line-height:1.5}
+  .qa{background:#fff;border:1px solid var(--border);border-radius:14px;padding:18px 22px;margin-bottom:12px;cursor:pointer;transition:all 0.15s}
+  .qa:hover{border-color:var(--blue-soft);box-shadow:var(--shadow)}
+  .qa-q{display:flex;align-items:center;gap:14px;font-size:14.5px;font-weight:700;color:var(--text)}
+  .qa-q .num{width:32px;height:32px;background:var(--blue-soft);color:var(--blue);border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0}
+  .qa-q .txt{flex:1}
+  .qa-q i.toggle{color:var(--text3);font-size:13px;transition:transform 0.2s}
+  .qa.open .qa-q i.toggle{transform:rotate(180deg);color:var(--blue)}
+  .qa-a{display:none;padding:14px 0 4px 46px;font-size:13.5px;color:var(--text2);line-height:1.7;border-top:1px solid var(--border);margin-top:14px}
+  .qa.open .qa-a{display:block}
+  .qa-a b{color:var(--text);font-weight:700}
+  .cat-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+  .cat{padding:9px 18px;border-radius:var(--radius-pill);font-size:13px;font-weight:700;color:var(--text2);background:var(--bg);cursor:pointer;transition:all 0.15s;border:1px solid transparent}
+  .cat:hover{background:var(--blue-soft);color:var(--blue)}
+  .cat.active{background:var(--blue);color:#fff}
+  .support{background:linear-gradient(135deg,var(--orange) 0%,var(--orange-light) 100%);color:#fff;border-radius:var(--radius);padding:24px 28px;display:flex;align-items:center;gap:18px;box-shadow:0 12px 30px rgba(245,130,32,0.3);margin-top:24px}
+  .support i{font-size:32px}
+  .support b{font-size:16px;font-weight:800;display:block}
+  .support p{font-size:13px;color:#FFF1E2;margin-top:3px}
+  .support .btn{margin-left:auto;background:#fff;color:var(--orange-dark);padding:11px 22px;border-radius:var(--radius-pill);font-weight:800;font-size:13px;display:flex;align-items:center;gap:6px}
+  @media (max-width:760px){.sidebar{transform:translateX(-100%)}.main{margin-left:0}.content{padding:20px}.hero{padding:28px 24px}.hero h1{font-size:24px}}
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="sb-head"><img src="LOGO.png" alt="FarmaGuia"/><div><div class="name">FarmaGuia</div><div class="sub">Guia de consulta</div></div></div>
+  <div class="sb-section">Início</div>
+  <nav class="sb-nav">
+    <a class="sb-item" href="dashboard.html"><i class="fa-solid fa-house"></i> Painel</a>
+    <a class="sb-item" href="comece-aqui.html"><i class="fa-solid fa-flag"></i> Comece aqui</a>
+  </nav>
+  <div class="sb-section">Consulta</div>
+  <nav class="sb-nav">
+    <a class="sb-item" href="controlados.html"><i class="fa-solid fa-pills"></i> Controlados</a>
+    <a class="sb-item" href="receituarios.html"><i class="fa-solid fa-prescription"></i> Receituários</a>
+    <a class="sb-item" href="antimicrobianos.html"><i class="fa-solid fa-bacteria"></i> Antimicrobianos</a>
+    <a class="sb-item" href="cannabis.html"><i class="fa-solid fa-cannabis"></i> Cannabis</a>
+    <a class="sb-item" href="antiparkinson.html"><i class="fa-solid fa-brain"></i> Antiparkinson</a>
+    <a class="sb-item" href="qpc.html"><i class="fa-solid fa-book-medical"></i> Guia QPC</a>
+    <a class="sb-item" href="intercambialidade.html"><i class="fa-solid fa-arrows-rotate"></i> Intercambialidade</a>
+  </nav>
+  <div class="sb-section">Legislação</div>
+  <nav class="sb-nav">
+    <a class="sb-item" href="legislacao.html"><i class="fa-solid fa-scale-balanced"></i> Portarias e RDCs</a>
+    <a class="sb-item" href="escrituracao.html"><i class="fa-solid fa-file-pen"></i> Escrituração</a>
+  </nav>
+  <div class="sb-section">Recursos</div>
+  <nav class="sb-nav">
+    <a class="sb-item" href="arquivos.html"><i class="fa-solid fa-file-pdf"></i> Arquivos</a>
+    <a class="sb-item" href="aulas.html"><i class="fa-solid fa-circle-play"></i> Vídeos do balcão</a>
+    <a class="sb-item active" href="faq.html"><i class="fa-solid fa-circle-question"></i> FAQ</a>
+    <a class="sb-item" href="login.html"><i class="fa-solid fa-right-from-bracket"></i> Sair</a>
+  </nav>
+  <div class="sb-foot"><img src="https://i.pravatar.cc/72?img=12" alt="user"/><div class="who"><b>Francis Luis</b><span>Farmacêutico RT</span></div><i class="fa-solid fa-gear"></i></div>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div class="crumbs">
+      <a href="dashboard.html">Painel</a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <a href="#">Recursos</a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <span class="here">FAQ</span>
+    </div>
+    <div class="search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input id="topq" placeholder="Buscar dúvida…"/>
+      <kbd>Ctrl K</kbd>
+    </div>
+    <button class="icon-btn"><i class="fa-regular fa-bell"></i><span class="dot"></span></button>
+    <button class="icon-btn"><i class="fa-solid fa-bolt"></i></button>
+  </header>
+
+  <div class="content">
+    <section class="hero">
+      <div class="badge"><i class="fa-solid fa-circle-question"></i> Tire suas dúvidas</div>
+      <h1>Perguntas Frequentes</h1>
+      <p>As dúvidas mais comuns do balcão da farmácia — buscas, dispensação, legislação, SNGPC e mais.</p>
+      <div class="big-search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input id="bigq" placeholder="Como fazer a contagem do prazo de validade?…"/>
+      </div>
+    </section>
+
+    <div class="card">
+      <h2><i class="fa-solid fa-folder-tree"></i> Filtrar por categoria</h2>
+      <p class="sub">Selecione um tema para ver perguntas relacionadas</p>
+
+      <div class="cat-tabs">
+        <span class="cat active" data-cat="todas">Todas</span>
+        <span class="cat" data-cat="Receita">Receita</span>
+        <span class="cat" data-cat="SNGPC">SNGPC</span>
+        <span class="cat" data-cat="Antimicrobiano">Antimicrobiano</span>
+        <span class="cat" data-cat="Cannabis">Cannabis</span>
+        <span class="cat" data-cat="Antiparkinson">Antiparkinson 180d</span>
+        <span class="cat" data-cat="Intercambialidade">Intercambialidade</span>
+      </div>
+
+      <div id="faqList"></div>
+    </div>
+
+    <div class="support">
+      <i class="fa-solid fa-headset"></i>
+      <div>
+        <b>Não achou sua dúvida?</b>
+        <p>Fale com nosso suporte técnico ou consulte a base completa da ANVISA</p>
+      </div>
+      <a class="btn" href="#">Falar com suporte <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </div>
+</main>
+
+<script>
+  const faqs = [
+    {q:"Como fazer a contagem do prazo de validade da receita?",c:"Receita",a:"O prazo começa a contar a partir da <b>data de emissão</b> da receita, e o <b>último dia</b> é considerado válido para a dispensação.<br/><br/><b>Exemplo:</b> receita emitida em <b>01/06/2026</b> com validade de 30 dias → pode ser aviada até <b>01/07/2026</b> (inclusive).<br/><br/><b>Dica:</b> Some os dias corridos (incluindo sábados, domingos e feriados) — o que importa é a <b>data final</b> e não os dias úteis."},
+    {q:"Posso aceitar receita digital de controlado?",c:"Receita",a:"<b>Sim.</b> A ANVISA permite a prescrição e a dispensação de medicamentos controlados por meio de <b>receita digital</b> (eletrônica ou digitalizada), desde que:<br/><br/>• Assinada com <b>certificado digital ICP-Brasil</b> ou outro meio de validação<br/>• Tenha <b>assinatura eletrônica</b> com identificação do prescritor (CRM/UF)<br/>• Seja <b>validada</b> pelo sistema de saúde<br/>• Siga as regras da <b>Portaria 344/98</b> para o modelo de receita (Notificação A, B ou Receita de Controle Especial)"},
+    {q:"Qual a diferença entre SNGPC e livro de registro?",c:"SNGPC",a:"O <b>SNGPC</b> (Sistema Nacional de Gerenciamento de Produtos Controlados) é o sistema <b>eletrônico obrigatório</b> criado pela ANVISA para registro de todas as movimentações de medicamentos controlados.<br/><br/>O <b>Livro de Registro</b> é o método <b>manual</b> que foi substituído pelo SNGPC, mas ainda é permitido em <b>exceções específicas</b> (ex.: farmácias que não têm acesso à internet).<br/><br/>A escrituração deve ser feita em até <b>7 dias</b> após a movimentação."},
+    {q:"Qual o prazo de arquivamento das receitas?",c:"SNGPC",a:"O prazo de arquivamento depende do tipo de receita:<br/><br/>• <b>Notificação de Receita A e B</b>: <b>2 anos</b> (Port. 344/98)<br/>• <b>Receita de Controle Especial (C1, C2, C4, C5)</b>: <b>2 anos</b><br/>• <b>Receita de Antimicrobiano (2 vias)</b>: <b>2 anos</b> (RDC 471/2021)<br/>• <b>Receita de Cannabis</b>: <b>2 anos</b> (RDC 327/2019)<br/><br/><b>Contagem:</b> a partir da data de dispensação."},
+    {q:"Antiparkinsoniano e anticonvulsivante têm validade de 180 dias?",c:"Antiparkinson",a:"<b>Sim.</b> Medicamentos da <b>Lista C5</b> podem ser dispensados em receita única com validade de até <b>180 dias</b> e quantidade suficiente para o tratamento completo.<br/><br/><a href='antiparkinson.html' style='color:var(--blue);font-weight:700'>Ver lista completa dos 16 medicamentos C5 →</a>"},
+    {q:"O que faço quando a receita vence no prazo do paciente?",c:"Receita",a:"Se a receita venceu, o farmacêutico <b>não pode</b> dispensar o medicamento, mesmo que o paciente já tenha iniciado o tratamento. A orientação correta é:<br/><br/>1. Recusar a dispensação<br/>2. Orientar o paciente a retornar ao <b>médico</b> para emissão de nova receita<br/>3. Anotar no verso da receita o motivo da recusa (data, motivo, assinatura)<br/><br/><b>Exceção:</b> em situações de risco iminente à vida, o farmacêutico pode dispensar e comunicar à autoridade sanitária em até 24h (Port. 344/98 art. 44)."},
+    {q:"Qual o prazo de validade de uma receita de antimicrobiano?",c:"Antimicrobiano",a:"A receita de antimicrobiano tem validade de <b>10 dias</b> a partir da data de emissão, conforme a <b>RDC 471/2021</b>.<br/><br/>A receita deve ser em 2 vias, com retenção de 1 via pela farmácia. A quantidade deve ser para até <b>90 dias de tratamento</b>."},
+    {q:"Antimicrobiano tópico (pomada, colírio) também precisa de receita?",c:"Antimicrobiano",a:"<b>Sim.</b> A RDC 471/2021 abrange <b>todos os antimicrobianos</b> de uso sob prescrição, incluindo apresentações <b>tópicas</b> (pomadas, cremes, colírios, otológicos).<br/><br/>A retenção da receita é obrigatória em todos os casos."},
+    {q:"Como dispensar produtos de Cannabis medicinal?",c:"Cannabis",a:"Para dispensar produtos à base de Cannabis (RDC 327/2019 e 335/2020):<br/><br/>1. Receber <b>Receita de Controle Especial</b> em 2 vias<br/>2. Confirmar que a concentração de THC é ≤ 0,2% (acima disso, segue Notificação A)<br/>3. Paciente assina <b>termo de consentimento</b><br/>4. Reter 1ª via da receita<br/>5. Escriturar no <b>SNGPC</b>"},
+    {q:"Posso intercambiar genérico por similar?",c:"Intercambialidade",a:"<b>Sim</b>, em regra. A RDC 16/2010 e a Lei 9.787/1999 permitem a intercambialidade entre referência, genérico e similar, <b>desde que</b> o paciente aceite.<br/><br/>A única exceção é quando o médico escreve <b>\"não substitua\"</b> na receita — nesse caso, o farmacêutico <b>não pode</b> trocar."},
+    {q:"Medicamentos de faixa terapêutica estreita podem ser intercambiados?",c:"Intercambialidade",a:"<b>Não</b> de forma simples. A RDC 53/2015 lista os medicamentos de faixa terapêutica estreita (ex.: varfarina, ciclosporina, tacrolimo, levotiroxina) que exigem <b>teste de bioequivalência específico</b> e <b>mesmo fabricante</b> na troca.<br/><br/>Sempre confirme a intercambialidade com a lista atualizada da ANVISA."},
+    {q:"Qual a quantidade máxima por receita de Notificação A?",c:"Receita",a:"Para medicamentos da Lista A (A1, A2, A3), a Notificação de Receita A (amarela) permite dispensar:<br/><br/>• <b>Até 5 ampolas</b> (medicamentos injetáveis)<br/>• <b>Quantidade para 30 dias</b> de tratamento (demais formas)<br/><br/>Validade de <b>30 dias</b> a partir da emissão."},
+    {q:"Como faço a contagem do prazo de balanço BMPO?",c:"SNGPC",a:"O <b>BMPO</b> (Balanço de Medicamentos Psicoativos e Outros) é trimestral e deve ser enviado à VISA local até o dia <b>15 do mês subsequente</b> ao trimestre.<br/><br/>Exemplo: balanço do 1º trimestre (jan-mar) deve ser enviado até 15 de abril.<br/><br/>Ele é gerado a partir do SNGPC e contém o estoque inicial, entradas, saídas e estoque final do trimestre."},
+    {q:"Receita de misoprostol tem modelo especial?",c:"Receita",a:"<b>Sim.</b> O misoprostol (Lista D1) exige <b>receita comum em 2 vias</b> com retenção de 1 via pela farmácia. A dispensação está sujeita a regras específicas de uso (uso hospitalar e ambulatorial).<br/><br/>O farmacêutico deve conferir a indicação e a quantidade."},
+    {q:"Como receitar e dispensar anabolizantes?",c:"Receita",a:"Os anabolizantes (Lista D2) são prescritos em <b>receita comum em 2 vias</b>, com retenção de 1 via. Validade de <b>30 dias</b> e quantidade para até <b>60 dias de tratamento</b>.<br/><br/>Base legal: <b>RDC 38/2013</b> e atualizações."}
+  ];
+
+  const list = document.getElementById('faqList');
+  let current = 'todas';
+
+  function render(){
+    const q = (document.getElementById('topq').value + ' ' + document.getElementById('bigq').value).toLowerCase().trim();
+    const filt = faqs.filter(x=>{
+      const mq = (x.q+x.a+x.c).toLowerCase().includes(q);
+      const mc = current==='todas' || x.c===current;
+      return mq && mc;
+    });
+    list.innerHTML = filt.map((x,i)=>`
+      <div class="qa" onclick="this.classList.toggle('open')">
+        <div class="qa-q">
+          <span class="num">${String(i+1).padStart(2,'0')}</span>
+          <span class="txt">${x.q}</span>
+          <i class="fa-solid fa-chevron-down toggle"></i>
+        </div>
+        <div class="qa-a">${x.a}</div>
+      </div>
+    `).join('') || '<div style="text-align:center;padding:60px 20px;color:var(--text3)"><i class="fa-solid fa-circle-question" style="font-size:48px;margin-bottom:14px"></i><br/>Nenhuma pergunta encontrada</div>';
+  }
+
+  document.querySelectorAll('.cat').forEach(c=>c.addEventListener('click',()=>{
+    document.querySelectorAll('.cat').forEach(x=>x.classList.remove('active'));
+    c.classList.add('active');
+    current = c.dataset.cat;
+    render();
+  }));
+  document.getElementById('topq').addEventListener('input',render);
+  document.getElementById('bigq').addEventListener('input',render);
+  render();
+</script>
+</body>
+</html>

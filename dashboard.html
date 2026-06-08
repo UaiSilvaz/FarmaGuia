@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Painel — FarmaGuia</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+  :root{
+    --blue:#2563EB;
+    --blue-light:#3B82F6;
+    --blue-dark:#1E40AF;
+    --blue-soft:#DBEAFE;
+    --orange:#F58220;
+    --orange-light:#FF9F45;
+    --orange-dark:#E06A0F;
+    --orange-soft:#FFE8D6;
+    --green:#10B981;
+    --red:#EF4444;
+    --text:#1F2A4A;
+    --text2:#5A6B85;
+    --text3:#94A3B8;
+    --border:#E2EAF7;
+    --bg:#F4F8FF;
+    --bg2:#E8F0FE;
+    --card:#ffffff;
+    --radius:20px;
+    --radius-sm:12px;
+    --radius-pill:999px;
+    --shadow:0 6px 24px rgba(37,99,235,0.08);
+    --shadow-hover:0 18px 50px rgba(37,99,235,0.16);
+    --shadow-orange:0 10px 30px rgba(245,130,32,0.22);
+    --sidebar-w:264px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:'Plus Jakarta Sans',sans-serif;
+    background:var(--bg);color:var(--text);
+    overflow-x:hidden;
+  }
+  a{text-decoration:none;color:inherit}
+
+  /* ─── SIDEBAR ─── */
+  .sidebar{
+    position:fixed;top:0;left:0;bottom:0;
+    width:var(--sidebar-w);
+    background:#fff;
+    border-right:1px solid var(--border);
+    display:flex;flex-direction:column;
+    z-index:50;
+  }
+  .sb-brand{
+    padding:18px 22px;
+    display:flex;align-items:center;
+    border-bottom:1px solid var(--border);
+  }
+  .sb-brand img{
+    height:38px;width:auto;display:block;
+  }
+  .sb-scroll{flex:1;overflow-y:auto;padding:18px 14px}
+  .sb-scroll::-webkit-scrollbar{width:5px}
+  .sb-scroll::-webkit-scrollbar-thumb{background:var(--border);border-radius:5px}
+
+  .sb-label{
+    font-size:10.5px;font-weight:800;color:var(--text3);
+    letter-spacing:0.14em;text-transform:uppercase;
+    padding:0 12px;margin-bottom:10px;
+  }
+  .sb-label:not(:first-child){margin-top:22px}
+
+  .sb-item{
+    display:flex;align-items:center;gap:11px;
+    padding:10px 12px;border-radius:11px;
+    font-size:13.5px;font-weight:600;color:var(--text2);
+    margin-bottom:2px;transition:all 0.18s;cursor:pointer;
+  }
+  .sb-item i{font-size:14px;width:18px;text-align:center;color:var(--text3);transition:color 0.15s}
+  .sb-item:hover{background:var(--bg);color:var(--text)}
+  .sb-item:hover i{color:var(--blue)}
+  .sb-item.active{
+    background:linear-gradient(90deg,var(--orange-soft),#FFF4E8);
+    color:var(--orange-dark);
+    border:1px solid #FED4AC;
+    font-weight:700;
+  }
+  .sb-item.active i{color:var(--orange)}
+  .sb-item .badge{
+    margin-left:auto;background:var(--orange);color:#fff;
+    font-size:10px;font-weight:800;padding:2px 7px;border-radius:20px;
+  }
+  .sb-item .badge.blue{background:var(--blue)}
+  .sb-item .badge.dot{
+    width:8px;height:8px;border-radius:50%;padding:0;
+    background:var(--orange);
+  }
+
+  .sb-user{
+    margin:14px;padding:12px;
+    border:1px solid var(--border);border-radius:16px;
+    display:flex;align-items:center;gap:11px;
+    background:linear-gradient(135deg,#fff,#F8FAFE);
+  }
+  .sb-avatar{
+    width:40px;height:40px;border-radius:50%;
+    background:linear-gradient(135deg,var(--orange),var(--orange-light));
+    color:#fff;font-size:13px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;box-shadow:0 4px 12px rgba(245,130,32,0.32);
+  }
+  .sb-user-info{flex:1;min-width:0}
+  .sb-user-name{font-size:13px;font-weight:800;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sb-user-mail{font-size:11px;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sb-logout{
+    width:34px;height:34px;border-radius:10px;
+    background:var(--bg2);color:var(--text2);
+    display:flex;align-items:center;justify-content:center;
+    border:none;cursor:pointer;
+    font-size:13px;transition:all 0.15s;
+  }
+  .sb-logout:hover{background:#FEE2E2;color:var(--red)}
+
+  /* ─── TOPBAR ─── */
+  .topbar{
+    position:sticky;top:0;z-index:40;
+    background:rgba(244,248,255,0.85);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    padding:14px 32px;display:flex;align-items:center;gap:16px;
+    border-bottom:1px solid var(--border);
+  }
+  .menu-toggle{
+    display:none;width:40px;height:40px;border-radius:12px;
+    border:1px solid var(--border);background:#fff;color:var(--text2);
+    align-items:center;justify-content:center;cursor:pointer;font-size:14px;
+  }
+  .search{
+    flex:1;max-width:520px;
+    background:#fff;border:1px solid var(--border);border-radius:14px;
+    padding:11px 16px;display:flex;align-items:center;gap:10px;transition:all 0.2s;
+    box-shadow:0 2px 8px rgba(37,99,235,0.04);
+  }
+  .search:focus-within{
+    border-color:var(--blue);
+    box-shadow:0 0 0 4px rgba(37,99,235,0.12);
+  }
+  .search i{color:var(--text3);font-size:13px}
+  .search input{
+    flex:1;border:none;outline:none;
+    font-size:14px;font-family:inherit;color:var(--text);background:transparent;
+  }
+  .search input::placeholder{color:var(--text3)}
+  .search kbd{
+    background:var(--bg2);border:1px solid var(--border);border-radius:6px;
+    padding:1px 7px;font-size:11px;color:var(--text2);font-family:inherit;font-weight:700;
+  }
+  .tb-spacer{flex:1}
+  .tb-btn{
+    width:42px;height:42px;border-radius:12px;
+    background:#fff;border:1px solid var(--border);
+    color:var(--text2);font-size:14px;
+    display:flex;align-items:center;justify-content:center;
+    cursor:pointer;position:relative;transition:all 0.18s;
+  }
+  .tb-btn:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-1px);box-shadow:var(--shadow)}
+  .tb-btn .dot{
+    position:absolute;top:9px;right:9px;width:8px;height:8px;border-radius:50%;
+    background:var(--orange);border:2px solid #fff;
+  }
+  .tb-user{
+    display:flex;align-items:center;gap:10px;
+    padding:5px 14px 5px 5px;
+    background:#fff;border:1px solid var(--border);
+    border-radius:var(--radius-pill);
+    cursor:pointer;transition:all 0.15s;
+  }
+  .tb-user:hover{border-color:var(--blue);box-shadow:var(--shadow)}
+  .tb-user-av{
+    width:32px;height:32px;border-radius:50%;
+    background:linear-gradient(135deg,var(--orange),var(--orange-light));
+    color:#fff;font-size:11px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .tb-user-name{font-size:13px;font-weight:700;color:var(--text)}
+  .tb-user i{font-size:11px;color:var(--text3)}
+
+  /* ─── MAIN ─── */
+  main{margin-left:var(--sidebar-w);min-height:100vh}
+  .container{max-width:1300px;margin:0 auto;padding:28px 32px 64px}
+
+  /* ─── HERO GREETING ─── */
+  .hero-greet{
+    background:
+      radial-gradient(700px circle at 100% 0%, rgba(245,130,32,0.30) 0%, transparent 55%),
+      linear-gradient(135deg,var(--blue) 0%,var(--blue-light) 100%);
+    color:#fff;
+    border-radius:24px;
+    padding:34px 38px;
+    position:relative;overflow:hidden;
+    margin-bottom:24px;
+    box-shadow:0 18px 50px rgba(37,99,235,0.28);
+  }
+  .hero-greet::before{
+    content:'';position:absolute;
+    width:280px;height:280px;
+    background:rgba(255,255,255,0.06);
+    border-radius:50%;
+    bottom:-100px;right:200px;
+  }
+  .hg-inner{
+    position:relative;z-index:2;
+    display:flex;align-items:center;justify-content:space-between;gap:32px;
+    flex-wrap:wrap;
+  }
+  .hg-tag{
+    display:inline-flex;align-items:center;gap:7px;
+    background:rgba(255,255,255,0.16);
+    border:1px solid rgba(255,255,255,0.22);
+    border-radius:var(--radius-pill);
+    padding:6px 14px;
+    font-size:12px;font-weight:700;
+    margin-bottom:14px;letter-spacing:0.05em;text-transform:uppercase;
+    backdrop-filter:blur(8px);
+  }
+  .hg-tag i{color:#FFCC8E;font-size:11px}
+  .hg-text h1{
+    font-size:clamp(26px,2.7vw,34px);
+    font-weight:800;letter-spacing:-0.025em;
+    margin-bottom:8px;line-height:1.18;
+  }
+  .hg-text h1 span{color:#FFCC8E}
+  .hg-text p{
+    font-size:15px;color:rgba(255,255,255,0.85);
+    line-height:1.55;max-width:580px;
+  }
+  .hg-text p strong{color:#fff;font-weight:700}
+  .hg-actions{display:flex;gap:10px;flex-wrap:wrap}
+  .hg-btn{
+    background:#fff;color:var(--blue);
+    border:none;border-radius:var(--radius-pill);
+    padding:12px 22px;font-size:13.5px;font-weight:800;
+    cursor:pointer;font-family:inherit;
+    display:inline-flex;align-items:center;gap:8px;
+    transition:all 0.22s;text-decoration:none;
+  }
+  .hg-btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(0,0,0,0.20)}
+  .hg-btn.orange{
+    background:linear-gradient(135deg,var(--orange),var(--orange-light));
+    color:#fff;
+    box-shadow:0 6px 18px rgba(245,130,32,0.42);
+  }
+  .hg-btn.orange:hover{box-shadow:0 12px 28px rgba(245,130,32,0.55)}
+  .hg-btn.outline{
+    background:transparent;
+    border:1.5px solid rgba(255,255,255,0.4);
+    color:#fff;
+  }
+  .hg-btn.outline:hover{background:rgba(255,255,255,0.10);border-color:#fff;box-shadow:none}
+
+  /* ─── STATS ─── */
+  .stats{
+    display:grid;grid-template-columns:repeat(4,1fr);
+    gap:16px;margin-bottom:28px;
+  }
+  .stat{
+    background:var(--card);
+    border-radius:var(--radius);
+    padding:22px 24px;
+    transition:all 0.22s;
+    position:relative;overflow:hidden;
+    box-shadow:var(--shadow);
+    border:1px solid transparent;
+  }
+  .stat:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover)}
+  .stat-top{
+    display:flex;align-items:center;justify-content:space-between;
+    margin-bottom:14px;
+  }
+  .stat-icon{
+    width:46px;height:46px;border-radius:14px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:18px;color:#fff;
+  }
+  .si-blue{background:linear-gradient(135deg,var(--blue),var(--blue-light));box-shadow:0 6px 16px rgba(37,99,235,0.32)}
+  .si-orange{background:linear-gradient(135deg,var(--orange),var(--orange-light));box-shadow:0 6px 16px rgba(245,130,32,0.32)}
+  .stat-trend{
+    font-size:11.5px;font-weight:800;
+    display:inline-flex;align-items:center;gap:3px;
+    padding:3px 9px;border-radius:20px;
+    background:#D1FAE5;color:#059669;
+  }
+  .stat-trend.up-o{background:var(--orange-soft);color:var(--orange-dark)}
+  .stat-num{
+    font-size:30px;font-weight:800;
+    color:var(--text);letter-spacing:-0.025em;
+    line-height:1;margin-bottom:6px;
+  }
+  .stat-num span{color:var(--text3);font-size:14px;font-weight:700;margin-left:3px}
+  .stat-label{font-size:13px;color:var(--text2);font-weight:600}
+
+  /* ─── SECTION ─── */
+  .section-head{
+    display:flex;align-items:flex-end;justify-content:space-between;
+    margin-bottom:18px;gap:16px;flex-wrap:wrap;
+  }
+  .section-head h2{
+    font-size:20px;font-weight:800;color:var(--text);
+    letter-spacing:-0.02em;display:flex;align-items:center;gap:10px;
+  }
+  .section-head h2 i{
+    width:32px;height:32px;border-radius:10px;
+    background:var(--orange-soft);color:var(--orange);
+    display:inline-flex;align-items:center;justify-content:center;
+    font-size:14px;
+  }
+  .section-head .see-all{
+    font-size:13px;color:var(--blue);font-weight:700;
+    display:inline-flex;align-items:center;gap:5px;
+  }
+  .section-head .see-all:hover{color:var(--orange)}
+
+  .section{margin-bottom:34px}
+
+  /* ─── MÓDULOS DE CONSULTA ─── */
+  .modules{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:16px;
+  }
+  .module{
+    background:var(--card);
+    border-radius:var(--radius);
+    padding:24px;
+    transition:all 0.24s;
+    cursor:pointer;position:relative;overflow:hidden;
+    display:flex;flex-direction:column;
+    box-shadow:var(--shadow);
+    border:1px solid transparent;
+  }
+  .module::before{
+    content:'';position:absolute;
+    top:0;left:0;right:0;height:4px;
+    opacity:0;transition:opacity 0.22s;
+  }
+  .module:hover{transform:translateY(-5px);box-shadow:var(--shadow-hover)}
+  .module:hover::before{opacity:1}
+  .mod-blue::before{background:linear-gradient(90deg,var(--blue),var(--blue-light))}
+  .mod-orange::before{background:linear-gradient(90deg,var(--orange),var(--orange-light))}
+
+  .mod-icon{
+    width:54px;height:54px;border-radius:15px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:21px;color:#fff;margin-bottom:16px;
+  }
+  .mi-blue{background:linear-gradient(135deg,var(--blue),var(--blue-light));box-shadow:0 8px 20px rgba(37,99,235,0.32)}
+  .mi-orange{background:linear-gradient(135deg,var(--orange),var(--orange-light));box-shadow:0 8px 20px rgba(245,130,32,0.32)}
+  .module h3{font-size:16px;font-weight:800;color:var(--text);margin-bottom:6px;letter-spacing:-0.01em}
+  .module .mod-sub{font-size:13px;color:var(--text2);line-height:1.5;margin-bottom:18px;flex:1}
+  .mod-meta{
+    display:flex;align-items:center;justify-content:space-between;
+    padding-top:14px;border-top:1px solid var(--border);
+  }
+  .mod-count{
+    font-size:12px;color:var(--text3);font-weight:700;
+    display:inline-flex;align-items:center;gap:5px;
+  }
+  .mod-count i{color:var(--orange);font-size:10px}
+  .mod-arrow{
+    width:30px;height:30px;border-radius:9px;
+    background:var(--bg);color:var(--blue);
+    display:flex;align-items:center;justify-content:center;
+    font-size:11px;transition:all 0.2s;
+  }
+  .module:hover .mod-arrow{
+    background:var(--blue);color:#fff;transform:translateX(3px);
+  }
+
+  /* ─── 2-COL ─── */
+  .two-col{
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:20px;
+  }
+  .panel{
+    background:var(--card);
+    border-radius:var(--radius);
+    padding:24px;
+    box-shadow:var(--shadow);
+  }
+  .panel-head{
+    display:flex;align-items:center;justify-content:space-between;
+    margin-bottom:18px;
+  }
+  .panel-head h3{
+    font-size:16px;font-weight:800;color:var(--text);
+    display:flex;align-items:center;gap:10px;letter-spacing:-0.01em;
+  }
+  .panel-head h3 i{
+    width:30px;height:30px;border-radius:9px;
+    background:var(--orange-soft);color:var(--orange);
+    display:inline-flex;align-items:center;justify-content:center;font-size:13px;
+  }
+  .panel-head a{font-size:12.5px;color:var(--blue);font-weight:700}
+  .panel-head a:hover{color:var(--orange)}
+
+  /* timeline */
+  .timeline{position:relative;padding-left:24px}
+  .timeline::before{
+    content:'';position:absolute;
+    left:7px;top:6px;bottom:6px;width:2px;
+    background:linear-gradient(180deg,var(--blue-soft),var(--orange-soft));
+    border-radius:2px;
+  }
+  .tl-item{position:relative;padding-bottom:20px}
+  .tl-item:last-child{padding-bottom:0}
+  .tl-dot{
+    position:absolute;left:-22px;top:5px;
+    width:14px;height:14px;border-radius:50%;
+    background:#fff;border:3px solid var(--blue);
+    box-shadow:0 0 0 4px rgba(37,99,235,0.10);
+  }
+  .tl-dot.orange{border-color:var(--orange);box-shadow:0 0 0 4px rgba(245,130,32,0.14)}
+  .tl-time{
+    font-size:11px;color:var(--text3);font-weight:700;
+    letter-spacing:0.06em;text-transform:uppercase;margin-bottom:3px;
+  }
+  .tl-title{font-size:14px;font-weight:800;color:var(--text);margin-bottom:3px}
+  .tl-desc{font-size:12.5px;color:var(--text2);line-height:1.5}
+  .tl-pill{
+    display:inline-block;margin-top:7px;
+    font-size:10.5px;font-weight:800;
+    padding:3px 10px;border-radius:20px;
+    background:var(--orange-soft);color:var(--orange-dark);
+    letter-spacing:0.04em;text-transform:uppercase;
+  }
+  .tl-pill.blue{background:var(--blue-soft);color:var(--blue)}
+
+  /* mais consultados */
+  .top-item{
+    display:flex;align-items:center;gap:13px;
+    padding:12px;border-radius:13px;
+    margin-bottom:6px;
+    transition:all 0.16s;cursor:pointer;
+    border:1px solid transparent;
+  }
+  .top-item:hover{background:var(--bg);border-color:var(--border)}
+  .top-item:last-child{margin-bottom:0}
+  .top-rank{
+    width:34px;height:34px;border-radius:10px;
+    background:var(--bg);color:var(--text3);
+    display:flex;align-items:center;justify-content:center;
+    font-size:14px;font-weight:800;flex-shrink:0;
+  }
+  .top-item.first .top-rank{background:linear-gradient(135deg,var(--orange),var(--orange-light));color:#fff;box-shadow:0 4px 10px rgba(245,130,32,0.32)}
+  .top-item.second .top-rank{background:var(--blue-soft);color:var(--blue)}
+  .top-item.third .top-rank{background:var(--orange-soft);color:var(--orange-dark)}
+  .top-info{flex:1;min-width:0}
+  .top-title{
+    font-size:13.5px;font-weight:700;color:var(--text);margin-bottom:2px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .top-meta{font-size:11.5px;color:var(--text3);display:flex;align-items:center;gap:8px}
+  .top-meta i{font-size:9px}
+  .top-tag{
+    font-size:10px;font-weight:800;
+    padding:3px 8px;border-radius:20px;
+    background:var(--blue-soft);color:var(--blue);
+    letter-spacing:0.04em;text-transform:uppercase;
+  }
+  .top-tag.a{background:#FEE2E2;color:#DC2626}
+  .top-tag.b{background:var(--orange-soft);color:var(--orange-dark)}
+  .top-tag.c{background:var(--blue-soft);color:var(--blue)}
+
+  /* ─── QUICK ACCESS ─── */
+  .quick{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:14px;
+  }
+  .qa{
+    background:var(--card);
+    border-radius:16px;
+    padding:18px;
+    display:flex;align-items:center;gap:13px;
+    transition:all 0.2s;cursor:pointer;
+    box-shadow:var(--shadow);
+    border:1px solid transparent;
+  }
+  .qa:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover)}
+  .qa-ic{
+    width:44px;height:44px;border-radius:12px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:16px;flex-shrink:0;color:#fff;
+  }
+  .qi-blue{background:linear-gradient(135deg,var(--blue),var(--blue-light));box-shadow:0 4px 12px rgba(37,99,235,0.30)}
+  .qi-orange{background:linear-gradient(135deg,var(--orange),var(--orange-light));box-shadow:0 4px 12px rgba(245,130,32,0.30)}
+  .qa-text strong{display:block;font-size:13.5px;font-weight:800;color:var(--text);margin-bottom:2px}
+  .qa-text span{font-size:11.5px;color:var(--text3)}
+
+  /* ─── MATERIAIS ─── */
+  .materials{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+  }
+  .mat{
+    background:var(--card);
+    border-radius:16px;
+    padding:18px;
+    display:flex;align-items:center;gap:13px;
+    transition:all 0.2s;cursor:pointer;
+    box-shadow:var(--shadow);
+    border:1px solid transparent;
+  }
+  .mat:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover)}
+  .mat-ic{
+    width:48px;height:48px;border-radius:12px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:18px;flex-shrink:0;
+    background:var(--blue-soft);color:var(--blue);
+  }
+  .mat.orange .mat-ic{background:var(--orange-soft);color:var(--orange)}
+  .mat-info{flex:1;min-width:0}
+  .mat-info strong{display:block;font-size:14px;font-weight:800;color:var(--text);margin-bottom:2px}
+  .mat-info span{font-size:11.5px;color:var(--text3);display:flex;align-items:center;gap:6px}
+  .mat-dl{
+    width:34px;height:34px;border-radius:10px;
+    background:var(--bg);color:var(--text2);
+    display:flex;align-items:center;justify-content:center;
+    font-size:12px;flex-shrink:0;transition:all 0.18s;
+  }
+  .mat:hover .mat-dl{background:var(--blue);color:#fff}
+  .mat.orange:hover .mat-dl{background:var(--orange)}
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+  .anim{animation:fadeUp 0.45s ease both}
+  .a1{animation-delay:0.04s}.a2{animation-delay:0.10s}.a3{animation-delay:0.16s}
+  .a4{animation-delay:0.22s}.a5{animation-delay:0.28s}
+
+  /* ─── RESPONSIVE ─── */
+  @media(max-width:1180px){
+    .modules{grid-template-columns:repeat(2,1fr)}
+    .quick{grid-template-columns:repeat(2,1fr)}
+    .materials{grid-template-columns:repeat(2,1fr)}
+  }
+  @media(max-width:1000px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .two-col{grid-template-columns:1fr}
+  }
+  @media(max-width:820px){
+    :root{--sidebar-w:0px}
+    .sidebar{transform:translateX(-100%);transition:transform 0.25s;box-shadow:0 14px 40px rgba(0,0,0,0.15);width:280px}
+    .sidebar.open{transform:translateX(0)}
+    main{margin-left:0}
+    .menu-toggle{display:flex}
+    .tb-user-name{display:none}
+    .container{padding:20px 18px 48px}
+    .topbar{padding:12px 18px}
+    .hero-greet{padding:26px}
+    .hg-inner{flex-direction:column;align-items:flex-start}
+  }
+  @media(max-width:520px){
+    .stats{grid-template-columns:1fr 1fr}
+    .modules{grid-template-columns:1fr}
+    .quick{grid-template-columns:1fr 1fr}
+    .materials{grid-template-columns:1fr}
+    .search{display:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ─── SIDEBAR ─── -->
+<aside class="sidebar" id="sidebar">
+  <div class="sb-brand">
+    <a href="dashboard.html"><img src="LOGO.png" alt="FarmaGuia"/></a>
+  </div>
+
+  <div class="sb-scroll">
+    <div class="sb-label">Início</div>
+    <a href="dashboard.html" class="sb-item active"><i class="fa-solid fa-house"></i>Painel</a>
+    <a href="comece-aqui.html" class="sb-item"><i class="fa-solid fa-flag"></i>Comece aqui</a>
+
+    <div class="sb-label">Consulta</div>
+    <a href="controlados.html" class="sb-item"><i class="fa-solid fa-pills"></i>Controlados</a>
+    <a href="receituarios.html" class="sb-item"><i class="fa-solid fa-prescription"></i>Receituários <span class="badge">9</span></a>
+    <a href="antimicrobianos.html" class="sb-item"><i class="fa-solid fa-bacteria"></i>Antimicrobianos</a>
+    <a href="cannabis.html" class="sb-item"><i class="fa-solid fa-cannabis"></i>Cannabis</a>
+    <a href="antiparkinson.html" class="sb-item"><i class="fa-solid fa-brain"></i>Antiparkinson <span class="badge blue">180d</span></a>
+    <a href="qpc.html" class="sb-item"><i class="fa-solid fa-book-medical"></i>Guia QPC <span class="badge blue">218</span></a>
+    <a href="intercambialidade.html" class="sb-item"><i class="fa-solid fa-arrows-rotate"></i>Intercambialidade</a>
+
+    <div class="sb-label">Legislação</div>
+    <a href="legislacao.html" class="sb-item"><i class="fa-solid fa-scale-balanced"></i>Portarias e RDCs <span class="badge dot"></span></a>
+    <a href="escrituracao.html" class="sb-item"><i class="fa-solid fa-file-pen"></i>Escrituração</a>
+
+    <div class="sb-label">Recursos</div>
+    <a href="arquivos.html" class="sb-item"><i class="fa-solid fa-file-pdf"></i>Arquivos</a>
+    <a href="aulas.html" class="sb-item"><i class="fa-solid fa-circle-play"></i>Vídeos do Balcão</a>
+    <a href="faq.html" class="sb-item"><i class="fa-solid fa-circle-question"></i>FAQ</a>
+    <a href="login.html" class="sb-item"><i class="fa-solid fa-right-from-bracket"></i>Sair</a>
+  </div>
+
+  <div class="sb-user">
+    <div class="sb-avatar">FM</div>
+    <div class="sb-user-info">
+      <div class="sb-user-name">Francis Melo</div>
+      <div class="sb-user-mail">francisluis@live.com</div>
+    </div>
+    <a href="login.html" class="sb-logout" title="Sair"><i class="fa-solid fa-right-from-bracket"></i></a>
+  </div>
+</aside>
+
+<!-- ─── MAIN ─── -->
+<main>
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <button class="menu-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">
+      <i class="fa-solid fa-bars"></i>
+    </button>
+    <div class="search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input placeholder="Buscar medicamento, princípio ativo, portaria..."/>
+      <kbd>Ctrl K</kbd>
+    </div>
+    <div class="tb-spacer"></div>
+    <button class="tb-btn" title="Notificações"><i class="fa-regular fa-bell"></i><span class="dot"></span></button>
+    <button class="tb-btn" title="Favoritos"><i class="fa-regular fa-bookmark"></i></button>
+    <button class="tb-btn" title="Imprimir checklist"><i class="fa-solid fa-print"></i></button>
+    <div class="tb-user">
+      <div class="tb-user-av">FM</div>
+      <span class="tb-user-name">Francis</span>
+      <i class="fa-solid fa-chevron-down"></i>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- ─── HERO GREETING ─── -->
+    <section class="hero-greet anim a1">
+      <div class="hg-inner">
+        <div>
+          <div class="hg-tag"><i class="fa-solid fa-bolt"></i> Bom dia · Pronto para o balcão?</div>
+          <div class="hg-text">
+            <h1>Olá, <span>Francis</span> 👋</h1>
+            <p>Hoje há <strong>3 atualizações da ANVISA</strong>, <strong>2 novas portarias</strong> publicadas e <strong>1 alerta</strong> sobre dispensação de antimicrobianos. Confira tudo em segundos.</p>
+          </div>
+        </div>
+        <div class="hg-actions">
+          <a href="controlados.html" class="hg-btn orange"><i class="fa-solid fa-magnifying-glass"></i> Consultar agora</a>
+          <a href="#" class="hg-btn outline"><i class="fa-solid fa-bell"></i> Ver alertas</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── STATS ─── -->
+    <section class="stats">
+      <div class="stat anim a1">
+        <div class="stat-top">
+          <div class="stat-icon si-blue"><i class="fa-solid fa-magnifying-glass"></i></div>
+          <span class="stat-trend"><i class="fa-solid fa-arrow-up"></i> 18%</span>
+        </div>
+        <div class="stat-num">47</div>
+        <div class="stat-label">Consultas hoje</div>
+      </div>
+      <div class="stat anim a2">
+        <div class="stat-top">
+          <div class="stat-icon si-orange"><i class="fa-solid fa-clipboard-check"></i></div>
+          <span class="stat-trend up-o"><i class="fa-solid fa-arrow-up"></i> 12%</span>
+        </div>
+        <div class="stat-num">1.284</div>
+        <div class="stat-label">Receitas conferidas (mês)</div>
+      </div>
+      <div class="stat anim a3">
+        <div class="stat-top">
+          <div class="stat-icon si-blue"><i class="fa-solid fa-pills"></i></div>
+          <span class="stat-trend">+24</span>
+        </div>
+        <div class="stat-num">348</div>
+        <div class="stat-label">Medicamentos catalogados</div>
+      </div>
+      <div class="stat anim a4">
+        <div class="stat-top">
+          <div class="stat-icon si-orange"><i class="fa-solid fa-bell"></i></div>
+          <span class="stat-trend up-o">novo</span>
+        </div>
+        <div class="stat-num">3<span>essa semana</span></div>
+        <div class="stat-label">Atualizações ANVISA</div>
+      </div>
+    </section>
+
+    <!-- ─── MÓDULOS DE CONSULTA ─── -->
+    <section class="section">
+      <div class="section-head">
+        <h2><i class="fa-solid fa-book-open"></i> Módulos de consulta</h2>
+        <a href="#" class="see-all">Ver tudo <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="modules">
+        <a href="controlados.html" class="module mod-blue anim a1">
+          <div class="mod-icon mi-blue"><i class="fa-solid fa-triangle-exclamation"></i></div>
+          <h3>Medicamentos Controlados</h3>
+          <p class="mod-sub">Listas A1, A2, B, C e D — regras de dispensação, validade e quantidade máxima.</p>
+          <div class="mod-meta">
+            <span class="mod-count"><i class="fa-solid fa-circle"></i> 42 entradas</span>
+            <div class="mod-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+          </div>
+        </a>
+        <a href="controlados.html" class="module mod-orange anim a2">
+          <div class="mod-icon mi-orange"><i class="fa-solid fa-file-prescription"></i></div>
+          <h3>Receituários (QPC)</h3>
+          <p class="mod-sub">Saiba exatamente qual receituário exigir para cada medicamento controlado.</p>
+          <div class="mod-meta">
+            <span class="mod-count"><i class="fa-solid fa-circle"></i> 26 entradas</span>
+            <div class="mod-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+          </div>
+        </a>
+        <a href="controlados.html" class="module mod-blue anim a3">
+          <div class="mod-icon mi-blue"><i class="fa-solid fa-bacteria"></i></div>
+          <h3>Antimicrobianos</h3>
+          <p class="mod-sub">RDC 471/2021 — notificação, retenção e quantidade máxima dispensada.</p>
+          <div class="mod-meta">
+            <span class="mod-count"><i class="fa-solid fa-circle"></i> 18 entradas</span>
+            <div class="mod-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+          </div>
+        </a>
+        <a href="controlados.html" class="module mod-orange anim a4">
+          <div class="mod-icon mi-orange"><i class="fa-solid fa-leaf"></i></div>
+          <h3>Cannabis Medicinal</h3>
+          <p class="mod-sub">Dispensação de produtos de Cannabis conforme RDC 327/2019.</p>
+          <div class="mod-meta">
+            <span class="mod-count"><i class="fa-solid fa-circle"></i> 11 entradas</span>
+            <div class="mod-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ─── TWO COL: TIMELINE + TOP CONSULTADOS ─── -->
+    <section class="section two-col">
+      <div class="panel anim a1">
+        <div class="panel-head">
+          <h3><i class="fa-solid fa-bell"></i> Atualizações da legislação</h3>
+          <a href="#">Ver todas</a>
+        </div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot orange"></div>
+            <div class="tl-time">Hoje · 09:14</div>
+            <div class="tl-title">Nova RDC 786/2026 publicada</div>
+            <div class="tl-desc">Altera critérios de dispensação de antimicrobianos. Confira o que muda na prática.</div>
+            <span class="tl-pill">Novidade ANVISA</span>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-time">Ontem · 16:42</div>
+            <div class="tl-title">Lista atualizada de psicotrópicos</div>
+            <div class="tl-desc">3 novos princípios ativos incluídos na Lista B1 — atualize a escrituração.</div>
+            <span class="tl-pill blue">Lista B1</span>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot orange"></div>
+            <div class="tl-time">2 dias atrás</div>
+            <div class="tl-title">Checklist de receita azul revisado</div>
+            <div class="tl-desc">Atualização sobre validade de notificações e novos campos obrigatórios.</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <div class="tl-time">5 dias atrás</div>
+            <div class="tl-title">Cannabis Medicinal — guia revisado</div>
+            <div class="tl-desc">Novo guia completo de dispensação RDC 327 já disponível.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel anim a2">
+        <div class="panel-head">
+          <h3><i class="fa-solid fa-fire"></i> Mais consultados hoje</h3>
+          <a href="#">Ranking</a>
+        </div>
+        <div class="top-item first">
+          <div class="top-rank">1</div>
+          <div class="top-info">
+            <div class="top-title">Clonazepam (Rivotril)</div>
+            <div class="top-meta"><i class="fa-solid fa-eye"></i> 142 consultas</div>
+          </div>
+          <span class="top-tag a">A2</span>
+        </div>
+        <div class="top-item second">
+          <div class="top-rank">2</div>
+          <div class="top-info">
+            <div class="top-title">Alprazolam</div>
+            <div class="top-meta"><i class="fa-solid fa-eye"></i> 108 consultas</div>
+          </div>
+          <span class="top-tag b">B1</span>
+        </div>
+        <div class="top-item third">
+          <div class="top-rank">3</div>
+          <div class="top-info">
+            <div class="top-title">Metilfenidato (Ritalina)</div>
+            <div class="top-meta"><i class="fa-solid fa-eye"></i> 86 consultas</div>
+          </div>
+          <span class="top-tag c">A3</span>
+        </div>
+        <div class="top-item">
+          <div class="top-rank">4</div>
+          <div class="top-info">
+            <div class="top-title">Azitromicina</div>
+            <div class="top-meta"><i class="fa-solid fa-eye"></i> 64 consultas</div>
+          </div>
+          <span class="top-tag">ATB</span>
+        </div>
+        <div class="top-item">
+          <div class="top-rank">5</div>
+          <div class="top-info">
+            <div class="top-title">Canabidiol 200mg/mL</div>
+            <div class="top-meta"><i class="fa-solid fa-eye"></i> 51 consultas</div>
+          </div>
+          <span class="top-tag">CBD</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── QUICK ACCESS ─── -->
+    <section class="section">
+      <div class="section-head">
+        <h2><i class="fa-solid fa-bolt"></i> Atalhos do balcão</h2>
+      </div>
+      <div class="quick">
+        <a href="controlados.html" class="qa anim a1">
+          <div class="qa-ic qi-blue"><i class="fa-solid fa-pills"></i></div>
+          <div class="qa-text"><strong>Consultar medicamento</strong><span>Busca rápida</span></div>
+        </a>
+        <a href="controlados.html" class="qa anim a2">
+          <div class="qa-ic qi-orange"><i class="fa-solid fa-clipboard-list"></i></div>
+          <div class="qa-text"><strong>Checklist da receita</strong><span>Verificação completa</span></div>
+        </a>
+        <a href="controlados.html" class="qa anim a3">
+          <div class="qa-ic qi-blue"><i class="fa-solid fa-file-prescription"></i></div>
+          <div class="qa-text"><strong>Tipo de receituário</strong><span>Guia QPC</span></div>
+        </a>
+        <a href="controlados.html" class="qa anim a4">
+          <div class="qa-ic qi-orange"><i class="fa-solid fa-circle-question"></i></div>
+          <div class="qa-text"><strong>Dúvidas frequentes</strong><span>FAQ farmacêutico</span></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ─── MATERIAIS PARA IMPRESSÃO ─── -->
+    <section class="section">
+      <div class="section-head">
+        <h2><i class="fa-solid fa-file-arrow-down"></i> Materiais para impressão</h2>
+        <a href="#" class="see-all">Todos os PDFs <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="materials">
+        <a href="#" class="mat anim a1">
+          <div class="mat-ic"><i class="fa-solid fa-file-lines"></i></div>
+          <div class="mat-info">
+            <strong>Checklist de Conferência</strong>
+            <span><i class="fa-solid fa-file-pdf"></i> PDF · 240 KB</span>
+          </div>
+          <div class="mat-dl"><i class="fa-solid fa-download"></i></div>
+        </a>
+        <a href="#" class="mat orange anim a2">
+          <div class="mat-ic"><i class="fa-solid fa-tags"></i></div>
+          <div class="mat-info">
+            <strong>Fluxograma de Tarjas</strong>
+            <span><i class="fa-solid fa-file-pdf"></i> PDF · 180 KB</span>
+          </div>
+          <div class="mat-dl"><i class="fa-solid fa-download"></i></div>
+        </a>
+        <a href="#" class="mat anim a3">
+          <div class="mat-ic"><i class="fa-solid fa-prescription"></i></div>
+          <div class="mat-info">
+            <strong>Modelo de Notificação A/B</strong>
+            <span><i class="fa-solid fa-file-pdf"></i> PDF · 96 KB</span>
+          </div>
+          <div class="mat-dl"><i class="fa-solid fa-download"></i></div>
+        </a>
+      </div>
+    </section>
+
+  </div>
+
+</main>
+
+<script>
+  document.addEventListener('keydown', e => {
+    if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k'){
+      e.preventDefault();
+      document.querySelector('.search input').focus();
+    }
+  });
+</script>
+</body>
+</html>

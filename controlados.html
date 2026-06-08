@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Medicamentos Controlados — FarmaGuia</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+  :root{
+    --blue:#2563EB;--blue-light:#3B82F6;--blue-dark:#1E40AF;--blue-soft:#DBEAFE;
+    --orange:#F58220;--orange-light:#FF9F45;--orange-dark:#E06A0F;--orange-soft:#FFE8D6;
+    --green:#10B981;--green-soft:#D1FAE5;
+    --red:#EF4444;--red-soft:#FEE2E2;
+    --yellow:#F59E0B;--yellow-soft:#FEF3C7;
+    --purple:#8B5CF6;--purple-soft:#EDE9FE;
+    --text:#1F2A4A;--text2:#5A6B85;--text3:#94A3B8;
+    --border:#E2EAF7;--bg:#F4F8FF;--bg2:#E8F0FE;--card:#ffffff;
+    --radius:20px;--radius-sm:12px;--radius-pill:999px;
+    --shadow:0 6px 24px rgba(37,99,235,0.08);
+    --shadow-hover:0 18px 50px rgba(37,99,235,0.16);
+    --sidebar-w:264px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  html,body{height:100%}
+  body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+  a{text-decoration:none;color:inherit}
+  button{font-family:inherit;cursor:pointer;border:none;background:none}
+
+  /* SIDEBAR */
+  .sidebar{position:fixed;top:0;left:0;bottom:0;width:var(--sidebar-w);background:#fff;border-right:1px solid var(--border);display:flex;flex-direction:column;z-index:50;overflow-y:auto}
+  .sb-head{padding:24px 22px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px}
+  .sb-head img{height:40px;width:auto;display:block}
+  .sb-head .name{font-weight:800;font-size:16px;color:var(--text);letter-spacing:-0.2px}
+  .sb-head .sub{font-size:11px;color:var(--text3);font-weight:600;letter-spacing:0.5px;text-transform:uppercase}
+  .sb-section{padding:18px 14px 6px;font-size:10.5px;font-weight:800;color:var(--text3);letter-spacing:1.2px;text-transform:uppercase;padding-left:22px}
+  .sb-nav{flex:1;padding:4px 12px 16px}
+  .sb-item{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:12px;color:var(--text2);font-weight:600;font-size:14px;cursor:pointer;transition:all 0.15s;margin-bottom:2px}
+  .sb-item:hover{background:var(--bg);color:var(--text)}
+  .sb-item.active{background:linear-gradient(135deg,var(--blue) 0%,var(--blue-light) 100%);color:#fff;box-shadow:0 8px 20px rgba(37,99,235,0.3)}
+  .sb-item.active i{color:#fff}
+  .sb-item i{width:18px;text-align:center;font-size:14px;color:var(--text3)}
+  .sb-item .pill{margin-left:auto;background:var(--orange-soft);color:var(--orange-dark);font-size:10px;font-weight:800;padding:3px 8px;border-radius:var(--radius-pill)}
+  .sb-item.active .pill{background:rgba(255,255,255,0.25);color:#fff}
+  .sb-foot{padding:16px;border-top:1px solid var(--border);display:flex;align-items:center;gap:10px}
+  .sb-foot img{height:36px;width:36px;border-radius:50%;object-fit:cover}
+  .sb-foot .who{flex:1;line-height:1.2}
+  .sb-foot .who b{font-size:13px;color:var(--text);display:block}
+  .sb-foot .who span{font-size:11px;color:var(--text3)}
+  .sb-foot i{color:var(--text3);cursor:pointer}
+
+  /* MAIN */
+  .main{margin-left:var(--sidebar-w);min-height:100vh;display:flex;flex-direction:column}
+  .topbar{position:sticky;top:0;z-index:40;background:rgba(244,248,255,0.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:14px 32px;display:flex;align-items:center;gap:16px}
+  .crumbs{font-size:13px;color:var(--text2);font-weight:500;display:flex;align-items:center;gap:8px}
+  .crumbs a{color:var(--text2);transition:color 0.15s}
+  .crumbs a:hover{color:var(--blue)}
+  .crumbs i{font-size:10px;color:var(--text3)}
+  .crumbs .here{color:var(--text);font-weight:700}
+  .search{margin-left:auto;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--border);border-radius:var(--radius-pill);padding:9px 16px;width:360px;transition:all 0.15s}
+  .search:focus-within{border-color:var(--blue);box-shadow:0 0 0 4px var(--blue-soft)}
+  .search i{color:var(--text3);font-size:13px}
+  .search input{flex:1;border:none;outline:none;background:transparent;font-family:inherit;font-size:13.5px;color:var(--text)}
+  .search kbd{font-family:inherit;font-size:10px;font-weight:800;background:var(--bg);color:var(--text2);padding:3px 7px;border-radius:6px;border:1px solid var(--border)}
+  .icon-btn{width:38px;height:38px;border-radius:12px;background:#fff;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text2);cursor:pointer;transition:all 0.15s;position:relative}
+  .icon-btn:hover{background:var(--blue-soft);color:var(--blue);border-color:var(--blue-soft)}
+  .icon-btn .dot{position:absolute;top:8px;right:8px;width:8px;height:8px;background:var(--orange);border:2px solid #fff;border-radius:50%}
+
+  /* CONTENT */
+  .content{padding:32px;max-width:1400px;width:100%;margin:0 auto}
+  .hero{position:relative;background:linear-gradient(135deg,#1E40AF 0%,#2563EB 50%,#3B82F6 100%);border-radius:var(--radius);padding:40px 44px;margin-bottom:28px;overflow:hidden;color:#fff}
+  .hero::before{content:"";position:absolute;top:-60px;right:-60px;width:280px;height:280px;background:radial-gradient(circle,rgba(245,130,32,0.5) 0%,transparent 70%);border-radius:50%}
+  .hero::after{content:"";position:absolute;bottom:-40px;left:30%;width:220px;height:220px;background:radial-gradient(circle,rgba(255,255,255,0.08) 0%,transparent 70%);border-radius:50%}
+  .hero .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(245,130,32,0.25);border:1px solid rgba(245,130,32,0.4);color:#FFD9B8;padding:7px 14px;border-radius:var(--radius-pill);font-size:12px;font-weight:700;letter-spacing:0.3px;margin-bottom:18px}
+  .hero .badge i{color:var(--orange-light)}
+  .hero h1{font-size:34px;font-weight:800;line-height:1.15;letter-spacing:-0.8px;margin-bottom:14px;max-width:680px;position:relative;z-index:2}
+  .hero p{font-size:15px;color:#D6E4FF;max-width:620px;line-height:1.6;position:relative;z-index:2}
+  .hero-stats{display:flex;gap:14px;margin-top:24px;position:relative;z-index:2;flex-wrap:wrap}
+  .hero-stat{background:rgba(255,255,255,0.12);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,0.18);border-radius:14px;padding:14px 18px;min-width:140px}
+  .hero-stat b{display:block;font-size:22px;font-weight:800;letter-spacing:-0.5px}
+  .hero-stat span{font-size:12px;color:#BCD3FF;font-weight:600}
+
+  /* TAB BAR */
+  .tabbar{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:8px;display:flex;gap:4px;margin-bottom:24px;box-shadow:var(--shadow);overflow-x:auto}
+  .tab{padding:12px 20px;border-radius:14px;font-weight:700;font-size:13.5px;color:var(--text2);cursor:pointer;transition:all 0.15s;display:flex;align-items:center;gap:8px;white-space:nowrap}
+  .tab:hover{background:var(--bg);color:var(--text)}
+  .tab.active{background:linear-gradient(135deg,var(--blue) 0%,var(--blue-light) 100%);color:#fff;box-shadow:0 8px 20px rgba(37,99,235,0.25)}
+  .tab .count{background:var(--bg);color:var(--text2);font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:8px}
+  .tab.active .count{background:rgba(255,255,255,0.25);color:#fff}
+
+  /* SECTIONS */
+  .section{display:none;animation:fadeIn 0.3s ease}
+  .section.active{display:block}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+  .grid-2{display:grid;grid-template-columns:1.4fr 1fr;gap:24px}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+  .card h2{font-size:20px;font-weight:800;letter-spacing:-0.3px;margin-bottom:6px;display:flex;align-items:center;gap:10px}
+  .card h2 i{color:var(--blue);font-size:18px}
+  .card .sub{font-size:13px;color:var(--text2);margin-bottom:18px;line-height:1.5}
+
+  /* FAQ */
+  .qa{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:20px 24px;margin-bottom:14px;cursor:pointer;transition:all 0.15s}
+  .qa:hover{border-color:var(--blue-soft);box-shadow:var(--shadow)}
+  .qa-q{display:flex;align-items:center;gap:14px;font-size:15px;font-weight:700;color:var(--text)}
+  .qa-q .num{width:32px;height:32px;background:var(--blue-soft);color:var(--blue);border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex-shrink:0}
+  .qa-q .txt{flex:1}
+  .qa-q i.toggle{color:var(--text3);font-size:13px;transition:transform 0.2s}
+  .qa.open .qa-q i.toggle{transform:rotate(180deg);color:var(--blue)}
+  .qa-a{display:none;padding:14px 0 4px 46px;font-size:14px;color:var(--text2);line-height:1.7;border-top:1px solid var(--border);margin-top:14px}
+  .qa.open .qa-a{display:block}
+  .qa-a b{color:var(--text);font-weight:700}
+
+  /* TABELA RESUMIDA */
+  .tabela{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--radius);overflow:hidden;border:1px solid var(--border)}
+  .tabela th{background:linear-gradient(135deg,var(--blue) 0%,var(--blue-light) 100%);color:#fff;text-align:left;padding:14px 18px;font-size:12.5px;font-weight:800;letter-spacing:0.3px;text-transform:uppercase}
+  .tabela td{padding:14px 18px;border-top:1px solid var(--border);font-size:13.5px;color:var(--text);vertical-align:middle}
+  .tabela tr:hover td{background:var(--bg)}
+  .tabela .tarja{display:inline-block;width:36px;height:22px;border-radius:5px;font-size:11px;font-weight:800;color:#fff;display:inline-flex;align-items:center;justify-content:center}
+  .tarja.preta{background:#0F172A}
+  .tarja.vermelho{background:#DC2626}
+  .tabela .badge-list{display:inline-block;padding:4px 10px;border-radius:var(--radius-pill);font-size:11px;font-weight:800;letter-spacing:0.3px}
+  .badge-list.A1,.badge-list.A2,.badge-list.A3{background:var(--red-soft);color:#B91C1C}
+  .badge-list.B1,.badge-list.B2{background:var(--orange-soft);color:var(--orange-dark)}
+  .badge-list.C1,.badge-list.C2,.badge-list.C3,.badge-list.C4,.badge-list.C5{background:var(--yellow-soft);color:#92400E}
+  .badge-list.D1,.badge-list.D2{background:var(--green-soft);color:#047857}
+
+  /* RECEITUARIOS */
+  .rec-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:22px;transition:all 0.2s;position:relative;overflow:hidden}
+  .rec-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover);border-color:var(--blue-soft)}
+  .rec-card::before{content:"";position:absolute;top:0;left:0;bottom:0;width:5px}
+  .rec-card.preta::before{background:#0F172A}
+  .rec-card.azul::before{background:var(--blue)}
+  .rec-card.amarela::before{background:var(--yellow)}
+  .rec-card.branca::before{background:#94A3B8}
+  .rec-card.verde::before{background:var(--green)}
+  .rec-card.laranja::before{background:var(--orange)}
+  .rec-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .rec-cor{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px}
+  .rec-cor.preta{background:#0F172A}
+  .rec-cor.azul{background:var(--blue)}
+  .rec-cor.amarela{background:var(--yellow)}
+  .rec-cor.branca{background:#94A3B8}
+  .rec-cor.verde{background:var(--green)}
+  .rec-cor.laranja{background:var(--orange)}
+  .rec-title{font-size:15px;font-weight:800;color:var(--text);letter-spacing:-0.2px;line-height:1.2}
+  .rec-sub{font-size:11.5px;color:var(--text2);font-weight:600;margin-top:2px}
+  .rec-row{display:flex;justify-content:space-between;padding:9px 0;border-top:1px dashed var(--border);font-size:12.5px}
+  .rec-row:first-of-type{border-top:1px solid var(--border);margin-top:4px}
+  .rec-row b{color:var(--text);font-weight:700}
+  .rec-row span{color:var(--text2);text-align:right;max-width:60%}
+  .rec-foot{margin-top:14px;padding-top:12px;border-top:1px solid var(--border);font-size:11.5px;color:var(--text2);font-weight:600;display:flex;align-items:center;gap:6px}
+  .rec-foot i{color:var(--blue)}
+
+  /* LEGISLAÇÃO */
+  .leg-bar{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:14px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:8px}
+  .leg-chip{padding:7px 14px;border-radius:var(--radius-pill);font-size:12px;font-weight:700;color:var(--text2);background:var(--bg);cursor:pointer;transition:all 0.15s;border:1px solid transparent}
+  .leg-chip:hover{background:var(--blue-soft);color:var(--blue)}
+  .leg-chip.active{background:var(--blue);color:#fff}
+  .leg-row{background:#fff;border:1px solid var(--border);border-radius:14px;padding:14px 18px;margin-bottom:8px;display:flex;align-items:center;gap:16px;transition:all 0.15s;cursor:pointer}
+  .leg-row:hover{border-color:var(--blue-soft);box-shadow:var(--shadow)}
+  .leg-icon{width:42px;height:42px;border-radius:11px;background:var(--blue-soft);color:var(--blue);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+  .leg-body{flex:1;min-width:0}
+  .leg-title{font-size:14px;font-weight:700;color:var(--text);margin-bottom:3px}
+  .leg-meta{font-size:12px;color:var(--text2);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .leg-meta .dot{width:3px;height:3px;background:var(--text3);border-radius:50%}
+  .leg-tag{padding:4px 9px;border-radius:8px;font-size:10.5px;font-weight:800;letter-spacing:0.3px;background:var(--bg);color:var(--text2)}
+  .leg-status{padding:5px 11px;border-radius:var(--radius-pill);font-size:10.5px;font-weight:800;letter-spacing:0.4px}
+  .leg-status.vigente{background:var(--green-soft);color:#047857}
+  .leg-status.revogada{background:var(--red-soft);color:#B91C1C}
+
+  /* SUMMARY CARDS */
+  .summary{background:linear-gradient(135deg,var(--orange-soft) 0%,#FFF7EE 100%);border:1px solid var(--orange);border-radius:var(--radius);padding:20px 24px;margin-bottom:20px;display:flex;align-items:flex-start;gap:14px}
+  .summary i{color:var(--orange);font-size:22px;margin-top:3px}
+  .summary b{color:var(--orange-dark);font-size:14px;display:block;margin-bottom:4px}
+  .summary p{font-size:13px;color:var(--text);line-height:1.55}
+
+  /* ALERT BOX */
+  .alert{background:linear-gradient(135deg,#FEF3C7 0%,#FFFBEB 100%);border:1px solid var(--yellow);border-radius:14px;padding:16px 20px;display:flex;align-items:flex-start;gap:12px;margin:16px 0}
+  .alert i{color:var(--yellow);font-size:18px;margin-top:2px}
+  .alert p{font-size:13px;color:#78350F;line-height:1.55}
+  .alert p b{color:#422006}
+
+  /* TOC sidebar */
+  .toc{position:sticky;top:90px;background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+  .toc h4{font-size:11px;font-weight:800;color:var(--text3);letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:6px}
+  .toc h4 i{color:var(--orange)}
+  .toc a{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;font-size:13px;font-weight:600;color:var(--text2);margin-bottom:2px;transition:all 0.15s}
+  .toc a:hover{background:var(--bg);color:var(--text)}
+  .toc a.active{background:var(--blue-soft);color:var(--blue)}
+  .toc a i{font-size:11px;width:14px}
+  .toc-foot{margin-top:14px;padding-top:14px;border-top:1px solid var(--border);font-size:12px;color:var(--text2);line-height:1.5}
+  .toc-foot b{color:var(--text);display:block;margin-bottom:4px}
+
+  /* CTA */
+  .cta{background:linear-gradient(135deg,var(--orange) 0%,var(--orange-light) 100%);color:#fff;border-radius:var(--radius);padding:24px 28px;display:flex;align-items:center;gap:18px;box-shadow:0 12px 30px rgba(245,130,32,0.3);margin-top:24px}
+  .cta i{font-size:28px}
+  .cta b{font-size:16px;font-weight:800;display:block;letter-spacing:-0.2px}
+  .cta p{font-size:13px;color:#FFF1E2;margin-top:3px}
+  .cta .btn{margin-left:auto;background:#fff;color:var(--orange-dark);padding:11px 22px;border-radius:var(--radius-pill);font-weight:800;font-size:13px;display:flex;align-items:center;gap:6px}
+
+  @media (max-width:1100px){
+    .grid-2{grid-template-columns:1fr}
+    .grid-3{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:760px){
+    .sidebar{transform:translateX(-100%)}
+    .main{margin-left:0}
+    .grid-3{grid-template-columns:1fr}
+    .content{padding:20px}
+    .hero{padding:28px 24px}
+    .hero h1{font-size:24px}
+  }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sb-head">
+    <img src="LOGO.png" alt="FarmaGuia"/>
+    <div>
+      <div class="name">FarmaGuia</div>
+      <div class="sub">Guia de consulta</div>
+    </div>
+  </div>
+
+  <div class="sb-section">Início</div>
+  <nav class="sb-nav">
+    <a class="sb-item" href="dashboard.html"><i class="fa-solid fa-house"></i> Painel</a>
+    <a class="sb-item" href="comece-aqui.html"><i class="fa-solid fa-flag"></i> Comece aqui</a>
+  </nav>
+
+  <div class="sb-section">Consulta</div>
+  <nav class="sb-nav">
+    <a class="sb-item active" href="controlados.html"><i class="fa-solid fa-pills"></i> Controlados</a>
+    <a class="sb-item" href="receituarios.html"><i class="fa-solid fa-prescription"></i> Receituários <span class="pill">9</span></a>
+    <a class="sb-item" href="antimicrobianos.html"><i class="fa-solid fa-bacteria"></i> Antimicrobianos</a>
+    <a class="sb-item" href="cannabis.html"><i class="fa-solid fa-cannabis"></i> Cannabis</a>
+    <a class="sb-item" href="antiparkinson.html"><i class="fa-solid fa-brain"></i> Antiparkinson <span class="pill">180d</span></a>
+    <a class="sb-item" href="qpc.html"><i class="fa-solid fa-book-medical"></i> Guia QPC</a>
+    <a class="sb-item" href="intercambialidade.html"><i class="fa-solid fa-arrows-rotate"></i> Intercambialidade</a>
+  </nav>
+
+  <div class="sb-section">Legislação</div>
+  <nav class="sb-nav">
+    <a class="sb-item" href="legislacao.html"><i class="fa-solid fa-scale-balanced"></i> Portarias e RDCs</a>
+    <a class="sb-item" href="escrituracao.html"><i class="fa-solid fa-file-pen"></i> Escrituração</a>
+  </nav>
+
+  <div class="sb-section">Recursos</div>
+  <nav class="sb-nav">
+    <a class="sb-item" href="arquivos.html"><i class="fa-solid fa-file-pdf"></i> Arquivos</a>
+    <a class="sb-item" href="aulas.html"><i class="fa-solid fa-circle-play"></i> Vídeos do balcão</a>
+    <a class="sb-item" href="faq.html"><i class="fa-solid fa-circle-question"></i> FAQ</a>
+    <a class="sb-item" href="login.html"><i class="fa-solid fa-right-from-bracket"></i> Sair</a>
+  </nav>
+
+  <div class="sb-foot">
+    <img src="https://i.pravatar.cc/72?img=12" alt="user"/>
+    <div class="who"><b>Francis Luis</b><span>Farmacêutico RT</span></div>
+    <i class="fa-solid fa-gear"></i>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="crumbs">
+      <a href="dashboard.html">Painel</a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <a href="#">Consulta</a>
+      <i class="fa-solid fa-chevron-right"></i>
+      <span class="here">Controlados</span>
+    </div>
+    <div class="search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input placeholder="Buscar princípio ativo, lista, legislação…"/>
+      <kbd>Ctrl K</kbd>
+    </div>
+    <button class="icon-btn"><i class="fa-regular fa-bell"></i><span class="dot"></span></button>
+    <button class="icon-btn"><i class="fa-solid fa-bolt"></i></button>
+  </header>
+
+  <div class="content">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="badge"><i class="fa-solid fa-shield-halved"></i> Conteúdo oficial · Atualizado em 04/06/2026</div>
+      <h1>Medicamentos Controlados, Antimicrobianos e Cannabis na palma da mão</h1>
+      <p>Tudo o que o farmacêutico precisa consultar no balcão: regras de dispensação, listas atualizadas, legislação vigente, receituários, validade e quantidade permitidas. Conteúdo curado pela ANVISA.</p>
+      <div class="hero-stats">
+        <div class="hero-stat"><b>37</b><span>Legislações vigentes</span></div>
+        <div class="hero-stat"><b>218</b><span>Medicamentos no Guia QPC</span></div>
+        <div class="hero-stat"><b>9</b><span>Modelos de receituário</span></div>
+        <div class="hero-stat"><b>16</b><span>Antiparkinson 180 dias</span></div>
+      </div>
+    </section>
+
+    <!-- TABS -->
+    <div class="tabbar">
+      <button class="tab active" data-tab="visao"><i class="fa-solid fa-circle-info"></i> Visão Geral</button>
+      <button class="tab" data-tab="antimicrobianos"><i class="fa-solid fa-bacteria"></i> Antimicrobianos <span class="count">14</span></button>
+      <button class="tab" data-tab="cannabis"><i class="fa-solid fa-cannabis"></i> Cannabis <span class="count">3</span></button>
+      <button class="tab" data-tab="receituarios"><i class="fa-solid fa-prescription"></i> Receituários <span class="count">9</span></button>
+      <button class="tab" data-tab="tabela"><i class="fa-solid fa-table-list"></i> Tabela Resumida</button>
+      <button class="tab" data-tab="legislacao"><i class="fa-solid fa-scale-balanced"></i> Legislação <span class="count">37</span></button>
+      <button class="tab" data-tab="faq"><i class="fa-solid fa-circle-question"></i> FAQ</button>
+    </div>
+
+    <!-- VISÃO GERAL -->
+    <section class="section active" id="visao">
+      <div class="grid-2">
+        <div>
+          <div class="card" style="margin-bottom:18px">
+            <h2><i class="fa-solid fa-shield-halved"></i> Medicamentos Controlados</h2>
+            <p class="sub">Perguntas frequentes para consulta rápida no balcão</p>
+
+            <div class="qa" onclick="this.classList.toggle('open')">
+              <div class="qa-q">
+                <span class="num">01</span>
+                <span class="txt">O que são medicamentos controlados?</span>
+                <i class="fa-solid fa-chevron-down toggle"></i>
+              </div>
+              <div class="qa-a">
+                São medicamentos que contém <b>substâncias sujeitas a controle especial</b>, capazes de causar <b>dependência física ou psíquica</b>, e por isso têm <b>regras específicas</b> para prescrição, dispensação, escrituração e balanço. Estão listados na <b>Portaria SVS/MS nº 344/1998</b> e atualizações.
+                <br/><br/>
+                O controle existe para proteger o paciente do uso indevido, evitar desvio para uso recreativo e garantir rastreabilidade da cadeia (fabricante → distribuidora → farmácia → paciente).
+              </div>
+            </div>
+
+            <div class="qa" onclick="this.classList.toggle('open')">
+              <div class="qa-q">
+                <span class="num">02</span>
+                <span class="txt">A tarja — como diferenciar?</span>
+                <i class="fa-solid fa-chevron-down toggle"></i>
+              </div>
+              <div class="qa-a">
+                A <b>tarja preta</b> identifica medicamentos das <b>listas A (A1, A2, A3)</b> e <b>B (B1, B2)</b> — uso mais restrito, exigem <b>Receita de Controle Especial</b> (em 2 vias) ou <b>Notificação de Receita</b> (A: cor amarela; B: cor azul).<br/><br/>
+                A <b>tarja vermelha</b> identifica medicamentos das <b>listas C (C1, C2, C3, C4, C5)</b> — controle moderado, exigem <b>Receita de Controle Especial</b> em 2 vias, com retenção de uma via na farmácia.<br/><br/>
+                <b>Lista D (D1, D2)</b>: sujeitos a controle simplificado, sem tarja preta/vermelha na embalagem. Receita comum em 2 vias para D1.
+              </div>
+            </div>
+
+            <div class="qa" onclick="this.classList.toggle('open')">
+              <div class="qa-q">
+                <span class="num">03</span>
+                <span class="txt">Quais são as listas?</span>
+                <i class="fa-solid fa-chevron-down toggle"></i>
+              </div>
+              <div class="qa-a">
+                <b>Lista A</b> — Entorpecentes (A1, A2, A3):<br/>
+                • <b>A1</b>: Morfina, codeína, oxicodona, metadona, fentanila<br/>
+                • <b>A2</b>: Cocaína (uso controlado)<br/>
+                • <b>A3</b>: Alcaloides do ópio (papaverina, noscapina)<br/><br/>
+                <b>Lista B</b> — Psicotrópicas (B1, B2):<br/>
+                • <b>B1</b>: Anfetaminas, metilfenidato (Ritalina®)<br/>
+                • <b>B2</b>: Benzodiazepínicos (diazepam, clonazepam, midazolam, alprazolam, bromazepam, lorazepam, nitrazepam), zolpidem, zopiclona<br/><br/>
+                <b>Lista C</b> — Outras substâncias sujeitas a controle (C1, C2, C3, C4, C5):<br/>
+                • <b>C1</b>: Anorexígenos (anfepramona, femproporex, mazindol, sibutramina)<br/>
+                • <b>C2</b>: Antipsicóticos, anticonvulsivantes (carbamazepina, fenobarbital, topiramato)<br/>
+                • <b>C3</b>: Radiofármacos<br/>
+                • <b>C4</b>: Anti-retrovirais (alguns)<br/>
+                • <b>C5</b>: Antiparkinsonianos (levodopa, pramipexol) e anticonvulsivantes (gabapentina, pregabalina)<br/><br/>
+                <b>Lista D</b> — Sujeitas a controle simplificado (D1, D2):<br/>
+                • <b>D1</b>: Misoprostol<br/>
+                • <b>D2</b>: Anabolizantes, retinoicos orais
+              </div>
+            </div>
+
+            <div class="qa" onclick="this.classList.toggle('open')">
+              <div class="qa-q">
+                <span class="num">04</span>
+                <span class="txt">Qual a legislação que norteia?</span>
+                <i class="fa-solid fa-chevron-down toggle"></i>
+              </div>
+              <div class="qa-a">
+                A principal é a <b>Portaria SVS/MS nº 344/1998</b>, que aprova o Regulamento Técnico sobre substâncias e medicamentos sujeitos a controle especial.<br/><br/>
+                Outras legislações importantes:<br/>
+                • <b>Portaria SVS/MS nº 06/1999</b> — aprova instruções para印刷 de notificações de receita<br/>
+                • <b>Resolução RDC ANVISA nº 471/2021</b> — antimicrobianos<br/>
+                • <b>Resolução RDC ANVISA nº 327/2019</b> — produtos de Cannabis<br/>
+                • <b>Resolução RDC ANVISA nº 38/2013</b> — anabolizantes<br/>
+                • <b>Lei nº 13.840/2019</b> — Sistema Nacional de Políticas Públicas sobre Drogas<br/>
+                • <b>Resolução RDC ANVISA nº 22/2014</b> — SNGPC<br/>
+                <a href="legislacao.html" style="color:var(--blue);font-weight:700">Ver legislação completa →</a>
+              </div>
+            </div>
+
+            <div class="qa" onclick="this.classList.toggle('open')">
+              <div class="qa-q">
+                <span class="num">05</span>
+                <span class="txt">Sou iniciante — por onde começar?</span>
+                <i class="fa-solid fa-chevron-down toggle"></i>
+              </div>
+              <div class="qa-a">
+                1️⃣ <b>Leia a Portaria 344/1998</b> na íntegra — ela é a base de tudo.<br/>
+                2️⃣ <b>Aprenda a identificar a tarja</b> e a lista correta (A1, A2, B1, C2, etc).<br/>
+                3️⃣ <b>Conheça os modelos de receituário</b>: NR amarela (A), NR azul (B), Receita de Controle Especial em 2 vias (C2), Receita comum em 2 vias (C1, D1, D2).<br/>
+                4️⃣ <b>Pratique a escrituração no SNGPC</b> — toda entrada e saída deve ser registrada.<br/>
+                5️⃣ <b>Guarde os documentos por 2 anos</b> (RMNRA) ou conforme legislação específica.<br/>
+                6️⃣ <b>Consulte o Guia QPC</b> sempre que tiver dúvida sobre um medicamento específico. <a href="qpc.html" style="color:var(--blue);font-weight:700">Abrir Guia QPC →</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="summary">
+            <i class="fa-solid fa-lightbulb"></i>
+            <div>
+              <b>Dica de balcão</b>
+              <p>Sempre confira a <b>data de emissão</b> da receita, o <b>CRM/UF</b> do prescritor, a <b>quantidade</b> permitida por receita e a <b>validade</b> do documento. Em caso de dúvida, recuse a dispensação e oriente o paciente a retornar ao médico.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TOC -->
+        <aside>
+          <div class="toc">
+            <h4><i class="fa-solid fa-list-check"></i> Navegue pelo guia</h4>
+            <a href="#visao" class="active"><i class="fa-solid fa-circle-info"></i> Visão Geral</a>
+            <a href="receituarios.html"><i class="fa-solid fa-prescription"></i> Receituários</a>
+            <a href="antimicrobianos.html"><i class="fa-solid fa-bacteria"></i> Antimicrobianos</a>
+            <a href="cannabis.html"><i class="fa-solid fa-cannabis"></i> Cannabis</a>
+            <a href="antiparkinson.html"><i class="fa-solid fa-brain"></i> Antiparkinson 180d</a>
+            <a href="qpc.html"><i class="fa-solid fa-book-medical"></i> Guia QPC</a>
+            <a href="legislacao.html"><i class="fa-solid fa-scale-balanced"></i> Legislação</a>
+            <a href="escrituracao.html"><i class="fa-solid fa-file-pen"></i> Escrituração</a>
+            <a href="intercambialidade.html"><i class="fa-solid fa-arrows-rotate"></i> Intercambialidade</a>
+            <a href="faq.html"><i class="fa-solid fa-circle-question"></i> FAQ</a>
+            <div class="toc-foot">
+              <b>Precisa de ajuda?</b>
+              Fale com o suporte FarmaGuia ou consulte a base completa da ANVISA.
+            </div>
+          </div>
+
+          <div class="cta" style="margin-top:18px">
+            <i class="fa-solid fa-download"></i>
+            <div>
+              <b>Tabela resumida para impressão</b>
+              <p>PDF pronto para colar na bancada da farmácia</p>
+            </div>
+            <a class="btn" href="arquivos.html">Baixar <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ANTIMICROBIANOS -->
+    <section class="section" id="antimicrobianos">
+      <div class="card" style="margin-bottom:18px">
+        <h2><i class="fa-solid fa-bacteria"></i> Antimicrobianos</h2>
+        <p class="sub">Regidos pela <b>RDC ANVISA nº 471/2021</b> — exige retenção de receita e escrituração.</p>
+
+        <div class="qa open" style="margin-top:18px">
+          <div class="qa-q">
+            <span class="num"><i class="fa-solid fa-book-open"></i></span>
+            <span class="txt">O que mudou com a RDC 471/2021?</span>
+            <i class="fa-solid fa-chevron-down toggle"></i>
+          </div>
+          <div class="qa-a" style="display:block">
+            A RDC 471/2021 <b>substituiu a RDC 20/2011</b> e definiu novas regras para prescrição, dispensação e controle de antimicrobianos. Principais pontos:
+            <ul style="margin:10px 0 0 18px;line-height:1.8">
+              <li><b>Receita de controle especial</b> em 2 vias, com retenção obrigatória de uma via pela farmácia</li>
+              <li><b>Validade de 10 dias</b> (receita com data de emissão) — antes eram 120 dias em alguns casos</li>
+              <li>Quantidade para <b>até 90 dias de tratamento</b></li>
+              <li>Receita deve conter: <b>nome do paciente, idade, peso (se criança), princípio ativo, dose, duração, posologia, dados do prescritor</b></li>
+              <li>Obrigatória a <b>escrituração no SNGPC</b> (Receita de Controle Especial) — exceto para farmácias que ainda operam em livro de registro</li>
+              <li><b>Antibióticos tópicos</b> (pomadas, colírios) também exigem receita em 2 vias</li>
+            </ul>
+            <br/>
+            <b>Histórico:</b> A obrigatoriedade da retenção de receita para antimicrobianos foi instituída pela <b>RDC 44/2010</b>, posteriormente atualizada pela <b>RDC 20/2011</b> e finalmente pela <b>RDC 471/2021</b> vigente.
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2><i class="fa-solid fa-scale-balanced"></i> Legislações aplicáveis</h2>
+        <p class="sub">14 normas vigentes e revogadas sobre antimicrobianos no Brasil</p>
+
+        <div class="leg-row" onclick="this.classList.toggle('active')">
+          <div class="leg-icon"><i class="fa-solid fa-file-shield"></i></div>
+          <div class="leg-body">
+            <div class="leg-title">RDC ANVISA nº 471/2021</div>
+            <div class="leg-meta">
+              <span>Antimicrobianos</span><span class="dot"></span>
+              <span>Dispõe sobre a prescrição, dispensação e controle de antimicrobianos</span>
+            </div>
+          </div>
+          <span class="leg-status vigente">Vigente</span>
+        </div>
+
+        <div class="leg-row">
+          <div class="leg-icon"><i class="fa-solid fa-file-circle-xmark"></i></div>
+          <div class="leg-body">
+            <div class="leg-title">RDC ANVISA nº 20/2011</div>
+            <div class="leg-meta"><span>Antimicrobianos</span><span class="dot"></span><span>Revogada pela RDC 471/2021</span></div>
+          </div>
+          <span class="leg-status revogada">Revogada</span>
+        </div>
+
+        <div class="leg-row">
+          <div class="leg-icon"><i class="fa-solid fa-file-circle-xmark"></i></div>
+          <div class="leg-body">
+            <div class="leg-title">RDC ANVISA nº 44/2010</div>
+            <div class="leg-meta"><span>Antimicrobianos</span><span class="dot"></span><span>Institui a retenção de receita</span></div>
+          </div>
+          <span class="leg-status revogada">Revogada</span>
+        </div>
+
+        <div class="leg-row">
+          <div class="leg-icon"><i class="fa-solid fa-file-shield"></i></div>
+          <div class="leg-body">
+            <div class="leg-title">IN ANVISA nº 108/2021</div>
+            <div class="leg-meta"><span>Antimicrobianos</span><span class="dot"></span><span>Lista de antimicrobianos de uso sob prescrição</span></div>
+          </div>
+          <span class="leg-status vigente">Vigente</span>
+        </div>
+
+        <div class="leg-row">
+          <div class="leg-icon"><i class="fa-solid fa-file-shield"></i></div>
+          <div class="leg-body">
+            <div class="leg-title">RDC ANVISA nº 593/2022</div>
+            <div class="leg-meta"><span>Antimicrobianos</span><span class="dot"></span><span>Alteração de listas</span></div>
+          </div>
+          <span class="leg-status vigente">Vigente</span>
+        </div>
+
+        <div class="leg-row">
+          <div class="leg-icon"><i class="fa-solid fa-file-shield"></i></div>
+          <div class="leg-body">
+            <div class="leg-title">RDC ANVISA nº 770/2022</div>
+            <div class="leg-meta"><span>Antimicrobianos</span><span class="dot"></span><span>Alteração de listas</span></div>
+          </div>
+          <span class="leg-status vigente">Vigente</span>
+        </div>
+
+        <div class="leg-row">
+          <div class="leg-icon"><i class="fa-solid fa-file-shield"></i></div>
+          <div class="leg-body">
+            <div class="leg-title">RDC ANVISA nº 906/2024</div>
+            <div class="leg-meta"><span>Antimicrobianos</span><span class="dot"></span><span>Atualização das listas</span></div>
+          </div>
+          <span class="leg-status vigente">Vigente</span>
+        </div>
+
+        <div class="leg-row">
+          <div class="leg-icon"><i class="fa-solid fa-file-shield"></i></div>
+          <div class="leg-body">
+            <div class="leg-title">RDC ANVISA nº 939/2024</div>
+            <div class="leg-meta"><span>Antimicrobianos</span><span class="dot"></span><span>Atualização das listas</span></div>
+          </div>
+          <span class="leg-status vigente">Vigente</span>
+        </div>
+
+        <div class="leg-row">
+          <div class="leg-icon"><i class="fa-solid fa-file-shield"></i></div>
+          <div class="leg-body">
+            <div class="leg-title">RDC ANVISA nº 951/2024</div>
+            <div class="leg-meta"><span>Antimicrobianos</span><span class="dot"></span><span>Atualização das listas</span></div>
+          </div>
+          <span class="leg-status vigente">Vigente</span>
+        </div>
+
+        <div class="leg-row">
+          <div class="leg-icon"><i class="fa-solid fa-file-shield"></i></div>
+          <div class="leg-body">
+            <div class="leg-title">RDC ANVISA nº 956/2024</div>
+            <div class="leg-meta"><span>Antimicrobianos</span><span class="dot"></span><span>Atualização das listas</span></div>
+          </div>
+          <span class="leg-status vigente">Vigente</span>
+        </div>
+
+        <div class="leg-row">
+          <div class="leg-icon"><i class="fa-solid fa-file-shield"></i></div>
+          <div class="leg-body">
+            <div class="leg-title">RDC ANVISA nº 975/2025</div>
+            <div class="leg-meta"><span>Antimicrobianos</span><span class="dot"></span><span>Atualização das listas</span></div>
+          </div>
+          <span class="leg-status vigente">Vigente</span>
+        </div>
+
+        <div class="leg-row">
+          <div class="leg-icon"><i class="fa-solid fa-file-shield"></i></div>
+          <div class="leg-body">
+            <div class="leg-title">RDC ANVISA nº 988/2025</div>
+            <div class="leg-meta"><span>Antimicrobianos</span><span class="dot"></span><span>Atualização das listas</span></div>
+          </div>
+          <span class="leg-status vigente">Vigente</span>
+        </div>
+
+        <div class="leg-row">
+          <div class="leg-icon"><i class="fa-solid fa-file-shield"></i></div>
+          <div class="leg-body">
+            <div class="leg-title">RDC ANVISA nº 994/2025</div>
+            <div class="leg-meta"><span>Antimicrobianos</span><span class="dot"></span><span>Atualização das listas</span></div>
+          </div>
+          <span class="leg-status vigente">Vigente</span>
+        </div>
+
+        <div class="leg-row">
+          <div class="leg-icon"><i class="fa-solid fa-file-shield"></i></div>
+          <div class="leg-body">
+            <div class="leg-title">RDC ANVISA nº 1.003/2025</div>
+            <div class="leg-meta"><span>Antimicrobianos</span><span class="dot"></span><span>Atualização das listas</span></div>
+          </div>
+          <span class="leg-status vigente">Vigente</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CANNABIS -->
+    <section class="section" id="cannabis">
+      <div class="card" style="margin-bottom:18px">
+        <h2><i class="fa-solid fa-cannabis"></i> Produtos de Cannabis</h2>
+        <p class="sub">Regidos pela <b>RDC ANVISA nº 327/2019</b> — primeira norma brasileira para produtos à base de Cannabis.</p>
+
+        <div class="qa open" style="margin-top:18px">
+          <div class="qa-q">
+            <span class="num"><i class="fa-solid fa-book-open"></i></span>
+            <span class="txt">O que é a RDC 327/2019?</span>
+            <i class="fa-solid fa-chevron-down toggle"></i>
+          </div>
+          <div class="qa-a" style="display:block">
+            A <b>RDC 327/2019</b> é a primeira resolução da ANVISA que regulamenta o <b>registro e monitoramento de produtos à base de Cannabis</b> para fins medicinais.<br/><br/>
+            <b>Principais pontos:</b>
+            <ul style="margin:10px 0 0 18px;line-height:1.8">
+              <li>Permite a fabricação, importação e comercialização de produtos à base de Cannabis no Brasil</li>
+              <li>Concentração de <b>THC até 0,2%</b> (acima disso, segue controle da Portaria 344/98)</li>
+              <li>Produto deve ser prescrito por <b>médico legalmente habilitado</b> e com <b>CRM do estado</b></li>
+              <li>Dispensação em <b>farmácias e drogarias</b> mediante <b>receita de controle especial</b> em 2 vias (Lista C)</li>
+              <li>Escrituração no <b>SNGPC</b> obrigatória</li>
+              <li>Paciente ou responsável deve assinar <b>termo de consentimento</b></li>
+            </ul>
+            <br/>
+            <b>Produtos atualmente registrados:</b> Canabidiol Prati-Donaduzzi, Belivray, Ver-1, Canabiol, entre outros.
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2><i class="fa-solid fa-scale-balanced"></i> Legislações de Cannabis</h2>
+        <p class="sub">3 normas vigentes</p>
+
+        <div class="leg-row">
+          <div class="leg-icon"><i class="fa-solid fa-file-shield"></i></div>
+          <div class="leg-body">
+            <div class="leg-title">RDC ANVISA nº 327/2019</div>
+            <div class="leg-meta"><span>Cannabis</span><span class="dot"></span><span>Dispõe sobre a fabricação, importação e comercialização de produtos à base de Cannabis</span></div>
+          </div>
+          <span class="leg-status vigente">Vigente</span>
+        </div>
+
+        <div class="leg-row">
+          <div class="leg-icon"><i class="fa-solid fa-file-shield"></i></div>
+          <div class="leg-body">
+            <div class="leg-title">RDC ANVISA nº 335/2020</div>
+            <div class="leg-meta"><span>Cannabis</span><span class="dot"></span><span>Alteração da RDC 327/2019 — autoriza a venda em farmácias sem manipulação</span></div>
+          </div>
+          <span class="leg-status vigente">Vigente</span>
+        </div>
+
+        <div class="leg-row">
+          <div class="leg-icon"><i class="fa-solid fa-file-shield"></i></div>
+          <div class="leg-body">
+            <div class="leg-title">RDC ANVISA nº 659/2022</div>
+            <div class="leg-meta"><span>Cannabis</span><span class="dot"></span><span>Procedimento simplificado para registro de produtos</span></div>
+          </div>
+          <span class="leg-status vigente">Vigente</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- RECEITUÁRIOS -->
+    <section class="section" id="receituarios">
+      <div class="card" style="margin-bottom:18px">
+        <h2><i class="fa-solid fa-prescription"></i> Modelos de Receituário</h2>
+        <p class="sub">9 modelos oficiais, cada um com validade, quantidade máxima e legislação própria.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="rec-card preta">
+          <div class="rec-head">
+            <div class="rec-cor preta"><i class="fa-solid fa-circle-exclamation"></i></div>
+            <div>
+              <div class="rec-title">Notificação de Receita A</div>
+              <div class="rec-sub">Entorpecentes (A1, A2, A3)</div>
+            </div>
+          </div>
+          <div class="rec-row"><b>Validade</b><span>30 dias</span></div>
+          <div class="rec-row"><b>Quantidade</b><span>Até 5 ampolas ou tratamento para 30 dias</span></div>
+          <div class="rec-row"><b>Cor</b><span>Amarela</span></div>
+          <div class="rec-row"><b>Legislação</b><span>Port. 344/98 art. 38</span></div>
+          <div class="rec-foot"><i class="fa-solid fa-pills"></i> Morfina, codeína, oxicodona, metadona, fentanila</div>
+        </div>
+
+        <div class="rec-card azul">
+          <div class="rec-head">
+            <div class="rec-cor azul"><i class="fa-solid fa-capsules"></i></div>
+            <div>
+              <div class="rec-title">Notificação de Receita B</div>
+              <div class="rec-sub">Psicotrópicas (B1, B2)</div>
+            </div>
+          </div>
+          <div class="rec-row"><b>Validade</b><span>30 dias</span></div>
+          <div class="rec-row"><b>Quantidade</b><span>Até 5 ampolas ou 60 dias de tratamento</span></div>
+          <div class="rec-row"><b>Cor</b><span>Azul</span></div>
+          <div class="rec-row"><b>Legislação</b><span>Port. 344/98 art. 39</span></div>
+          <div class="rec-foot"><i class="fa-solid fa-pills"></i> Diazepam, clonazepam, midazolam, Ritalina®, zolpidem</div>
+        </div>
+
+        <div class="rec-card amarela">
+          <div class="rec-head">
+            <div class="rec-cor amarela"><i class="fa-solid fa-prescription-bottle-medical"></i></div>
+            <div>
+              <div class="rec-title">Receita de Controle Especial</div>
+              <div class="rec-sub">Listas C1, C2, C3, C4, C5</div>
+            </div>
+          </div>
+          <div class="rec-row"><b>Validade</b><span>30 dias (C1, C4) / 60 dias (C2) / 180 dias (C5)</span></div>
+          <div class="rec-row"><b>Quantidade</b><span>Tratamento para 30/60/180 dias</span></div>
+          <div class="rec-row"><b>Cor</b><span>Branca, em 2 vias</span></div>
+          <div class="rec-row"><b>Legislação</b><span>Port. 344/98 art. 35</span></div>
+          <div class="rec-foot"><i class="fa-solid fa-pills"></i> Anfepramona, carbamazepina, levodopa, topiramato, gabapentina</div>
+        </div>
+
+        <div class="rec-card branca">
+          <div class="rec-head">
+            <div class="rec-cor branca"><i class="fa-solid fa-tablets"></i></div>
+            <div>
+              <div class="rec-title">Receita Antimicrobiano (2 vias)</div>
+              <div class="rec-sub">RDC 471/2021</div>
+            </div>
+          </div>
+          <div class="rec-row"><b>Validade</b><span>10 dias (a partir da emissão)</span></div>
+          <div class="rec-row"><b>Quantidade</b><span>Até 90 dias de tratamento</span></div>
+          <div class="rec-row"><b>Cor</b><span>Branca, em 2 vias</span></div>
+          <div class="rec-row"><b>Legislação</b><span>RDC 471/2021</span></div>
+          <div class="rec-foot"><i class="fa-solid fa-pills"></i> Amoxicilina, azitromicina, ciprofloxacino, cefalexina</div>
+        </div>
+
+        <div class="rec-card verde">
+          <div class="rec-head">
+            <div class="rec-cor verde"><i class="fa-solid fa-leaf"></i></div>
+            <div>
+              <div class="rec-title">Receita de Cannabis (2 vias)</div>
+              <div class="rec-sub">RDC 327/2019</div>
+            </div>
+          </div>
+          <div class="rec-row"><b>Validade</b><span>60 dias (até 2ª via)</span></div>
+          <div class="rec-row"><b>Quantidade</b><span>Até 90 dias de tratamento</span></div>
+          <div class="rec-row"><b>Cor</b><span>Branca, em 2 vias</span></div>
+          <div class="rec-row"><b>Legislação</b><span>RDC 327/2019 + 335/2020</span></div>
+          <div class="rec-foot"><i class="fa-solid fa-pills"></i> Canabidiol (CBD), produtos com THC ≤ 0,2%</div>
+        </div>
+
+        <div class="rec-card preta">
+          <div class="rec-head">
+            <div class="rec-cor preta"><i class="fa-solid fa-syringe"></i></div>
+            <div>
+              <div class="rec-title">Receita de Anabolizante</div>
+              <div class="rec-sub">Lista D2</div>
+            </div>
+          </div>
+          <div class="rec-row"><b>Validade</b><span>30 dias</span></div>
+          <div class="rec-row"><b>Quantidade</b><span>Até 60 dias de tratamento</span></div>
+          <div class="rec-row"><b>Cor</b><span>Branca, em 2 vias</span></div>
+          <div class="rec-row"><b>Legislação</b><span>RDC 38/2013 + Port. 344/98</span></div>
+          <div class="rec-foot"><i class="fa-solid fa-pills"></i> Testosterona, nandrolona, estanozolol, oxandrolona</div>
+        </div>
+
+        <div class="rec-card azul">
+          <div class="rec-head">
+            <div class="rec-cor azul"><i class="fa-solid fa-hand-holding-medical"></i></div>
+            <div>
+              <div class="rec-title">Receita de Misoprostol</div>
+              <div class="rec-sub">Lista D1</div>
+            </div>
+          </div>
+          <div class="rec-row"><b>Validade</b><span>30 dias</span></div>
+          <div class="rec-row"><b>Quantidade</b><span>Quantidade exata do tratamento</span></div>
+          <div class="rec-row"><b>Cor</b><span>Branca, em 2 vias</span></div>
+          <div class="rec-row"><b>Legislação</b><span>Port. 344/98 + RDC 88/2008</span></div>
+          <div class="rec-foot"><i class="fa-solid fa-pills"></i> Misoprostol (uso hospitalar e ambulatorial)</div>
+        </div>
+
+        <div class="rec-card laranja">
+          <div class="rec-head">
+            <div class="rec-cor laranja"><i class="fa-solid fa-flask"></i></div>
+            <div>
+              <div class="rec-title">Receita de Retinoide Oral</div>
+              <div class="rec-sub">Lista D2 — Dermatologia</div>
+            </div>
+          </div>
+          <div class="rec-row"><b>Validade</b><span>30 dias</span></div>
+          <div class="rec-row"><b>Quantidade</b><span>Até 30 dias de tratamento</span></div>
+          <div class="rec-row"><b>Cor</b><span>Branca, em 2 vias</span></div>
+          <div class="rec-row"><b>Legislação</b><span>SVS/MS 344/98 + RDC 11/2011</span></div>
+          <div class="rec-foot"><i class="fa-solid fa-pills"></i> Isotretinoína, acitretina (exige termo de consentimento)</div>
+        </div>
+
+        <div class="rec-card amarela">
+          <div class="rec-head">
+            <div class="rec-cor amarela"><i class="fa-solid fa-baby"></i></div>
+            <div>
+              <div class="rec-title">Receita de Talidomida</div>
+              <div class="rec-sub">Lista C3</div>
+            </div>
+          </div>
+          <div class="rec-row"><b>Validade</b><span>15 dias</span></div>
+          <div class="rec-row"><b>Quantidade</b><span>Até 30 dias de tratamento</span></div>
+          <div class="rec-row"><b>Cor</b><span>Branca, em 2 vias + Notificação Especial</span></div>
+          <div class="rec-row"><b>Legislação</b><span>Port. 344/98 + RDC 11/2011</span></div>
+          <div class="rec-foot"><i class="fa-solid fa-pills"></i> Talidomida (controle rígido, paciente cadastrado)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TABELA RESUMIDA -->
+    <section class="section" id="tabela">
+      <div class="card">
+        <h2><i class="fa-solid fa-table-list"></i> Tabela Resumida — Regras para Dispensação</h2>
+        <p class="sub">Consulta rápida por tipo de receita</p>
+
+        <table class="tabela">
+          <thead>
+            <tr>
+              <th>Tarja</th>
+              <th>Lista</th>
+              <th>Receita</th>
+              <th>Validade</th>
+              <th>Quantidade</th>
+              <th>Retenção</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="tarja preta"></span></td>
+              <td><span class="badge-list A1">A1</span></td>
+              <td>Notificação A (amarela)</td>
+              <td>30 dias</td>
+              <td>5 ampolas / 30 dias</td>
+              <td>1ª via</td>
+            </tr>
+            <tr>
+              <td><span class="tarja preta"></span></td>
+              <td><span class="badge-list A2">A2</span></td>
+              <td>Notificação A (amarela)</td>
+              <td>30 dias</td>
+              <td>5 ampolas / 30 dias</td>
+              <td>1ª via</td>
+            </tr>
+            <tr>
+              <td><span class="tarja preta"></span></td>
+              <td><span class="badge-list A3">A3</span></td>
+              <td>Notificação A (amarela)</td>
+              <td>30 dias</td>
+              <td>5 ampolas / 30 dias</td>
+              <td>1ª via</td>
+            </tr>
+            <tr>
+              <td><span class="tarja preta"></span></td>
+              <td><span class="badge-list B1">B1</span></td>
+              <td>Notificação B (azul)</td>
+              <td>30 dias</td>
+              <td>5 ampolas / 60 dias</td>
+              <td>1ª via</td>
+            </tr>
+            <tr>
+              <td><span class="tarja preta"></span></td>
+              <td><span class="badge-list B2">B2</span></td>
+              <td>Notificação B (azul)</td>
+              <td>30 dias</td>
+              <td>5 ampolas / 60 dias</td>
+              <td>1ª via</td>
+            </tr>
+            <tr>
+              <td><span class="tarja vermelho"></span></td>
+              <td><span class="badge-list C1">C1</span></td>
+              <td>Receita Controle Especial (2 vias)</td>
+              <td>30 dias</td>
+              <td>30 dias de tratamento</td>
+              <td>1ª via</td>
+            </tr>
+            <tr>
+              <td><span class="tarja vermelho"></span></td>
+              <td><span class="badge-list C2">C2</span></td>
+              <td>Receita Controle Especial (2 vias)</td>
+              <td>60 dias</td>
+              <td>60 dias de tratamento</td>
+              <td>1ª via</td>
+            </tr>
+            <tr>
+              <td><span class="tarja vermelho"></span></td>
+              <td><span class="badge-list C3">C3</span></td>
+              <td>Notificação Talidomida</td>
+              <td>15 dias</td>
+              <td>30 dias de tratamento</td>
+              <td>1ª via</td>
+            </tr>
+            <tr>
+              <td><span class="tarja vermelho"></span></td>
+              <td><span class="badge-list C4">C4</span></td>
+              <td>Receita Controle Especial (2 vias)</td>
+              <td>30 dias</td>
+              <td>30 dias de tratamento</td>
+              <td>1ª via</td>
+            </tr>
+            <tr>
+              <td><span class="tarja vermelho"></span></td>
+              <td><span class="badge-list C5">C5</span></td>
+              <td>Receita Controle Especial (2 vias)</td>
+              <td>180 dias</td>
+              <td>180 dias de tratamento</td>
+              <td>1ª via</td>
+            </tr>
+            <tr>
+              <td><span class="tarja vermelho"></span></td>
+              <td><span class="badge-list D1">D1</span></td>
+              <td>Receita comum (2 vias)</td>
+              <td>30 dias</td>
+              <td>Quantidade exata</td>
+              <td>1ª via</td>
+            </tr>
+            <tr>
+              <td><span class="tarja vermelho"></span></td>
+              <td><span class="badge-list D2">D2</span></td>
+              <td>Receita comum (2 vias)</td>
+              <td>30 dias</td>
+              <td>60 dias de tratamento</td>
+              <td>1ª via</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="alert" style="margin-top:20px">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          <p><b>Atenção:</b> As regras acima se aplicam a farmácias e drogarias. Em farmácias de manipulação e hospitalares, podem existir particularidades. Em caso de dúvida, consulte a legislação específica.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEGISLAÇÃO -->
+    <section class="section" id="legislacao">
+      <div class="card">
+        <h2><i class="fa-solid fa-scale-balanced"></i> Legislação Completa</h2>
+        <p class="sub">37 normas vigentes e revogadas — base legal do controle no Brasil</p>
+
+        <div class="leg-bar">
+          <span class="leg-chip active" onclick="filterLeg(this,'todas')">Todas (37)</span>
+          <span class="leg-chip" onclick="filterLeg(this,'Controle Especial')">Controle Especial</span>
+          <span class="leg-chip" onclick="filterLeg(this,'Antimicrobianos')">Antimicrobianos</span>
+          <span class="leg-chip" onclick="filterLeg(this,'Cannabis')">Cannabis</span>
+          <span class="leg-chip" onclick="filterLeg(this,'Anorexígenos')">Anorexígenos</span>
+          <span class="leg-chip" onclick="filterLeg(this,'SNGPC')">SNGPC</span>
+          <span class="leg-chip" onclick="filterLeg(this,'Anabolizantes')">Anabolizantes</span>
+        </div>
+
+        <div id="legList">
+          <div class="leg-row" data-cat="Controle Especial">
+            <div class="leg-icon"><i class="fa-solid fa-file-shield"></i></div>
+            <div class="leg-body">
+              <div class="leg-title">Portaria SVS/MS nº 344/1998</div>
+              <div class="leg-meta"><span>Controle Especial</span><span class="dot"></span><span>Regulamento Técnico sobre substâncias e medicamentos sujeitos a controle especial</span></div>
+            </div>
+            <span class="leg-status vigente">Vigente</span>
+          </div>
+          <div class="leg-row" data-cat="Controle Especial">
+            <div class="leg-icon"><i class="fa-solid fa-file-shield"></i></div>
+            <div class="leg-body">
+              <div class="leg-title">Portaria SVS/MS nº 06/1999</div>
+              <div class="leg-meta"><span>Controle Especial</span><span class="dot"></span><span>Aprova instruções para impressão de notificações de receita</span></div>
+            </div>
+            <span class="leg-status vigente">Vigente</span>
+          </div>
+          <div class="leg-row" data-cat="Controle Especial">
+            <div class="leg-icon"><i class="fa-solid fa-file-shield"></i></div>
+            <div class="leg-body">
+              <div class="leg-title">Resolução RDC ANVISA nº 67/2007</div>
+              <div class="leg-meta"><span>Controle Especial</span><span class="dot"></span><span>Atualização das listas de substâncias entorpecentes, psicotrópicas, precursoras e outras</span></div>
+            </div>
+            <span class="leg-status vigente">Vigente</span>
+          </div>
+          <div class="leg-row" data-cat="Antimicrobianos">
+            <div class="leg-icon"><i class="fa-solid fa-file-shield"></i></div>
+            <div class="leg-body">
+              <div class="leg-title">RDC ANVISA nº 471/2021</div>
+              <div class="leg-meta"><span>Antimicrobianos</span><span class="dot"></span><span>Dispõe sobre a prescrição, dispensação e controle de antimicrobianos</span></div>
+            </div>
+            <span class="leg-status vigente">Vigente</span>
+          </div>
+          <div class="leg-row" data-cat="Antimicrobianos">
+            <div class="leg-icon"><i class="fa-solid fa-file-circle-xmark"></i></div>
+            <div class="leg-body">
+              <div class="leg-title">RDC ANVISA nº 20/2011</div>
+              <div class="leg-meta"><span>Antimicrobianos</span><span class="dot"></span><span>Revogada pela RDC 471/2021</span></div>
+            </div>
+            <span class="leg-status revogada">Revogada</span>
+          </div>
+          <div class="leg-row" data-cat="Antimicrobianos">
+            <div class="leg-icon"><i class="fa-solid fa-file-circle-xmark"></i></div>
+            <div class="leg-body">
+              <div class="leg-title">RDC ANVISA nº 44/2010</div>
+              <div class="leg-meta"><span>Antimicrobianos</span><span class="dot"></span><span>Institui a retenção de receita</span></div>
+            </div>
+            <span class="leg-status revogada">Revogada</span>
+          </div>
+          <div class="leg-row" data-cat="Antimicrobianos">
+            <div class="leg-icon"><i class="fa-solid fa-file-shield"></i></div>
+            <div class="leg-body">
+              <div class="leg-title">IN ANVISA nº 108/2021</div>
+              <div class="leg-meta"><span>Antimicrobianos</span><span class="dot"></span><span>Lista de antimicrobianos de uso sob prescrição</span></div>
+            </div>
+            <span class="leg-status vigente">Vigente</span>
+          </div>
+          <div class="leg-row" data-cat="Antimicrobianos">
+            <div class="leg-icon"><i class="fa-solid fa-file-shield"></i></div>
+            <div class="leg-body">
+              <div class="leg-title">RDC ANVISA nº 593/2022</div>
+              <div class="leg-meta"><span>Antimicrobianos</span><span class="dot"></span><span>Atualização de listas</span></div>
+            </div>
+            <span class="leg-status vigente">Vigente</span>
+          </div>
+          <div class="leg-row" data-cat="Antimicrobianos">
+            <div class="leg-icon"><i class="fa-solid fa-file-shield"></i></div>
+            <div class="leg-body">
+              <div class="leg-title">RDC ANVISA nº 770/2022</div>
+              <div class="leg-meta"><span>Antimicrobianos</span><span class="dot"></span><span>Atualização de listas</span></div>
+            </div>
+            <span class="leg-status vigente">Vigente</span>
+          </div>
+          <div class="leg-row" data-cat="Antimicrobianos">
+            <div class="leg-icon"><i class="fa-solid fa-file-shield"></i></div>
+            <div class="leg-body">
+              <div class="leg-title">RDC ANVISA nº 906/2024</div>
+              <div class="leg-meta"><span>Antimicrobianos</span><span class="dot"></span><span>Atualização de listas</span></div>
+            </div>
+            <span class="leg-status vigente">Vigente</span>
+          </div>
+          <div class="leg-row" data-cat="Antimicrobianos">
+            <div class="leg-icon"><i class="fa-solid fa-file-shield"></i></div>
+            <div class="leg-body">
+              <div class="leg-title">RDC ANVISA nº 939/2024</div>
+              <div class="leg-meta"><span>Antimicrobianos</span><span class="dot"></span><span>Atualização de listas</span></div>
+            </div>
+            <span class="leg-status vigente">Vigente</span>
+          </div>
+          <div class="leg-row" data-cat="Antimicrobianos">
+            <div class="leg-icon"><i class="fa-solid fa-file-shield"></i></div>
+            <div class="leg-body">
+              <div class="leg-title">RDC ANVISA nº 951/2024</div>
+              <div class="leg-meta"><span>Antimicrobianos</span><span class="dot"></span><span>Atualização de listas</span></div>
+            </div>
+            <span class="leg-status vigente">Vigente</span>
+          </div>
+          <div class="leg-row" data-cat="Antimicrobianos">
+            <div class="leg-icon"><i class="fa-solid fa-file-shield"></i></div>
+            <div class="leg-body">
+              <div class="leg-title">RDC ANVISA nº 956/2024</div>
+              <div class="leg-meta"><span>Antimicrobianos</span><span class="dot"></span><span>Atualização de listas</span></div>
+            </div>
+            <span class="leg-status vigente">Vigente</span>
+          </div>
+          <div class="leg-row" data-cat="Antimicrobianos">
+            <div class="leg-icon"><i class="fa-solid fa-file-shield"></i></div>
+            <div class="leg-body">
+              <div class="leg-title">RDC ANVISA nº 975/2025</div>
+              <div class="leg-meta"><span>Antimicrobianos</span><span class="dot"></span><span>Atualização de listas</span></div>
+            </div>
+            <span class="leg-status vigente">Vigente</span>
+          </div>
+          <div class="leg-row" data-cat="Antimicrobianos">
+            <div class="leg-icon"><i class="fa-solid fa-file-shield"></i></div>
+            <div class="leg-body">
+              <div class="leg-title">RDC ANVISA nº 988/2025</div>
+              <div class="leg-meta"><span>Antimicrobianos</span><span class="dot"></span><span>Atualização de listas</span></div>
+            </div>
+            <span class="leg-status vigente">Vigente</span>
+          </div>
+          <div class="leg-row" data-cat="Antimicrobianos">
+            <div class="leg-icon"><i class="fa-solid fa-file-shield"></i></div>
+            <div class="leg-body">
+              <div class="leg-title">RDC ANVISA nº 994/2025</div>
+              <div class="leg-meta"><span>Antimicrobianos</span><span class="dot"></span><span>Atualização de listas</span></div>
+            </div>
+            <span class="leg-status vigente">Vigente</span>
+          </div>
+          <div class="leg-row" data-cat="Antimicrobianos">
+            <div class="leg-icon"><i class="fa-solid fa-file-shield"></i></div>
+            <div class="leg-body">
+              <div class="leg-title">RDC ANVISA nº 1.003/2025</div>
+              <div class="leg-meta"><span>Antimicrobianos</span><span class="dot"></span><span>Atualização de listas</span></div>
+            </div>
+            <span class="leg-status vigente">Vigente</span>
+          </div>
+          <div class="leg-row" data-cat="Cannabis">
+            <div class="leg-icon"><i class="fa-solid fa-file-shield"></i></div>
+            <div class="leg-body">
+              <div class="leg-title">RDC ANVISA nº 327/2019</div>
+              <div class="leg-meta"><span>Cannabis</span><span class="dot"></span><span>Dispõe sobre a fabricação, importação e comercialização de produtos à base de Cannabis</span></div>
+            </div>
+            <span class="leg-status vigente">Vigente</span>
+          </div>
+          <div class="leg-row" data-cat="Cannabis">
+            <div class="leg-icon"><i class="fa-solid fa-file-shield"></i></div>
+            <div class="leg-body">
+              <div class="leg-title">RDC ANVISA nº 335/2020</div>
+              <div class="leg-meta"><span>Cannabis</span><span class="dot"></span><span>Alteração da RDC 327/2019</span></div>
+            </div>
+            <span class="leg-status vigente">Vigente</span>
+          </div>
+          <div class="leg-row" data-cat="Cannabis">
+            <div class="leg-icon"><i class="fa-solid fa-file-shield"></i></div>
+            <div class="leg-body">
+              <div class="leg-title">RDC ANVISA nº 659/2022</div>
+              <div class="leg-meta"><span>Cannabis</span><span class="dot"></span><span>Procedimento simplificado de registro</span></div>
+            </div>
+            <span class="leg-status vigente">Vigente</span>
+          </div>
+          <div class="leg-row" data-cat="Anorexígenos">
+            <div class="leg-icon"><i class="fa-solid fa-file-shield"></i></div>
+            <div class="leg-body">
+              <div class="leg-title">RDC ANVISA nº 50/2014</div>
+              <div class="leg-meta"><span>Anorexígenos</span><span class="dot"></span><span>Dispõe sobre medidas para controle de anorexígenos</span></div>
+            </div>
+            <span class="leg-status vigente">Vigente</span>
+          </div>
+          <div class="leg-row" data-cat="Anorexígenos">
+            <div class="leg-icon"><i class="fa-solid fa-file-shield"></i></div>
+            <div class="leg-body">
+              <div class="leg-title">Resolução RE ANVISA nº 1.951/2014</div>
+              <div class="leg-meta"><span>Anorexígenos</span><span class="dot"></span><span>Determina a publicação do Guia de Notificação de Receituário de Anorexígenos</span></div>
+            </div>
+            <span class="leg-status vigente">Vigente</span>
+          </div>
+          <div class="leg-row" data-cat="Anabolizantes">
+            <div class="leg-icon"><i class="fa-solid fa-file-shield"></i></div>
+            <div class="leg-body">
+              <div class="leg-title">RDC ANVISA nº 38/2013</div>
+              <div class="leg-meta"><span>Anabolizantes</span><span class="dot"></span><span>Dispõe sobre a atualização das listas de substâncias anabolizantes</span></div>
+            </div>
+            <span class="leg-status vigente">Vigente</span>
+          </div>
+          <div class="leg-row" data-cat="Anabolizantes">
+            <div class="leg-icon"><i class="fa-solid fa-file-shield"></i></div>
+            <div class="leg-body">
+              <div class="leg-title">RDC ANVISA nº 11/2011</div>
+              <div class="leg-meta"><span>Anabolizantes</span><span class="dot"></span><span>Controle de retinoicos e talidomida</span></div>
+            </div>
+            <span class="leg-status vigente">Vigente</span>
+          </div>
+          <div class="leg-row" data-cat="SNGPC">
+            <div class="leg-icon"><i class="fa-solid fa-file-shield"></i></div>
+            <div class="leg-body">
+              <div class="leg-title">RDC ANVISA nº 22/2014</div>
+              <div class="leg-meta"><span>SNGPC</span><span class="dot"></span><span>Dispõe sobre o Sistema Nacional de Gerenciamento de Produtos Controlados</span></div>
+            </div>
+            <span class="leg-status vigente">Vigente</span>
+          </div>
+          <div class="leg-row" data-cat="SNGPC">
+            <div class="leg-icon"><i class="fa-solid fa-file-shield"></i></div>
+            <div class="leg-body">
+              <div class="leg-title">Instrução Normativa IN nº 33/2019</div>
+              <div class="leg-meta"><span>SNGPC</span><span class="dot"></span><span>Dispõe sobre os procedimentos de escrituração no SNGPC</span></div>
+            </div>
+            <span class="leg-status vigente">Vigente</span>
+          </div>
+          <div class="leg-row" data-cat="SNGPC">
+            <div class="leg-icon"><i class="fa-solid fa-file-circle-xmark"></i></div>
+            <div class="leg-body">
+              <div class="leg-title">RDC ANVISA nº 27/2007</div>
+              <div class="leg-meta"><span>SNGPC</span><span class="dot"></span><span>Revogada — primeira versão do SNGPC</span></div>
+            </div>
+            <span class="leg-status revogada">Revogada</span>
+          </div>
+          <div class="leg-row" data-cat="Controle Especial">
+            <div class="leg-icon"><i class="fa-solid fa-file-shield"></i></div>
+            <div class="leg-body">
+              <div class="leg-title">Portaria SVS/MS nº 1.083/2020</div>
+              <div class="leg-meta"><span>Controle Especial</span><span class="dot"></span><span>Atualização das listas de substâncias sujeitas a controle especial</span></div>
+            </div>
+            <span class="leg-status vigente">Vigente</span>
+          </div>
+          <div class="leg-row" data-cat="Controle Especial">
+            <div class="leg-icon"><i class="fa-solid fa-file-shield"></i></div>
+            <div class="leg-body">
+              <div class="leg-title">Resolução RE ANVISA nº 2.555/2019</div>
+              <div class="leg-meta"><span>Controle Especial</span><span class="dot"></span><span>Atualização do Anexo I da Portaria 344/98 (listas A, B, C, D, E, F)</span></div>
+            </div>
+            <span class="leg-status vigente">Vigente</span>
+          </div>
+          <div class="leg-row" data-cat="Controle Especial">
+            <div class="leg-icon"><i class="fa-solid fa-file-shield"></i></div>
+            <div class="leg-body">
+              <div class="leg-title">Lei nº 13.840/2019</div>
+              <div class="leg-meta"><span>Controle Especial</span><span class="dot"></span><span>Dispõe sobre o Sistema Nacional de Políticas Públicas sobre Drogas</span></div>
+            </div>
+            <span class="leg-status vigente">Vigente</span>
+          </div>
+          <div class="leg-row" data-cat="Controle Especial">
+            <div class="leg-icon"><i class="fa-solid fa-file-shield"></i></div>
+            <div class="leg-body">
+              <div class="leg-title">RDC ANVISA nº 753/2022</div>
+              <div class="leg-meta"><span>Controle Especial</span><span class="dot"></span><span>Atualização de listas</span></div>
+            </div>
+            <span class="leg-status vigente">Vigente</span>
+          </div>
+          <div class="leg-row" data-cat="Controle Especial">
+            <div class="leg-icon"><i class="fa-solid fa-file-shield"></i></div>
+            <div class="leg-body">
+              <div class="leg-title">RDC ANVISA nº 855/2024</div>
+              <div class="leg-meta"><span>Controle Especial</span><span class="dot"></span><span>Atualização de listas</span></div>
+            </div>
+            <span class="leg-status vigente">Vigente</span>
+          </div>
+          <div class="leg-row" data-cat="Controle Especial">
+            <div class="leg-icon"><i class="fa-solid fa-file-shield"></i></div>
+            <div class="leg-body">
+              <div class="leg-title">RDC ANVISA nº 893/2024</div>
+              <div class="leg-meta"><span>Controle Especial</span><span class="dot"></span><span>Atualização de listas</span></div>
+            </div>
+            <span class="leg-status vigente">Vigente</span>
+          </div>
+          <div class="leg-row" data-cat="Controle Especial">
+            <div class="leg-icon"><i class="fa-solid fa-file-shield"></i></div>
+            <div class="leg-body">
+              <div class="leg-title">RDC ANVISA nº 922/2024</div>
+              <div class="leg-meta"><span>Controle Especial</span><span class="dot"></span><span>Atualização de listas</span></div>
+            </div>
+            <span class="leg-status vigente">Vigente</span>
+          </div>
+          <div class="leg-row" data-cat="Controle Especial">
+            <div class="leg-icon"><i class="fa-solid fa-file-shield"></i></div>
+            <div class="leg-body">
+              <div class="leg-title">RDC ANVISA nº 965/2025</div>
+              <div class="leg-meta"><span>Controle Especial</span><span class="dot"></span><span>Atualização de listas</span></div>
+            </div>
+            <span class="leg-status vigente">Vigente</span>
+          </div>
+          <div class="leg-row" data-cat="Controle Especial">
+            <div class="leg-icon"><i class="fa-solid fa-file-shield"></i></div>
+            <div class="leg-body">
+              <div class="leg-title">RDC ANVISA nº 982/2025</div>
+              <div class="leg-meta"><span>Controle Especial</span><span class="dot"></span><span>Atualização de listas</span></div>
+            </div>
+            <span class="leg-status vigente">Vigente</span>
+          </div>
+          <div class="leg-row" data-cat="Controle Especial">
+            <div class="leg-icon"><i class="fa-solid fa-file-shield"></i></div>
+            <div class="leg-body">
+              <div class="leg-title">RDC ANVISA nº 1.012/2025</div>
+              <div class="leg-meta"><span>Controle Especial</span><span class="dot"></span><span>Atualização de listas</span></div>
+            </div>
+            <span class="leg-status vigente">Vigente</span>
+          </div>
+        </div>
+
+        <div class="alert" style="margin-top:20px">
+          <i class="fa-solid fa-circle-info"></i>
+          <p><b>37 normas</b> entre Portarias SVS/MS, Resoluções RDC e Leis. Clique em uma categoria acima para filtrar a lista.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="card">
+        <h2><i class="fa-solid fa-circle-question"></i> Perguntas Frequentes</h2>
+        <p class="sub">As dúvidas mais comuns do balcão da farmácia</p>
+
+        <div class="qa" onclick="this.classList.toggle('open')">
+          <div class="qa-q">
+            <span class="num">?</span>
+            <span class="txt">Como fazer a contagem do prazo de validade da receita?</span>
+            <i class="fa-solid fa-chevron-down toggle"></i>
+          </div>
+          <div class="qa-a">
+            O prazo começa a contar a partir da <b>data de emissão</b> da receita, e o <b>último dia</b> é considerado válido para a dispensação.<br/><br/>
+            <b>Exemplo:</b> receita emitida em <b>01/06/2026</b> com validade de 30 dias → pode ser aviada até <b>01/07/2026</b> (inclusive).<br/><br/>
+            <b>Dica:</b> Some os dias corridos (incluindo sábados, domingos e feriados) — o que importa é a <b>data final</b> e não os dias úteis.
+          </div>
+        </div>
+
+        <div class="qa" onclick="this.classList.toggle('open')">
+          <div class="qa-q">
+            <span class="num">?</span>
+            <span class="txt">Posso aceitar receita digital de controlado?</span>
+            <i class="fa-solid fa-chevron-down toggle"></i>
+          </div>
+          <div class="qa-a">
+            <b>Sim.</b> A ANVISA permite a prescrição e a dispensação de medicamentos controlados por meio de <b>receita digital</b> (eletrônica ou digitalizada), desde que:<br/><br/>
+            • Assinada com <b>certificado digital ICP-Brasil</b> ou outro meio de validação<br/>
+            • Tenha <b>assinatura eletrônica</b> com identificação do prescritor (CRM/UF)<br/>
+            • Seja <b>validada</b> pelo sistema de saúde (memorando, código de validação etc.)<br/>
+            • Siga as regras da <b>Portaria 344/98</b> para o modelo de receita (Notificação A, B ou Receita de Controle Especial)<br/><br/>
+            A <b>Receita de Controle Especial</b> digital (C1, C2, C4, C5) é a mais comum atualmente.
+          </div>
+        </div>
+
+        <div class="qa" onclick="this.classList.toggle('open')">
+          <div class="qa-q">
+            <span class="num">?</span>
+            <span class="txt">Qual a diferença entre SNGPC e livro de registro?</span>
+            <i class="fa-solid fa-chevron-down toggle"></i>
+          </div>
+          <div class="qa-a">
+            O <b>SNGPC</b> (Sistema Nacional de Gerenciamento de Produtos Controlados) é o sistema <b>eletrônico obrigatório</b> criado pela ANVISA para registro de todas as movimentações de medicamentos controlados (entrada, saída, perdas, transferências).<br/><br/>
+            O <b>Livro de Registro</b> (livro físico) é o método <b>manual</b> que foi substituído pelo SNGPC, mas ainda é permitido em <b>exceções específicas</b> (ex.: farmácias que não têm acesso à internet ou sistema).<br/><br/>
+            Na prática, a <b>maioria das drogarias</b> usa SNGPC. A escrituração deve ser feita em até <b>7 dias</b> após a movimentação.
+          </div>
+        </div>
+
+        <div class="qa" onclick="this.classList.toggle('open')">
+          <div class="qa-q">
+            <span class="num">?</span>
+            <span class="txt">Qual o prazo de arquivamento das receitas?</span>
+            <i class="fa-solid fa-chevron-down toggle"></i>
+          </div>
+          <div class="qa-a">
+            O prazo de arquivamento depende do tipo de receita:<br/><br/>
+            • <b>Notificação de Receita A e B</b>: <b>2 anos</b> (Port. 344/98)<br/>
+            • <b>Receita de Controle Especial (C1, C2, C4, C5)</b>: <b>2 anos</b><br/>
+            • <b>Receita de Antimicrobiano (2 vias)</b>: <b>2 anos</b> (RDC 471/2021)<br/>
+            • <b>Receita de Cannabis</b>: <b>2 anos</b> (RDC 327/2019)<br/><br/>
+            <b>Contagem:</b> a partir da data de dispensação. Após esse prazo, a receita pode ser descartada (idealmente com fragmentação).
+          </div>
+        </div>
+
+        <div class="qa" onclick="this.classList.toggle('open')">
+          <div class="qa-q">
+            <span class="num">?</span>
+            <span class="txt">Antiparkinsoniano e anticonvulsivante têm validade de 180 dias?</span>
+            <i class="fa-solid fa-chevron-down toggle"></i>
+          </div>
+          <div class="qa-a">
+            <b>Sim.</b> Medicamentos da <b>Lista C5</b> (antiparkinsonianos e alguns anticonvulsivantes como <b>pregabalina e gabapentina</b>) podem ser dispensados em receita única com validade de até <b>180 dias</b> e quantidade suficiente para o tratamento completo.<br/><br/>
+            <a href="antiparkinson.html" style="color:var(--blue);font-weight:700">Ver lista completa dos 16 medicamentos C5 →</a>
+          </div>
+        </div>
+
+        <div class="qa" onclick="this.classList.toggle('open')">
+          <div class="qa-q">
+            <span class="num">?</span>
+            <span class="txt">O que faço quando a receita vence no prazo do paciente?</span>
+            <i class="fa-solid fa-chevron-down toggle"></i>
+          </div>
+          <div class="qa-a">
+            Se a receita venceu, o farmacêutico <b>não pode</b> dispensar o medicamento, mesmo que o paciente já tenha iniciado o tratamento. A orientação correta é:<br/><br/>
+            1. Recusar a dispensação<br/>
+            2. Orientar o paciente a retornar ao <b>médico</b> para emissão de nova receita<br/>
+            3. Anotar no verso da receita o motivo da recusa (data, motivo, assinatura do farmacêutico)<br/><br/>
+            <b>Exceção:</b> em situações de risco iminente à vida, o farmacêutico pode dispensar e comunicar à autoridade sanitária em até 24h (Port. 344/98 art. 44).
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <div class="cta">
+      <i class="fa-solid fa-graduation-cap"></i>
+      <div>
+        <b>Continue aprendendo no FarmaGuia</b>
+        <p>Acesse o Guia QPC, antiparkinson, escrituração e mais recursos para o balcão.</p>
+      </div>
+      <a class="btn" href="qpc.html">Explorar Guia QPC <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+
+  </div>
+</main>
+
+<script>
+  // Tabs
+  document.querySelectorAll('.tab').forEach(t=>{
+    t.addEventListener('click',()=>{
+      document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+      document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+      t.classList.add('active');
+      document.getElementById(t.dataset.tab).classList.add('active');
+      window.scrollTo({top:document.querySelector('.tabbar').offsetTop-80,behavior:'smooth'});
+    });
+  });
+
+  // Filtro legislação
+  function filterLeg(chip,cat){
+    document.querySelectorAll('.leg-chip').forEach(c=>c.classList.remove('active'));
+    chip.classList.add('active');
+    document.querySelectorAll('#legList .leg-row').forEach(r=>{
+      r.style.display=(cat==='todas'||r.dataset.cat===cat)?'flex':'none';
+    });
+  }
+</script>
+
+</body>
+</html>
